@@ -1,0 +1,23 @@
+import { FaAws, FaGoogle } from "react-icons/fa";
+import { SiMeta, SiTwilio } from "react-icons/si";
+import { cn } from "@/lib/utils";
+
+export function Logos({ className }: { className?: string }) {
+	return (
+		<section className={cn("py-20 bg-white", className)}>
+			<div className="page-width">
+				<div className="flex flex-col items-center gap-10 opacity-30 grayscale transition-all duration-500">
+					<h3 className="text-2xl md:text-2xl font-medium tracking-tight text-center uppercase">
+						Trusted by Global Leaders
+					</h3>
+					<div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-10 lg:gap-x-28">
+						<FaAws className="size-8 lg:size-12" />
+						<FaGoogle className="size-8 lg:size-11" />
+						<SiMeta className="size-8 lg:size-12" />
+						<SiTwilio className="size-8 lg:size-11" />
+					</div>
+				</div>
+			</div>
+		</section>
+	);
+}
