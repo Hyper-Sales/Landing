@@ -13,6 +13,7 @@ import Problem from "@/components/Problem";
 import Solution from "@/components/Solution";
 import { INITIAL_LOAD_DURATION } from "@/lib/constants";
 import { CTA } from "@/components/CTA";
+
 export default function Home() {
 	const [isLoading, setIsLoading] = useState(true);
 
@@ -23,22 +24,22 @@ export default function Home() {
 			window.scrollTo(0, 0);
 		}, INITIAL_LOAD_DURATION);
 
-		const lenis = new Lenis({
-			duration: 1.2,
-			easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
-			smoothWheel: true,
-		});
-
-		function raf(time: number) {
-			lenis.raf(time);
+		const isMobile = window.matchMedia("(max-width: 768px)").matches;
+		if (!isMobile) {
+			const lenis = new Lenis({
+				duration: 1.2,
+				easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
+				smoothWheel: true,
+			});
+			function raf(time: number) {
+				lenis.raf(time);
+				requestAnimationFrame(raf);
+			}
 			requestAnimationFrame(raf);
+			return () => {
+				lenis.destroy();
+			};
 		}
-
-		requestAnimationFrame(raf);
-
-		return () => {
-			lenis.destroy();
-		};
 	}, []);
 
 	return (

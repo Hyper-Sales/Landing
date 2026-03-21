@@ -23,7 +23,9 @@ function Word({
 	isMedium?: boolean;
 	addBreakBefore?: boolean;
 }) {
-	const opacity = useTransform(progress, range, [0, 1]);
+	const opacity = useTransform(progress, (v) =>
+		Math.min(1, Math.max(0, (v - range[0]) / (range[1] - range[0]))),
+	);
 
 	return (
 		<>

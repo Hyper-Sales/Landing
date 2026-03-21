@@ -1,6 +1,6 @@
 import { Mesh, Program, Renderer, Triangle } from "ogl";
 import type React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import "./Grainient.css";
 
 interface GrainientProps {
@@ -156,7 +156,7 @@ const Grainient: React.FC<GrainientProps> = ({
   className = "",
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [isVisible, setIsVisible] = useState(true);
+  const isVisibleRef = useRef(true);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -164,7 +164,7 @@ const Grainient: React.FC<GrainientProps> = ({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsVisible(entry.isIntersecting);
+        isVisibleRef.current = entry.isIntersecting;
       },
       { threshold: 0 }, // Trigger as soon as 1px is visible/hidden
     );
@@ -249,7 +249,7 @@ const Grainient: React.FC<GrainientProps> = ({
     let lastFrameTime = performance.now();
 
     const loop = (t: number) => {
-      if (!isVisible) {
+      if (!isVisibleRef.current) {
         // We don't update time or render if not visible
         // Just request the next frame to keep checking
         lastFrameTime = t;
@@ -303,7 +303,7 @@ const Grainient: React.FC<GrainientProps> = ({
     color1,
     color2,
     color3,
-    isVisible,
+
   ]);
 
   return (
