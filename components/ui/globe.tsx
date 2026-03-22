@@ -11,7 +11,6 @@ const MOVEMENT_DAMPING = 1400;
 const GLOBE_CONFIG: COBEOptions = {
 	width: 800,
 	height: 800,
-	onRender: () => { },
 	devicePixelRatio: 1.8,
 	phi: 10,
 	theta: 0.3,
@@ -94,14 +93,19 @@ export function Globe({
 			...config,
 			width: width * 2,
 			height: width * 2,
-			onRender: (state) => {
-				// eslint-disable-next-line react-hooks/exhaustive-deps
-				if (!pointerInteracting.current && animatedRef.current) phi += 0.005;
-				state.phi = phi + rs.get();
-				state.width = width * 2;
-				state.height = width * 2;
-			},
 		});
+
+		let raf: number;
+		const loop = () => {
+			if (!pointerInteracting.current && animatedRef.current) phi += 0.005;
+			globe.update({
+				phi: phi + rs.get(),
+				width: width * 2,
+				height: width * 2,
+			});
+			raf = requestAnimationFrame(loop);
+		};
+		raf = requestAnimationFrame(loop);
 
 		setTimeout(() => {
 			if (canvasRef.current) {
@@ -109,6 +113,7 @@ export function Globe({
 			}
 		}, 0);
 		return () => {
+			cancelAnimationFrame(raf);
 			globe.destroy();
 			window.removeEventListener("resize", onResize);
 		};
