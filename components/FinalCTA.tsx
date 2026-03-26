@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { PrimaryButton } from "./PrimaryButton";
 import { SectionDescription } from "./SectionDescription";
 import { SectionHeading } from "./SectionHeading";
+import { toast } from "sonner";
 
 function MarqueeItemBlue() {
 	return (
@@ -125,12 +126,12 @@ export function FinalCTADot() {
 		return setupCursor(container, cursor, false);
 	}, []);
 
-	function makeCall() {
+	async function makeCall() {
 		if (isMobile) {
 			window.open("tel:+972537190123", "_self");
-		} else {
-			router.replace("#demo-section");
 		}
+		await navigator.clipboard.writeText("+972537190123");
+		toast.success("Phone number copied to clipboard!");
 	}
 
 	return (

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Google_Sans, Inter, Roboto } from "next/font/google";
 import localFont from "next/font/local";
+import { Toaster } from "sonner";
 import "./globals.css";
 import { HeaderExperimental } from "@/components/Header/index";
 import { clientEnv } from "@/lib/env";
@@ -253,6 +254,7 @@ export default function RootLayout({
 			<body
 				className={`${roboto.variable} ${inter.variable} ${googleSans.variable} ${geistMono.variable} ${denton.variable} ${untitledSans.variable} ${untitledSerif.variable} antialiased`}
 			>
+				<Toaster position="top-right" richColors />
 				<HeaderExperimental />
 				{/* <Header /> */}
 				{children}
