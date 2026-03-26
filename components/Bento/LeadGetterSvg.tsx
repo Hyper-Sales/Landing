@@ -342,8 +342,8 @@ export const LeadGetterSvg = (props: React.SVGProps<SVGSVGElement>) => {
 				<rect x={0} y={0} width={180} height={180} rx={40} fill="#262262" />
 				<image
 					href="/images/logos/logo.svg"
-					x={27}
-					y={25}
+					x={20}
+					y={20}
 					width={140}
 					height={140}
 				/>

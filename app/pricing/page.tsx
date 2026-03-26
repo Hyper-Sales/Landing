@@ -1,5 +1,4 @@
 "use client";
-
 import { PricingCards } from "@/components/pricing/PricingCards";
 import { PricingHeader } from "@/components/pricing/PricingHeader";
 

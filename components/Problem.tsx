@@ -7,6 +7,9 @@ import {
 } from "motion/react";
 import { useRef } from "react";
 
+const ELEMENT_HEIGHT = 1; // Multiplied by 100 for "dvh"
+const DISABLED = ELEMENT_HEIGHT === 1;
+
 // ─── Word Component ───────────────────────────────────────────────
 // Each word gets a `range` like [0.1, 0.2] — its personal slice of
 // the scroll progress. useTransform maps that range → opacity 0..1.
@@ -26,6 +29,26 @@ function Word({
 	const opacity = useTransform(progress, (v) =>
 		Math.min(1, Math.max(0, (v - range[0]) / (range[1] - range[0]))),
 	);
+
+	if (DISABLED) {
+		return (
+			<>
+				{addBreakBefore && <div className="h-10 w-full" />}
+				<span
+					className={`relative mr-1.5 md:mr-2 lg:mr-3 mt-1.5 md:mt-2 lg:mt-3 inline-block ${isMedium ? "font-medium tracking-tighter" : ""}`}
+				>
+					<span className="text-black/20">{children}</span>
+
+					<motion.span
+						className="absolute inset-0 text-black"
+						style={{ opacity: 1 }}
+					>
+						{children}
+					</motion.span>
+				</span>
+			</>
+		);
+	}
 
 	return (
 		<>
@@ -62,7 +85,7 @@ export default function Problem() {
 	const lastSentenceStart = words.indexOf("Your");
 
 	return (
-		<div ref={container} className="w-full h-[300dvh]">
+		<div ref={container} className={`w-full h-[${ELEMENT_HEIGHT * 100}dvh]`}>
 			<div className="sticky top-0 h-dvh flex flex-col items-center justify-center page-width">
 				<div className="text-4xl leading-[1.35] sm:text-4xl md:text-5xl lg:text-6xl font-light text-justify tracking-tighter justify-center text-black px-4 sm:px-6 md:px-0">
 					{words.map((word, i) => {

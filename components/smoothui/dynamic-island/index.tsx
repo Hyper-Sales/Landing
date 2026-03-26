@@ -65,7 +65,7 @@ const Ring = () => (
 					alt="Hyper Sales Logo"
 					width={32}
 					height={32}
-					className="w-full h-full object-contain"
+					className="w-auto h-full object-contain"
 				/>
 			</div>
 
@@ -142,7 +142,7 @@ export const ActiveCall = ({ isPaused = false }: { isPaused?: boolean }) => (
 					alt="Hyper Sales Logo"
 					width={32}
 					height={32}
-					className="w-full h-full object-contain"
+					className="w-auto h-full object-contain"
 				/>
 			</div>
 
@@ -266,6 +266,7 @@ export default function DynamicIsland({
 						custom={ANIMATION_VARIANTS[variantKey]}
 					>
 						<motion.div
+							suppressHydrationWarning
 							key={view}
 							variants={EXIT_VARIANTS}
 							custom={ANIMATION_VARIANTS[variantKey]}

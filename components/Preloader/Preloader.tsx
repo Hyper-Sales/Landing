@@ -4,14 +4,16 @@ import { useEffect, useState } from "react";
 import { opacity, slideUp } from "./anim";
 
 const words = [
-	"Hello",
-	"Bonjour",
-	"Ciao",
-	"Olà",
-	"やあ",
-	"Hallå",
-	"Guten tag",
-	"Hallo",
+	"Hyper",
+	"Iper",
+	"Híper",
+	"ハイパー",
+	"Υπέρ",
+	"Гипер",
+	"هايبر",
+	"היפר",
+	"하이퍼",
+	"Hyper",
 ];
 
 export function Preloader() {
