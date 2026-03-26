@@ -1,13 +1,14 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { legalLinks, navigationLinks, socialLinks } from "@/lib/constants";
 import { useState } from "react";
+import { addToNewsletter } from "@/services/newsletter.service";
 
 export default function Footer() {
 	const [email, setEmail] = useState("");
 
-	const handleSubmit = (e: React.FormEvent) => {
+	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
-		console.log(email);
+		await addToNewsletter(email);
 		setEmail("");
 	};
 	const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {

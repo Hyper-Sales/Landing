@@ -48,17 +48,17 @@ function getToolVisuals(type: ToolLineType): ToolVisuals {
 
 const DEMO_TRANSCRIPT: TranscriptLine[] = [
 	{
-		type: 'text',
+		type: "text",
 		speaker: "AI Agent",
 		text: "Hi Sarah, this is Ava from Hyper Sales. I'm calling to help you schedule a demo with our team.",
 	},
 	{
-		type: 'text',
+		type: "text",
 		speaker: "Lead",
 		text: "Hey! Yeah, I filled out the form earlier. I'd love to see how the voice agents work.",
 	},
 	{
-		type: 'text',
+		type: "text",
 		speaker: "AI Agent",
 		text: "Great! I can book that for you right now. Do you have a preferred date and time?",
 	},
@@ -219,12 +219,14 @@ const TypedTranscriptLine = memo(function TypedTranscriptLine({
 	if (!isActive) return null;
 
 	const bubbleClassName = isToolLine
-		? `relative max-w-[85%] rounded-xl whitespace-nowrap px-1 py-0 text-zinc-800 ${line.speaker === "Lead" ? "ml-auto" : "mr-auto"
-		}`
-		: `relative max-w-[85%] rounded-2xl px-3 py-2 text-[15px] lg:text-sm leading-snug ${line.speaker === "Lead"
-			? "ml-auto bg-blue-700 text-white rounded-br-sm"
-			: "mr-auto bg-[#E9E9EB] text-black dark:bg-[#262626] dark:text-white rounded-bl-sm"
-		}`;
+		? `relative max-w-[85%] rounded-xl whitespace-nowrap px-1 py-0 text-zinc-800 ${
+				line.speaker === "Lead" ? "ml-auto" : "mr-auto"
+			}`
+		: `relative max-w-[85%] rounded-2xl px-3 py-2 text-[15px] lg:text-sm leading-snug ${
+				line.speaker === "Lead"
+					? "ml-auto bg-blue-700 text-white rounded-br-sm"
+					: "mr-auto bg-[#E9E9EB] text-black dark:bg-[#262626] dark:text-white rounded-bl-sm"
+			}`;
 
 	const renderContent = () => {
 		if (line.type === "text") {
@@ -269,6 +271,38 @@ const TypedTranscriptLine = memo(function TypedTranscriptLine({
 		</motion.div>
 	);
 });
+
+const WAVE_BAR_COUNT = 5;
+const WAVE_DURATIONS = [0.4, 0.55, 0.35, 0.5, 0.45].map((d) => d * 2);
+
+function AudioWave({ isPaused }: { isPaused: boolean }) {
+	return (
+		<div className="absolute bottom-6 left-0 right-0 flex items-center justify-center gap-0.75">
+			{Array.from({ length: WAVE_BAR_COUNT }, (_, i) => (
+				<motion.span
+					key={i}
+					className="w-0.75 rounded-full bg-white/60"
+					animate={
+						isPaused
+							? { height: 4 }
+							: {
+									height: [4, 16, 4],
+								}
+					}
+					transition={
+						isPaused
+							? { duration: 0.2 }
+							: {
+									duration: WAVE_DURATIONS[i],
+									repeat: Infinity,
+									ease: "easeInOut",
+								}
+					}
+				/>
+			))}
+		</div>
+	);
+}
 
 export function TranscriptionPanel({
 	radiusH,
@@ -347,6 +381,8 @@ export function TranscriptionPanel({
 		[activeIndex, clearNextLineTimeout, isPaused],
 	);
 
+	const activeLine = activeIndex >= 0 ? DEMO_TRANSCRIPT[activeIndex] : null;
+
 	return (
 		<motion.div
 			initial={{ y: "100%" }}
@@ -388,6 +424,13 @@ export function TranscriptionPanel({
 					})}
 				</div>
 			</div>
+			<AudioWave
+				isPaused={
+					// Play only when Lead is speaking
+					!(activeLine?.type === "text" && activeLine?.speaker === "Lead") ||
+					isPaused
+				}
+			/>
 		</motion.div>
 	);
 }

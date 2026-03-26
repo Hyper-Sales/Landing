@@ -1,10 +1,12 @@
-import { resend } from "@/lib/resend";
+"use server";
+import { getResendClient } from "@/lib/resend";
 
 export async function addToNewsletter(
 	email: string,
 	firstName?: string,
 	lastName?: string,
 ) {
+	const resend = await getResendClient();
 	const { data, error } = await resend.contacts.create({
 		email,
 		firstName,

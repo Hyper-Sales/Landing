@@ -1,4 +1,4 @@
-import { resend } from "@/lib/resend";
+import { getResendClient } from "@/lib/resend";
 
 interface ContactEmailPayload {
 	firstName: string;
@@ -18,6 +18,7 @@ async function sendContactEmail(payload: ContactEmailPayload) {
 	const { firstName, lastName, email, company, phone, message, newsletter } =
 		payload;
 
+	const resend = await getResendClient();
 	const { data, error: resendError } = await resend.emails.send({
 		from: "Hyper Sales <contact@hyper-sales.com>",
 		to: ["contact@hyper-sales.com"],
