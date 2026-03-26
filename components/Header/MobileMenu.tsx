@@ -14,8 +14,13 @@ interface MobileMenuProps {
 const actionButtons = [
 	{
 		label: "Log in",
-		variant: "dark",
+		variant: "light",
 		href: `${clientEnv.NEXT_PUBLIC_APP_URL}/login`,
+	},
+	{
+		label: "Sign up",
+		variant: "dark",
+		href: `${clientEnv.NEXT_PUBLIC_APP_URL}/signup`,
 	},
 ];
 
@@ -91,11 +96,10 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 								animate="visible"
 								onClick={() => handleLinkClick(btn.href)}
 								className={cn(
-									`text-xl font-normal tracking-tighter text-center py-4 rounded-xl border-none cursor-pointer capitalize bg-blue-600 shadow-sm  text-white
-                `,
+									`text-xl font-normal tracking-tighter text-center py-4 rounded-xl cursor-pointer capitalize border border-solid`,
 									btn.variant === "light"
-										? "bg-white text-blue-600 border border-blue-600"
-										: "",
+										? "bg-white text-blue-600 border-blue-600"
+										: "bg-blue-600 text-white border-white",
 								)}
 							>
 								{btn.label}

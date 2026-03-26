@@ -11,9 +11,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useIsMobile } from "@/hooks/useMediaQuery";
-import { CoolButtonHeader } from "../CoolButtonHeader";
+import { LoginButton, SignupButton } from "../AuthActionButtons";
 import { DesktopNav } from "./DesktopNav";
+import { clientEnv } from "@/lib/env";
 import { MobileMenu } from "./MobileMenu";
+import { useRouter } from "next/navigation";
 
 interface MobileMenuBtnProps {
 	isOpen: boolean;
@@ -80,6 +82,8 @@ export function HeaderExperimental() {
 		return () => window.removeEventListener("resize", handleResize);
 	}, []);
 
+	const router = useRouter();
+
 	return (
 		<motion.header
 			style={{ y: isMobile || isMobileMenuOpen ? 0 : smoothY }}
@@ -99,8 +103,16 @@ export function HeaderExperimental() {
 
 			<DesktopNav />
 
-			<div className="flex items-center gap-4 lg:gap-6">
-				<CoolButtonHeader />
+			<div className="flex items-center gap-0.5 lg:gap-6">
+				<LoginButton
+					className={isMobile ? "scale-85" : ""}
+					text="Login"
+					url={`${clientEnv.NEXT_PUBLIC_APP_URL}/login`}
+				/>
+				<SignupButton
+					className={isMobile ? "scale-85" : ""}
+					onClick={() => router.push(`${clientEnv.NEXT_PUBLIC_APP_URL}/signup`)}
+				/>
 
 				<MobileMenuBtn
 					isOpen={isMobileMenuOpen}
