@@ -1,7 +1,4 @@
-import { Resend } from "resend";
-import { serverEnv } from "@/lib/env";
-
-const resend = new Resend(serverEnv.RESEND_API_KEY);
+import { resend } from "@/lib/resend";
 
 interface ContactEmailPayload {
 	firstName: string;
@@ -10,7 +7,7 @@ interface ContactEmailPayload {
 	company?: string;
 	phone?: string;
 	message: string;
-	waitlist: boolean;
+	newsletter: boolean;
 }
 
 export const emailServerService = {
@@ -18,7 +15,7 @@ export const emailServerService = {
 };
 
 async function sendContactEmail(payload: ContactEmailPayload) {
-	const { firstName, lastName, email, company, phone, message, waitlist } =
+	const { firstName, lastName, email, company, phone, message, newsletter } =
 		payload;
 
 	const { data, error: resendError } = await resend.emails.send({
@@ -32,7 +29,7 @@ async function sendContactEmail(payload: ContactEmailPayload) {
         <p><strong>Email:</strong> ${email}</p>
         <p><strong>Company:</strong> ${company || "—"}</p>
         <p><strong>Phone:</strong> ${phone || "—"}</p>
-        <p><strong>Waitlist:</strong> ${waitlist ? "Yes ✅" : "No"}</p>
+        <p><strong>Newsletter:</strong> ${newsletter ? "Yes" : "No"}</p>
         <hr />
         <p><strong>Message:</strong></p>
         <p>${message}</p>

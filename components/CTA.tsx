@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { WaitlistForm } from "./WaitlistForm";
+import { NewsletterForm } from "./NewsletterForm";
 import { cn } from "@/lib/utils";
 import { AnimatedGridPattern } from "./ui/animated-grid-pattern";
 const thumbSize = 14;
@@ -171,7 +171,7 @@ export function CTA() {
 							agents.
 						</p>
 					</div>
-					<WaitlistForm />
+					<NewsletterForm />
 				</div>
 
 				{/* Right Calculator Panel */}

@@ -1,7 +1,19 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { legalLinks, navigationLinks, socialLinks } from "@/lib/constants";
+import { useState } from "react";
 
 export default function Footer() {
+	const [email, setEmail] = useState("");
+
+	const handleSubmit = (e: React.FormEvent) => {
+		e.preventDefault();
+		console.log(email);
+		setEmail("");
+	};
+	const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		setEmail(e.target.value);
+	};
+
 	return (
 		<section className="dark bg-[#0D3897] py-32 lg:pt-42 lg:pb-0 text-foreground w-full">
 			<div className="w-full">
@@ -16,7 +28,9 @@ export default function Footer() {
 								<p className="font-normal tracking-tight text-base lg:text-xl">
 									Get Support:{" "}
 								</p>
-								<a href="#" className="hover:underline">contact@hyper-sales.com</a>
+								<a href="#" className="hover:underline">
+									contact@hyper-sales.com
+								</a>
 							</div>
 						</div>
 
@@ -59,14 +73,19 @@ export default function Footer() {
 					<div className="mt-20 flex flex-col justify-between gap-15 lg:flex-row">
 						<div className="flex w-full max-w-md flex-col gap-10">
 							<div className="space-y-1 text-base font-normal tracking-tight lg:text-xl">
-								<p>Sign up for our waitlist: </p>
-								<form className="flex w-full items-end border-b border-b-foreground/20">
+								<p>Join our newsletter: </p>
+								<form
+									className="flex w-full items-end border-b border-b-foreground/20"
+									onSubmit={handleSubmit}
+								>
 									<input
 										suppressHydrationWarning
 										data-slot="input"
 										className="h-9 w-full bg-transparent text-base outline-none mt-8 border-0 p-0 uppercase placeholder:text-foreground/35 focus-visible:ring-0 lg:text-base disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
 										placeholder="email*"
 										type="text"
+										value={email}
+										onChange={handleEmailChange}
 									/>
 									<button
 										suppressHydrationWarning
@@ -111,7 +130,6 @@ export default function Footer() {
 						hyper
 					</h5>
 				</div>
-
 			</div>
 		</section>
 	);

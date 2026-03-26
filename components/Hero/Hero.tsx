@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { WaitlistForm } from "../WaitlistForm";
+import { NewsletterForm } from "../NewsletterForm";
 import { Iphone } from "./iphone";
 
 interface Hero47Props {
@@ -32,7 +32,7 @@ const Hero47 = ({
 						journey. Easy setup, infinite possibilities, and a voice your
 						customers will appreciate.
 					</p>
-					<WaitlistForm />
+					<NewsletterForm />
 				</div>
 				<div className="relative z-10">
 					<div className="absolute top-2.5 left-1/2! h-[92%]! w-[69%]! -translate-x-[52%] overflow-hidden rounded-[35px]">

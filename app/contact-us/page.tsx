@@ -27,14 +27,14 @@ export default function ContactUs({ searchParams }: PageProps) {
 		company: "",
 		phone: "",
 		message: contentFromParams || "",
-		waitlist: false,
+		newsletter: false,
 	};
 
 	const [formData, setFormData] = useState(defaultFormData);
 
-	const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
-		"idle",
-	);
+	const [status, setStatus] = useState<
+		"idle" | "loading" | "success" | "error"
+	>("idle");
 	const [errorMessage, setErrorMessage] = useState("");
 
 	useEffect(() => {
@@ -56,7 +56,7 @@ export default function ContactUs({ searchParams }: PageProps) {
 
 	const handleCheckboxChange = (checked: boolean) => {
 		if (status === "error") setStatus("idle");
-		setFormData((prev) => ({ ...prev, waitlist: checked }));
+		setFormData((prev) => ({ ...prev, newsletter: checked }));
 	};
 
 	const handleSubmit = async (e: React.SubmitEvent) => {
@@ -64,7 +64,9 @@ export default function ContactUs({ searchParams }: PageProps) {
 
 		const parseResult = contactSchema.safeParse(formData);
 		if (!parseResult.success) {
-			setErrorMessage(parseResult.error.issues[0]?.message || "Invalid input data");
+			setErrorMessage(
+				parseResult.error.issues[0]?.message || "Invalid input data",
+			);
 			setStatus("error");
 			return;
 		}
@@ -76,7 +78,11 @@ export default function ContactUs({ searchParams }: PageProps) {
 			setStatus("success");
 			setFormData(defaultFormData);
 		} catch (err) {
-			setErrorMessage(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+			setErrorMessage(
+				err instanceof Error
+					? err.message
+					: "Something went wrong. Please try again.",
+			);
 			setStatus("error");
 		}
 	};
@@ -111,7 +117,10 @@ export default function ContactUs({ searchParams }: PageProps) {
 								href="mailto:hello@studio.com"
 								className="group flex items-center gap-2 text-sm sm:text-sm whitespace-nowrap"
 							>
-								<Mail className="size-4 sm:size-5 text-muted-foreground" aria-hidden="true" />
+								<Mail
+									className="size-4 sm:size-5 text-muted-foreground"
+									aria-hidden="true"
+								/>
 								<span className="group-hover:underline">
 									contact@hyper-sales.com
 								</span>
@@ -120,7 +129,10 @@ export default function ContactUs({ searchParams }: PageProps) {
 								href="tel:+972 54 777 7340"
 								className="group flex items-center gap-2 text-sm sm:text-sm whitespace-nowrap"
 							>
-								<Phone className="size-4 sm:size-5 text-muted-foreground" aria-hidden="true" />
+								<Phone
+									className="size-4 sm:size-5 text-muted-foreground"
+									aria-hidden="true"
+								/>
 								<span className="group-hover:underline whitespace-nowrap">
 									+972 54 777 7340
 								</span>
@@ -177,7 +189,10 @@ export default function ContactUs({ searchParams }: PageProps) {
 									</div>
 									<div className="gap-3 flex w-full flex-col">
 										<Label htmlFor="company">
-											Company <span className="text-muted-foreground font-normal">(Optional)</span>
+											Company{" "}
+											<span className="text-muted-foreground font-normal">
+												(Optional)
+											</span>
 										</Label>
 										<Input
 											id="company"
@@ -223,17 +238,17 @@ export default function ContactUs({ searchParams }: PageProps) {
 								</div>
 								<div className="flex items-center space-x-2">
 									<Checkbox
-										id="waitlist"
-										name="waitlist"
-										checked={formData.waitlist}
+										id="newsletter"
+										name="newsletter"
+										checked={formData.newsletter}
 										onCheckedChange={handleCheckboxChange}
 										disabled={status === "loading"}
 									/>
 									<Label
-										htmlFor="waitlist"
+										htmlFor="newsletter"
 										className="font-normal cursor-pointer"
 									>
-										Sign me up for the waitlist
+										Join our newsletter
 									</Label>
 								</div>
 								<div className="relative min-h-[24px] flex items-center">
@@ -247,7 +262,8 @@ export default function ContactUs({ searchParams }: PageProps) {
 												transition={{ duration: 0.25, ease: "easeInOut" }}
 												className="absolute inset-0 text-sm text-destructive font-medium"
 											>
-												{errorMessage || "Something went wrong. Please try again."}
+												{errorMessage ||
+													"Something went wrong. Please try again."}
 											</motion.p>
 										)}
 

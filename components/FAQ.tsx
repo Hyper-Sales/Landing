@@ -6,6 +6,7 @@ import {
 } from "@/components/CustomAccordion";
 import { SectionDescription } from "./SectionDescription";
 import { SectionHeading } from "./SectionHeading";
+import Link from "next/link";
 
 const faqs: AccordionItem[] = [
 	{
@@ -57,9 +58,12 @@ export default function FAQ() {
 				<SectionHeading>Everything you need to know</SectionHeading>
 				<SectionDescription className="max-w-full">
 					Do you have any further questions? Contact us through our{" "}
-					<span className="underline cursor-pointer hover:text-blue-600">
+					<Link
+						href="/contact-us"
+						className="underline cursor-pointer hover:text-blue-600"
+					>
 						contact page
-					</span>
+					</Link>
 					.
 				</SectionDescription>
 			</div>
