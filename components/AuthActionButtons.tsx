@@ -82,11 +82,11 @@ export function LoginButton({
 			onClick={routeToLogin}
 			className={cn(
 				"relative overflow-hidden border-[1.5px] text-[15px] font-medium tracking-tight font-untitled-sans  px-5 py-2.5 rounded-full  no-underline cursor-pointer flex flex-row items-center active:scale-97 backdrop-blur-md",
+				"bg-white/70",
 				className,
 			)}
 			style={{
 				borderColor: colors.text,
-				backgroundColor: colors.background,
 				color: colors.text,
 			}}
 		>
