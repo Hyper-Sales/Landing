@@ -21,8 +21,8 @@ const Hero47 = ({
 	className,
 }: Hero47Props) => {
 	return (
-		<section className={cn("md:h-dvh page-width py-30", className)}>
-			<div className="container flex flex-col items-center gap-22 lg:my-0 lg:flex-row">
+		<section className={cn("page-width py-30", className)}>
+			<div className="container flex flex-col items-center justify-center justify-self-center gap-22 lg:my-0 lg:flex-row">
 				<div className="flex flex-col items-center text-center lg:items-start lg:text-left gap-4 lg:gap-7 lg:w-3xl">
 					<h2 className="text-[2.5rem] leading-none font-medium font-roboto tracking-tighter text-foreground sm:text-4xl md:text-5xl lg:text-6xl xl:text-[5.5rem] max-w-2xl">
 						<span>Professional voice agents. Zero lines of code.</span>
@@ -43,7 +43,7 @@ const Hero47 = ({
 							className="object-cover object-[50%_0%]"
 						/>
 					</div>
-					<div className="w-[324px]">
+					<div className="w-81">
 						<Iphone />
 					</div>
 				</div>

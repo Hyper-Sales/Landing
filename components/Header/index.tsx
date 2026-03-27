@@ -103,7 +103,7 @@ export function HeaderExperimental() {
 
 			<DesktopNav />
 
-			<div className="flex items-center gap-0.5 lg:gap-6">
+			<div className="flex items-center gap-0.5 sm:gap-4">
 				<LoginButton
 					className={isMobile ? "scale-85" : ""}
 					text="Login"
