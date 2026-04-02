@@ -1,5 +1,6 @@
 "use client";
 
+import { clientEnv } from "@/lib/env";
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 
@@ -28,8 +29,7 @@ export function PricingCard({
 	const router = useRouter();
 
 	const handleAction = () => {
-		const message = `I would like to buy a ${title} subscription`;
-		router.push(`/contact-us?message=${encodeURIComponent(message)}`);
+		router.push(`${clientEnv.NEXT_PUBLIC_APP_URL}/signup`);
 	};
 
 	return (
@@ -37,7 +37,7 @@ export function PricingCard({
 			className={cn(
 				"flex flex-col p-6 md:p-8 rounded-xl border flex-1 relative transition-all duration-300",
 				variant === "primary" &&
-				"border-transparent bg-blue-700 text-white transform lg:-translate-y-4 md:scale-[1.02]",
+					"border-transparent bg-blue-700 text-white transform lg:-translate-y-4 md:scale-[1.02]",
 				variant === "enterprise" && "border-slate-200 bg-slate-100 ",
 				variant === "basic" && "border-slate-200 bg-white ",
 			)}
