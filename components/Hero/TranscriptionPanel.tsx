@@ -391,7 +391,7 @@ export function TranscriptionPanel({
 				duration: 0.8,
 				ease: [0.32, 0.72, 0, 1],
 			}}
-			className="absolute left-0 right-0 z-20 overflow-hidden bg-black"
+			className="absolute left-[50%] translate-x-[-50%] z-20 overflow-hidden bg-black w-[101%]"
 			style={{
 				bottom: 0,
 				height: "70%",
@@ -426,9 +426,8 @@ export function TranscriptionPanel({
 			</div>
 			<AudioWave
 				isPaused={
-					// Play only when Lead is speaking
-					!(activeLine?.type === "text" && activeLine?.speaker === "Lead") ||
-					isPaused
+					// Play only when someone is speaking
+					!(activeLine?.type === "text") || isPaused
 				}
 			/>
 		</motion.div>
