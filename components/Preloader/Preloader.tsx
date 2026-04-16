@@ -61,7 +61,7 @@ export function Preloader() {
 			variants={slideUp}
 			initial="initial"
 			exit="exit"
-			className="h-dvh w-screen flex items-center justify-center fixed z-99 bg-[#0D3897]"
+			className="h-dvh w-screen flex items-center justify-center fixed z-999999999 bg-[#0D3897]"
 		>
 			{dimension.width > 0 && (
 				<>
