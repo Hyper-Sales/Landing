@@ -5,6 +5,7 @@ import { Toaster } from "sonner";
 import "./globals.css";
 import { HeaderExperimental } from "@/components/Header/index";
 import { clientEnv } from "@/lib/env";
+import Widget from "@/components/Widget";
 
 const googleSans = Google_Sans({
 	variable: "--font-google-sans",
@@ -258,6 +259,7 @@ export default function RootLayout({
 				<HeaderExperimental />
 				{/* <Header /> */}
 				{children}
+				<Widget />
 			</body>
 		</html>
 	);

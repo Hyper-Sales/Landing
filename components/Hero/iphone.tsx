@@ -31,7 +31,7 @@ const PHONE_VISIBILITY_THRESHOLD = 0.25;
 const PHONE_INTERSECTION_OPTIONS = { threshold: PHONE_VISIBILITY_THRESHOLD };
 
 export function Iphone({
-	src = "https://res.cloudinary.com/di6tqrg5y/image/upload/v1772535424/Device_Homescreen_4_y2zknh.svg",
+	src = "/images/Iphone_HomeScreen.svg",
 	className,
 	style,
 	...props
