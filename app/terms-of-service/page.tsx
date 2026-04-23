@@ -25,8 +25,8 @@ export default function TermsOfServicePage() {
 					<h1 className="text-8xl tracking-tight font-medium text-black text-center leading-[1.1]">
 						Terms of Service
 					</h1>
-					<p className="text-sm  font-medium text-center text-stone-700 uppercase tracking-[1px]">
-						Last updated: February 16, 2026
+					<p className="text-sm font-medium text-center text-stone-700 uppercase tracking-[1px]">
+						Last updated: April 23, 2026
 					</p>
 				</div>
 
@@ -746,7 +746,7 @@ export default function TermsOfServicePage() {
 								<p className="font-medium">Hyper Sales Legal Team</p>
 								<p>Email: contact@hyper-sales.com</p>
 								<p>Address: Huhit Street, Afula 24, Israel</p>
-								<p>Phone: +972-54-777-7340</p>
+								<p>Phone: +972-53-719-0123</p>
 							</div>
 							<P>
 								We are committed to addressing your concerns promptly and will

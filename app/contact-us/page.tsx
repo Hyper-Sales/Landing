@@ -126,7 +126,7 @@ export default function ContactUs({ searchParams }: PageProps) {
 								</span>
 							</a>
 							<a
-								href="tel:+972 54 777 7340"
+								href="tel:+972537190123"
 								className="group flex items-center gap-2 text-sm sm:text-sm whitespace-nowrap"
 							>
 								<Phone
@@ -134,7 +134,7 @@ export default function ContactUs({ searchParams }: PageProps) {
 									aria-hidden="true"
 								/>
 								<span className="group-hover:underline whitespace-nowrap">
-									+972 54 777 7340
+									+972 53 719 0123
 								</span>
 							</a>
 						</div>
