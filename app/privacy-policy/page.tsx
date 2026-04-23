@@ -147,7 +147,8 @@ export default function PrivacyPolicyPage() {
 
 							<H3>Usage and Billing Data</H3>
 							<P>
-								To manage your subscription plan and usage alerts, we collect and track:
+								To manage your subscription plan and usage alerts, we collect
+								and track:
 							</P>
 							<UL>
 								<LI>
@@ -162,7 +163,8 @@ export default function PrivacyPolicyPage() {
 								</LI>
 								<LI>
 									<strong>Billing Records:</strong> Records of subscription
-									payments and any applicable refunds, retained for financial and legal compliance
+									payments and any applicable refunds, retained for financial
+									and legal compliance
 								</LI>
 							</UL>
 
@@ -204,7 +206,8 @@ export default function PrivacyPolicyPage() {
 									Enterprise plans
 								</LI>
 								<LI>
-									Send 80% usage alerts via email, in-app notifications, and dashboard alerts
+									Send 80% usage alerts via email, in-app notifications, and
+									dashboard alerts
 								</LI>
 								<LI>
 									To facilitate authorized business communications and customer
@@ -294,7 +297,14 @@ export default function PrivacyPolicyPage() {
 									data storage and computing
 								</LI>
 								<LI>
-									<strong>Payment Processor (Merchant of Record):</strong> Our Merchant of Record provider handles all subscription billing, refunds, and global tax compliance securely. Usage data is shared with our MoR provider only to the extent necessary to process payments, issue refunds, calculate and remit applicable taxes (VAT/GST/sales tax), and comply with tax regulations. Our current MoR provider is Creem (Armitage Labs OÜ). You can review Creem&apos;s privacy practices at{" "}
+									<strong>Payment Processor (Merchant of Record):</strong> Our
+									Merchant of Record provider handles all subscription billing,
+									refunds, and global tax compliance securely. Usage data is
+									shared with our MoR provider only to the extent necessary to
+									process payments, issue refunds, calculate and remit
+									applicable taxes (VAT/GST/sales tax), and comply with tax
+									regulations. Our current MoR provider is Creem (Armitage Labs
+									OÜ). You can review Creem&apos;s privacy practices at{" "}
 									<a
 										href="https://www.creem.io/privacy"
 										target="_blank"
@@ -457,9 +467,8 @@ export default function PrivacyPolicyPage() {
 							<P>
 								Opt out of marketing communications by following unsubscribe
 								instructions in emails or contacting us. Note: usage alerts (80%
-								plan usage notifications) are service-critical
-								notifications and cannot be opted out of while your account is
-								active.
+								plan usage notifications) are service-critical notifications and
+								cannot be opted out of while your account is active.
 							</P>
 
 							<H3>Right to Account Deletion</H3>
@@ -470,7 +479,8 @@ export default function PrivacyPolicyPage() {
 
 							<P>
 								<strong>
-									To exercise your rights, contact us at: contact@hyper-sales.com
+									To exercise your rights, contact us at:
+									contact@hyper-sales.com
 								</strong>
 							</P>
 						</Section>
@@ -635,8 +645,9 @@ export default function PrivacyPolicyPage() {
 							</P>
 							<P>
 								All user data stored in our platform (such as call recordings,
-								transcriptions, conversation data, and usage minutes) originates exclusively from phone calls, direct
-								user input, and platform interactions — never from Google APIs.
+								transcriptions, conversation data, and usage minutes) originates
+								exclusively from phone calls, direct user input, and platform
+								interactions — never from Google APIs.
 							</P>
 
 							<H3>Limited Use Requirements</H3>
@@ -878,7 +889,7 @@ export default function PrivacyPolicyPage() {
 								<p className="font-medium">Hyper Sales Privacy Team</p>
 								<p>Email: contact@hyper-sales.com</p>
 								<p>Address: Huhit Street, Afula 24, Israel</p>
-								<p>Phone: +972-54-777-7340</p>
+								<p>Phone: +972-53-719-0123</p>
 							</div>
 							<P>
 								We are committed to resolving any privacy-related concerns

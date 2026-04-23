@@ -746,7 +746,7 @@ export default function TermsOfServicePage() {
 								<p className="font-medium">Hyper Sales Legal Team</p>
 								<p>Email: contact@hyper-sales.com</p>
 								<p>Address: Huhit Street, Afula 24, Israel</p>
-								<p>Phone: +972-54-777-7340</p>
+								<p>Phone: +972-53-719-0123</p>
 							</div>
 							<P>
 								We are committed to addressing your concerns promptly and will
