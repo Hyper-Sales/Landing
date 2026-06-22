@@ -113,7 +113,6 @@ export function HeaderExperimental() {
 					className={isMobile ? "scale-85" : ""}
 					onClick={() => router.push(`${clientEnv.NEXT_PUBLIC_APP_URL}/signup`)}
 				/>
-
 				<MobileMenuBtn
 					isOpen={isMobileMenuOpen}
 					onToggle={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

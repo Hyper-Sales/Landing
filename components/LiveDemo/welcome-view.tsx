@@ -216,7 +216,7 @@ export default function WelcomeView({
 		>
 			<section
 				className={cn(
-					"h-full flex flex-col shrink-0 items-stretch justify-center gap-16 text-center p-8 w-[40ch]",
+					"h-full flex flex-col items-stretch justify-center gap-16 text-center p-8 max-w-[40ch] min-w-[30ch]",
 				)}
 			>
 				<h3 className="text-[1.5rem] tracking-tighter font-roboto leading-[1.1] font-medium text-left">
