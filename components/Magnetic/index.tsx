@@ -34,8 +34,7 @@ export function Magnetic({ children }: { children: React.ReactNode }) {
 		});
 	}, [children]);
 
-	return (
-		// eslint-disable-next-line react-hooks/refs
-		React.cloneElement(children as React.ReactElement<any>, { ref: magnetic }) // eslint-disable-line @typescript-eslint/no-explicit-any
-	);
+	return React.cloneElement(children as React.ReactElement<any>, {
+		ref: magnetic,
+	});
 }
