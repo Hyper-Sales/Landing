@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { PhoneInput } from "@/components/ui/phone-input";
-import { PhoneNumberContext } from "@/contexts/PhoneNumber";
+import { LiveDemoContext } from "@/components/LiveDemo/contexts/LiveDemo";
 import { useVerification } from "@/hooks/useVerification";
 import { TerminalVerificationStatus } from "@/models/Verification";
 import { collectClientSessionData } from "@/lib/session_data";
@@ -27,15 +27,14 @@ export default function WelcomeView({
 	const { start: onStartCall } = useSessionContext();
 
 	// Phone Number Context
-	const phoneNumberContext = useContext(PhoneNumberContext);
-	if (!phoneNumberContext)
-		throw new Error("PhoneNumberContext is not available");
+	const liveDemoContext = useContext(LiveDemoContext);
+	if (!liveDemoContext) throw new Error("LiveDemoContext is not available");
 	const {
 		phoneNumber,
 		setPhoneNumber,
 		verifiedPhoneNumber,
 		setVerifiedPhoneNumber,
-	} = phoneNumberContext;
+	} = liveDemoContext;
 
 	// setVerifiedPhoneNumber("+972542852255"); // Clear verified phone number on mount
 
@@ -216,7 +215,7 @@ export default function WelcomeView({
 		>
 			<section
 				className={cn(
-					"h-full flex flex-col shrink-0 items-stretch justify-center gap-16 text-center p-8 w-[40ch]",
+					"h-full flex flex-col items-stretch justify-center gap-16 text-center p-8 max-w-[40ch] min-w-[30ch]",
 				)}
 			>
 				<h3 className="text-[1.5rem] tracking-tighter font-roboto leading-[1.1] font-medium text-left">

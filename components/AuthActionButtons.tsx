@@ -31,18 +31,14 @@ export function SignupButton({
 			onClick={onClick}
 			disabled={disabled}
 			className={cn(
-				`group inline-flex items-center justify-center gap-2 
-                rounded-full bg-blue-700 hover:bg-blue-600 border border-stone-500 px-6 py-3 cursor-pointer 
-                font-sans font-semibold text-white no-underline 
-                transition-all duration-200 ease-out
-                active:scale-98 disabled:opacity-70 disabled:cursor-not-allowed
-                `,
+				"group inline-flex items-center justify-center gap-2 relative",
+				"rounded-full bg-blue-700 hover:bg-blue-600 border border-stone-500 px-6 py-3 cursor-pointer",
+				"font-sans font-semibold text-white no-underline",
+				"transition-all duration-200 ease-out",
+				"active:scale-98 disabled:opacity-70 disabled:cursor-not-allowed",
 				className,
 			)}
 		>
-			{/* Subtle shine effect on hover */}
-			<span className="absolute inset-0 w-full h-full bg-linear-to-r from-transparent via-white/10 to-transparent -translate-x-full pointer-events-none rounded-full" />
-
 			<span className="relative flex items-center gap-2">
 				Sign Up
 				{isLoading ? (
@@ -81,7 +77,8 @@ export function LoginButton({
 			onMouseLeave={() => setisHovered(false)}
 			onClick={routeToLogin}
 			className={cn(
-				"relative overflow-hidden border-[1.5px] text-[15px] font-medium tracking-tight font-untitled-sans  px-5 py-2.5 rounded-full  no-underline cursor-pointer flex flex-row items-center active:scale-97 backdrop-blur-md",
+				"relative overflow-hidden border-[1.5px] text-[15px] font-medium tracking-tight font-untitled-sans px-5 py-2.5 rounded-full no-underline cursor-pointer active:scale-97 backdrop-blur-md",
+				"flex flex-row items-center",
 				"bg-white/70",
 				className,
 			)}
