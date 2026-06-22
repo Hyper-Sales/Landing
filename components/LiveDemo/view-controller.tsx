@@ -4,7 +4,7 @@ import { AnimatePresence, motion, type MotionProps } from "motion/react";
 import { useSessionContext } from "@livekit/components-react";
 import SessionView from "./session-view";
 import WelcomeView from "./welcome-view";
-import { PhoneNumberProvider } from "@/contexts/PhoneNumber";
+import { LiveDemoProvider } from "@/components/LiveDemo/contexts/LiveDemo";
 import { cn } from "@/lib/utils";
 
 const MotionWelcomeView = motion.create(WelcomeView);
@@ -36,7 +36,7 @@ export default function ViewController({ widgetId }: { widgetId: string }) {
 	const sessionVariant = showWelcome ? "split" : "full";
 
 	return (
-		<PhoneNumberProvider>
+		<LiveDemoProvider>
 			<div
 				className={cn(
 					"flex flex-col min-[1160px]:flex-row justify-center items-center gap-2.5",
@@ -72,6 +72,6 @@ export default function ViewController({ widgetId }: { widgetId: string }) {
 					/>
 				</AnimatePresence>
 			</div>
-		</PhoneNumberProvider>
+		</LiveDemoProvider>
 	);
 }

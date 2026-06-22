@@ -3,22 +3,27 @@
 import { createContext, useCallback, useEffect, useState } from "react";
 // Utils
 import { getCookie, setCookie } from "@/lib/client_cookies";
+import { setSessionId as setSessionIdCookie } from "@/lib/session";
 
-export const PhoneNumberContext = createContext<{
+export const LiveDemoContext = createContext<{
 	phoneNumber?: string;
 	setPhoneNumber: (value: string) => void;
 	verifiedPhoneNumber?: string;
 	setVerifiedPhoneNumber: (value: string) => void;
+	sessionId?: string;
 } | null>(null);
 
-export function PhoneNumberProvider({
-	children,
-}: {
-	children: React.ReactNode;
-}) {
-	const [phoneNumber, setPhoneNumber] = useState<string>();
-	const [verifiedPhoneNumber, setVerifiedPhoneNumber] = useState<string>();
+export function LiveDemoProvider({ children }: { children: React.ReactNode }) {
+	const [sessionId, setSessionId] = useState<string>();
+	useEffect(() => {
+		let sessionId = getCookie("session_id");
+		if (!sessionId) sessionId = crypto.randomUUID();
+		// eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydrate from cookie (external source)
+		setSessionId(sessionId);
+		setSessionIdCookie(sessionId);
+	}, []);
 
+	const [phoneNumber, setPhoneNumber] = useState<string>();
 	useEffect(() => {
 		const saved = getCookie("phone_number");
 		// eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydrate from cookie (external source)
@@ -30,16 +35,19 @@ export function PhoneNumberProvider({
 		setCookie("phone_number", value, 30);
 	}, []);
 
+	const [verifiedPhoneNumber, setVerifiedPhoneNumber] = useState<string>();
+
 	return (
-		<PhoneNumberContext.Provider
+		<LiveDemoContext.Provider
 			value={{
 				phoneNumber,
 				setPhoneNumber: updatePhoneNumber,
 				verifiedPhoneNumber,
 				setVerifiedPhoneNumber,
+				sessionId,
 			}}
 		>
 			{children}
-		</PhoneNumberContext.Provider>
+		</LiveDemoContext.Provider>
 	);
 }

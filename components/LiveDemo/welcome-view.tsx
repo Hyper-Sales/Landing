@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { PhoneInput } from "@/components/ui/phone-input";
-import { PhoneNumberContext } from "@/contexts/PhoneNumber";
+import { LiveDemoContext } from "@/components/LiveDemo/contexts/LiveDemo";
 import { useVerification } from "@/hooks/useVerification";
 import { TerminalVerificationStatus } from "@/models/Verification";
 import { collectClientSessionData } from "@/lib/session_data";
@@ -27,15 +27,14 @@ export default function WelcomeView({
 	const { start: onStartCall } = useSessionContext();
 
 	// Phone Number Context
-	const phoneNumberContext = useContext(PhoneNumberContext);
-	if (!phoneNumberContext)
-		throw new Error("PhoneNumberContext is not available");
+	const liveDemoContext = useContext(LiveDemoContext);
+	if (!liveDemoContext) throw new Error("LiveDemoContext is not available");
 	const {
 		phoneNumber,
 		setPhoneNumber,
 		verifiedPhoneNumber,
 		setVerifiedPhoneNumber,
-	} = phoneNumberContext;
+	} = liveDemoContext;
 
 	// setVerifiedPhoneNumber("+972542852255"); // Clear verified phone number on mount
 
