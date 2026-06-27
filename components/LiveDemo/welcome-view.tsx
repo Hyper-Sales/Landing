@@ -36,7 +36,7 @@ export default function WelcomeView({
 		setVerifiedPhoneNumber,
 	} = liveDemoContext;
 
-	// setVerifiedPhoneNumber("+972542852255"); // Clear verified phone number on mount
+	// setVerifiedPhoneNumber("+972542852255"); // Set verified phone number for testing
 
 	// Loading state
 	const [loading, setLoading] = useState<boolean>(false);
@@ -215,7 +215,7 @@ export default function WelcomeView({
 		>
 			<section
 				className={cn(
-					"h-full flex flex-col items-stretch justify-center gap-16 text-center p-8 max-w-[40ch] min-w-[30ch]",
+					"h-full flex flex-col items-stretch justify-center gap-6 min-[600px]:gap-16 text-center p-4 min-[600px]:p-8 max-w-[40ch] min-w-0 relative",
 				)}
 			>
 				<h3 className="text-[1.5rem] tracking-tighter font-roboto leading-[1.1] font-medium text-left">

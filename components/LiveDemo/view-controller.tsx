@@ -54,7 +54,7 @@ export default function ViewController({ widgetId }: { widgetId: string }) {
 							exit="hidden"
 							transition={TRANSITION}
 							className={cn(
-								"basis-0 min-w-0 h-auto shrink aspect-square bg-accent",
+								"basis-0 min-w-0 h-auto shrink min-[600px]:aspect-square bg-accent",
 								"shadow-[inset_0_0_48px_accent]",
 							)}
 							widgetId={widgetId}

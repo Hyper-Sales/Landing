@@ -197,7 +197,6 @@ export async function getOrCreateClient(
 			.insert({
 				phone_number: phone_number,
 				business_id: business_id,
-				created_by_type: "system",
 			})
 			.select("*")
 			.single();
