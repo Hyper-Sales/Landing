@@ -43,19 +43,17 @@ export async function POST(req: NextRequest) {
 			serverEnv.LIVEKIT_AGENT_NAME;
 
 		// Build room name from widget ID and phone number
-		const roomName = buildRoomName({
-			widget_id: widgetId,
-			phone_number: phoneNumber,
-		});
+		const roomName = buildRoomName({ phoneNumber });
 
 		// Generate participant token with random identity
 		const participantName = "user";
-		const participantIdentity = `live_demo_user_${Math.floor(Math.random() * 10_000)}`;
-		const participantToken = await createParticipantToken(
-			{ identity: participantIdentity, name: participantName },
+		const participantIdentity = `liveDemoUser_${phoneNumber}_${Math.floor(Math.random() * 10_000)}`;
+		const participantToken = await createParticipantToken({
+			userInfo: { identity: participantIdentity, name: participantName },
 			roomName,
 			agentName,
-		);
+			agentMetadata: `{"widget_id": "${widgetId}"}`,
+		});
 
 		// Return connection details
 		const data: ConnectionDetails = {
@@ -76,11 +74,19 @@ export async function POST(req: NextRequest) {
 	}
 }
 
-function createParticipantToken(
-	userInfo: AccessTokenOptions,
-	roomName: string,
-	agentName?: string,
-): Promise<string> {
+function createParticipantToken({
+	userInfo,
+	roomName,
+	roomMetadata,
+	agentName,
+	agentMetadata,
+}: {
+	userInfo: AccessTokenOptions;
+	roomName: string;
+	roomMetadata?: string;
+	agentName?: string;
+	agentMetadata?: string;
+}): Promise<string> {
 	const at = new AccessToken(API_KEY, API_SECRET, {
 		...userInfo,
 		ttl: "30m",
@@ -96,7 +102,8 @@ function createParticipantToken(
 
 	if (agentName) {
 		at.roomConfig = new RoomConfiguration({
-			agents: [{ agentName }],
+			agents: [{ agentName, metadata: agentMetadata }],
+			metadata: roomMetadata,
 		});
 	}
 

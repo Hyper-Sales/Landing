@@ -1,19 +1,10 @@
-import { customRandom, random } from 'nanoid';
+import { customAlphabet } from "nanoid";
+import { alphanumeric } from "nanoid-dictionary";
 
-function buildRoomName({
-  widget_id,
-  phone_number,
-}: {
-  widget_id: string;
-  phone_number: string;
-}): string {
-  const id = customRandom(
-    '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ',
-    12,
-    random
-  )();
+function buildRoomName({ phoneNumber }: { phoneNumber: string }): string {
+	const id = customAlphabet(alphanumeric, 12)();
 
-  return `widget-inbound_${widget_id}_${phone_number}_${id}`;
+	return `inbound_widget_${phoneNumber}_${id}`;
 }
 
 export { buildRoomName };
