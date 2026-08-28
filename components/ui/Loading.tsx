@@ -1,8 +1,8 @@
-'use client';
+"use client";
 // Icons
-import { LoaderCircle } from 'lucide-react';
+import { LoaderCircle } from "lucide-react";
 
-export function LoadingPlaceholder({ text = '' }: { text?: string }) {
+export function LoadingPlaceholder({ text = "" }: { text?: string }) {
   return (
     <>
       <span className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-transparent transition-opacity duration-100 hover:opacity-50">

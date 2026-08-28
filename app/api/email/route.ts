@@ -1,56 +1,57 @@
 import { NextRequest, NextResponse } from "next/server";
+
+import { contactSchema } from "@/lib/validations/contact";
 import { addToNewsletter } from "@/services/newsletter.service";
 import { emailServerService } from "@/services/server/email";
-import { contactSchema } from "@/lib/validations/contact";
 
 export async function POST(req: NextRequest) {
-	try {
-		const body = await req.json();
+  try {
+    const body = await req.json();
 
-		const parseResult = contactSchema.safeParse(body);
-		if (!parseResult.success) {
-			return NextResponse.json(
-				{ error: parseResult.error.issues[0]?.message || "Invalid input data" },
-				{ status: 400 },
-			);
-		}
+    const parseResult = contactSchema.safeParse(body);
+    if (!parseResult.success) {
+      return NextResponse.json(
+        { error: parseResult.error.issues[0]?.message || "Invalid input data" },
+        { status: 400 },
+      );
+    }
 
-		const { firstName, lastName, email, company, phone, message, newsletter } =
-			parseResult.data;
+    const { firstName, lastName, email, company, phone, message, newsletter } =
+      parseResult.data;
 
-		if (newsletter) {
-			try {
-				await addToNewsletter(email, firstName, lastName);
-			} catch (err) {
-				if (err instanceof Error) {
-					return NextResponse.json({ error: err.message }, { status: 500 });
-				}
-			}
-		}
+    if (newsletter) {
+      try {
+        await addToNewsletter(email, firstName, lastName);
+      } catch (err) {
+        if (err instanceof Error) {
+          return NextResponse.json({ error: err.message }, { status: 500 });
+        }
+      }
+    }
 
-		const { data, resendError } = await emailServerService.sendContactEmail({
-			firstName,
-			lastName,
-			email,
-			company,
-			phone,
-			message,
-			newsletter,
-		});
+    const { data, resendError } = await emailServerService.sendContactEmail({
+      firstName,
+      lastName,
+      email,
+      company,
+      phone,
+      message,
+      newsletter,
+    });
 
-		if (resendError) {
-			return NextResponse.json(
-				{ error: "Failed to send email. Please try again later." },
-				{ status: 500 },
-			);
-		}
+    if (resendError) {
+      return NextResponse.json(
+        { error: "Failed to send email. Please try again later." },
+        { status: 500 },
+      );
+    }
 
-		return NextResponse.json({ success: true, data }, { status: 200 });
-	} catch (err) {
-		console.error("Contact route error:", err);
-		return NextResponse.json(
-			{ error: "Something went wrong." },
-			{ status: 500 },
-		);
-	}
+    return NextResponse.json({ success: true, data }, { status: 200 });
+  } catch (err) {
+    console.error("Contact route error:", err);
+    return NextResponse.json(
+      { error: "Something went wrong." },
+      { status: 500 },
+    );
+  }
 }

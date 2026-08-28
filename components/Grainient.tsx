@@ -1,7 +1,9 @@
 import { Mesh, Program, Renderer, Triangle } from "ogl";
-import type React from "react";
 import { useEffect, useRef } from "react";
+
 import "./Grainient.css";
+
+import type React from "react";
 
 interface GrainientProps {
   timeSpeed?: number;
@@ -303,7 +305,6 @@ const Grainient: React.FC<GrainientProps> = ({
     color1,
     color2,
     color3,
-
   ]);
 
   return (

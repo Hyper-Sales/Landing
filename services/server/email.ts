@@ -1,30 +1,30 @@
 import { getResendClient } from "@/lib/resend";
 
 interface ContactEmailPayload {
-	firstName: string;
-	lastName: string;
-	email: string;
-	company?: string;
-	phone?: string;
-	message: string;
-	newsletter: boolean;
+  firstName: string;
+  lastName: string;
+  email: string;
+  company?: string;
+  phone?: string;
+  message: string;
+  newsletter: boolean;
 }
 
 export const emailServerService = {
-	sendContactEmail,
+  sendContactEmail,
 };
 
 async function sendContactEmail(payload: ContactEmailPayload) {
-	const { firstName, lastName, email, company, phone, message, newsletter } =
-		payload;
+  const { firstName, lastName, email, company, phone, message, newsletter } =
+    payload;
 
-	const resend = await getResendClient();
-	const { data, error: resendError } = await resend.emails.send({
-		from: "Hyper Sales <contact@hyper-sales.com>",
-		to: ["contact@hyper-sales.com"],
-		replyTo: email,
-		subject: `New contact from ${firstName} ${lastName}`,
-		html: `
+  const resend = await getResendClient();
+  const { data, error: resendError } = await resend.emails.send({
+    from: "Hyper Sales <contact@hyper-sales.com>",
+    to: ["contact@hyper-sales.com"],
+    replyTo: email,
+    subject: `New contact from ${firstName} ${lastName}`,
+    html: `
         <h2>New Contact Form Submission</h2>
         <p><strong>Name:</strong> ${firstName} ${lastName}</p>
         <p><strong>Email:</strong> ${email}</p>
@@ -35,7 +35,7 @@ async function sendContactEmail(payload: ContactEmailPayload) {
         <p><strong>Message:</strong></p>
         <p>${message}</p>
       `,
-	});
+  });
 
-	return { data, resendError };
+  return { data, resendError };
 }

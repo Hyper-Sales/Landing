@@ -1,11 +1,17 @@
-import { VerificationCheck, VerificationCreate, VerificationResponse } from '@/models/Verification';
-import { RequestError } from '@/types/server.types';
+import {
+  VerificationCheck,
+  VerificationCreate,
+  VerificationResponse,
+} from "@/models/Verification";
+import { RequestError } from "@/types/server.types";
 
-export async function sendVerification(payload: VerificationCreate): Promise<VerificationResponse> {
+export async function sendVerification(
+  payload: VerificationCreate,
+): Promise<VerificationResponse> {
   const response = await fetch(`/api/verification`, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(payload),
   });
@@ -17,11 +23,13 @@ export async function sendVerification(payload: VerificationCreate): Promise<Ver
   return data;
 }
 
-export async function checkVerification(payload: VerificationCheck): Promise<VerificationResponse> {
+export async function checkVerification(
+  payload: VerificationCheck,
+): Promise<VerificationResponse> {
   const response = await fetch(`/api/verification/verify`, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(payload),
   });

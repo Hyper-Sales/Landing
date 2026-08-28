@@ -3,59 +3,59 @@
 import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
 
 interface IntersectionObserverOptions {
-	root?: Element | null;
-	rootMargin?: string;
-	threshold?: number | number[];
+  root?: Element | null;
+  rootMargin?: string;
+  threshold?: number | number[];
 }
 
 export function useIntersectionObserver(
-	options: IntersectionObserverOptions = {},
+  options: IntersectionObserverOptions = {},
 ): [RefObject<HTMLElement | SVGSVGElement | null>, boolean] {
-	const [isIntersecting, setIsIntersecting] = useState(false);
-	const [isPageVisible, setIsPageVisible] = useState(() =>
-		typeof document !== "undefined"
-			? document.visibilityState === "visible"
-			: true,
-	);
-	const targetRef = useRef<HTMLElement | SVGSVGElement | null>(null);
+  const [isIntersecting, setIsIntersecting] = useState(false);
+  const [isPageVisible, setIsPageVisible] = useState(() =>
+    typeof document !== "undefined"
+      ? document.visibilityState === "visible"
+      : true,
+  );
+  const targetRef = useRef<HTMLElement | SVGSVGElement | null>(null);
 
-	const stableOptions = useMemo(
-		() => ({
-			root: options.root,
-			rootMargin: options.rootMargin,
-			threshold: options.threshold,
-		}),
-		[options.root, options.rootMargin, options.threshold],
-	);
+  const stableOptions = useMemo(
+    () => ({
+      root: options.root,
+      rootMargin: options.rootMargin,
+      threshold: options.threshold,
+    }),
+    [options.root, options.rootMargin, options.threshold],
+  );
 
-	useEffect(() => {
-		const currentTarget = targetRef.current;
-		if (!currentTarget) {
-			return;
-		}
+  useEffect(() => {
+    const currentTarget = targetRef.current;
+    if (!currentTarget) {
+      return;
+    }
 
-		const observer = new IntersectionObserver(([entry]) => {
-			setIsIntersecting(entry.isIntersecting);
-		}, stableOptions);
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsIntersecting(entry.isIntersecting);
+    }, stableOptions);
 
-		observer.observe(currentTarget);
+    observer.observe(currentTarget);
 
-		return () => {
-			observer.disconnect();
-		};
-	}, [stableOptions]);
+    return () => {
+      observer.disconnect();
+    };
+  }, [stableOptions]);
 
-	useEffect(() => {
-		const handleVisibilityChange = () => {
-			setIsPageVisible(document.visibilityState === "visible");
-		};
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      setIsPageVisible(document.visibilityState === "visible");
+    };
 
-		document.addEventListener("visibilitychange", handleVisibilityChange);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
-		return () => {
-			document.removeEventListener("visibilitychange", handleVisibilityChange);
-		};
-	}, []);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, []);
 
-	return [targetRef, isIntersecting && isPageVisible];
+  return [targetRef, isIntersecting && isPageVisible];
 }

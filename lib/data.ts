@@ -60,10 +60,7 @@ function unwrapSchema(schema: z.ZodType): z.ZodType {
  * nullable/empty-string checks always consult the correct field — not the
  * top-level schema. Fields the schema doesn't describe are left untouched.
  */
-export function removeEmpty<T extends object>(
-  object: T,
-  schema?: z.ZodType,
-) {
+export function removeEmpty<T extends object>(object: T, schema?: z.ZodType) {
   const core = schema ? unwrapSchema(schema) : undefined;
   const objectSchema = core instanceof z.ZodObject ? core : undefined;
 

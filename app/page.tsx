@@ -1,67 +1,70 @@
 "use client";
-import { useEffect, useState } from "react";
-import { AnimatePresence } from "motion/react";
 import Lenis from "lenis";
+import { AnimatePresence } from "motion/react";
+import { useEffect, useState } from "react";
+
+import { CTA } from "@/components/CTA";
 import FAQ from "@/components/FAQ";
 import { Features } from "@/components/Features";
 import { FinalCTADot } from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 import { Hero47 } from "@/components/Hero/Hero";
+import LiveDemo from "@/components/LiveDemo";
 import { Logos } from "@/components/Logos";
 import { Preloader } from "@/components/Preloader/Preloader";
 import Problem from "@/components/Problem";
 import Solution from "@/components/Solution";
+import Widget from "@/components/Widget";
 import { INITIAL_LOAD_DURATION } from "@/lib/constants";
-import { CTA } from "@/components/CTA";
-import LiveDemo from "@/components/LiveDemo";
 
 export default function Home() {
-	const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
 
-	useEffect(() => {
-		setTimeout(() => {
-			setIsLoading(false);
-			document.body.style.cursor = "default";
-			window.scrollTo(0, 0);
-		}, INITIAL_LOAD_DURATION);
+  useEffect(() => {
+    setTimeout(() => {
+      setIsLoading(false);
+      document.body.style.cursor = "default";
+      window.scrollTo(0, 0);
+    }, INITIAL_LOAD_DURATION);
 
-		// const isMobile = window.matchMedia("(max-width: 768px)").matches;
-		// if (!isMobile) {
-		// 	const lenis = new Lenis({
-		// 		duration: 1.2,
-		// 		easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
-		// 		smoothWheel: true,
-		// 	});
-		// 	function raf(time: number) {
-		// 		lenis.raf(time);
-		// 		requestAnimationFrame(raf);
-		// 	}
-		// 	requestAnimationFrame(raf);
-		// 	return () => {
-		// 		lenis.destroy();
-		// 	};
-		// }
-	}, []);
+    // const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    // if (!isMobile) {
+    // 	const lenis = new Lenis({
+    // 		duration: 1.2,
+    // 		easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
+    // 		smoothWheel: true,
+    // 	});
+    // 	function raf(time: number) {
+    // 		lenis.raf(time);
+    // 		requestAnimationFrame(raf);
+    // 	}
+    // 	requestAnimationFrame(raf);
+    // 	return () => {
+    // 		lenis.destroy();
+    // 	};
+    // }
+  }, []);
 
-	return (
-		<main className="bg-white">
-			<AnimatePresence>{isLoading && <Preloader />}</AnimatePresence>
-			{/* <Hero /> */}
-			<Hero47 />
-			<Logos />
-			<LiveDemo />
-			{/*<Problem />*/}
-			{/*<Solution />*/}
-			{/* Unplanned */}
-			<Features />
-			{/* <Benefits /> */}
-			{/* <SocialProof /> */}
-			{/* <HowItWorks /> */}
-			{/* <FinalCTA /> */}
-			<CTA />
-			<FAQ />
-			<FinalCTADot />
-			<Footer />
-		</main>
-	);
+  return (
+    <main className="bg-white">
+      <AnimatePresence>{isLoading && <Preloader />}</AnimatePresence>
+      {/*<Widget />*/}
+      {/* <Hero /> */}
+      <Hero47 />
+      <Logos />
+      <LiveDemo />
+      {/*<Problem />*/}
+      {/*<Solution />*/}
+      {/* Unplanned */}
+      <Features />
+      {/* <Benefits /> */}
+      {/* <SocialProof /> */}
+      {/* <HowItWorks /> */}
+      {/* <FinalCTA /> */}
+      <CTA />
+      <FAQ />
+      <FinalCTADot />
+      <Footer />
+    </main>
+  );
 }

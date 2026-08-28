@@ -1,31 +1,31 @@
 export interface EmailPayload {
-	firstName: string;
-	lastName: string;
-	email: string;
-	company?: string;
-	phone?: string;
-	message: string;
-	newsletter: boolean;
+  firstName: string;
+  lastName: string;
+  email: string;
+  company?: string;
+  phone?: string;
+  message: string;
+  newsletter: boolean;
 }
 
 export const emailService = {
-	sendEmail,
+  sendEmail,
 };
 
 async function sendEmail(payload: EmailPayload) {
-	const response = await fetch("/api/email", {
-		method: "POST",
-		headers: {
-			"Content-Type": "application/json",
-		},
-		body: JSON.stringify(payload),
-	});
+  const response = await fetch("/api/email", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
 
-	const result = await response.json();
+  const result = await response.json();
 
-	if (!response.ok) {
-		throw new Error(result.error || "Failed to send message");
-	}
+  if (!response.ok) {
+    throw new Error(result.error || "Failed to send message");
+  }
 
-	return result;
+  return result;
 }

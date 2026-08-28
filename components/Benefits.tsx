@@ -1,3 +1,3 @@
 export default function Benefits() {
-	return <></>;
+  return <></>;
 }

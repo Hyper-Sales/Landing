@@ -1,10 +1,12 @@
 "use client";
 
-import type React from "react";
 import { memo } from "react";
+
+import Logo from "./Logo";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { cn } from "@/lib/utils";
-import Logo from "./Logo";
+
+import type React from "react";
 
 type IconEntry = { pathname: string };
 
@@ -52,10 +54,10 @@ const maskStyle = {
 
 const LogoCard = memo(function LogoCard({ pathname }: { pathname: string }) {
   return (
-    <div className="flex shrink-0 items-center justify-center size-17 sm:size-20 md:size-12 lg:size-16 xl:size-20 bg-white border border-gray-100 shadow-[0_2px_8px_rgba(0,0,0,0.04)] rounded-[24%]">
+    <div className="flex size-17 shrink-0 items-center justify-center rounded-[24%] border border-gray-100 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)] sm:size-20 md:size-12 lg:size-16 xl:size-20">
       <Logo
         pathname={pathname}
-        className="size-8 sm:size-9 md:size-6 lg:size-7 xl:size-9 "
+        className="size-8 sm:size-9 md:size-6 lg:size-7 xl:size-9"
       />
     </div>
   );
@@ -76,13 +78,13 @@ export const IntegrationGrid = ({ className }: { className?: string }) => {
       className={cn("w-full overflow-hidden", className)}
     >
       <div
-        className="flex flex-col gap-3 md:gap-3 lg:gap-3 xl:gap-5 max-w-lg mx-auto"
+        className="mx-auto flex max-w-lg flex-col gap-3 md:gap-3 lg:gap-3 xl:gap-5"
         style={maskStyle}
       >
         {/* Row 1 — moves right */}
         <div
           className={cn(
-            "flex w-max animate-marquee-right gap-(--marquee-gap)",
+            "animate-marquee-right flex w-max gap-(--marquee-gap)",
             animationState,
           )}
         >
@@ -94,7 +96,7 @@ export const IntegrationGrid = ({ className }: { className?: string }) => {
         {/* Row 2 — moves left */}
         <div
           className={cn(
-            "flex w-max animate-marquee-left gap-(--marquee-gap)",
+            "animate-marquee-left flex w-max gap-(--marquee-gap)",
             animationState,
           )}
         >
@@ -106,7 +108,7 @@ export const IntegrationGrid = ({ className }: { className?: string }) => {
         {/* Row 3 — moves right */}
         <div
           className={cn(
-            "flex w-max animate-marquee-right gap-(--marquee-gap)",
+            "animate-marquee-right flex w-max gap-(--marquee-gap)",
             animationState,
           )}
         >
