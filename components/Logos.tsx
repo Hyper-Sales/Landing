@@ -1,5 +1,6 @@
 import { FaAws, FaGoogle } from "react-icons/fa";
-import { SiMeta, SiTwilio } from "react-icons/si";
+import { SiMeta } from "react-icons/si";
+import { CgTwilio } from "react-icons/cg";
 import { cn } from "@/lib/utils";
 
 export function Logos({ className }: { className?: string }) {
@@ -14,7 +15,7 @@ export function Logos({ className }: { className?: string }) {
 						<FaAws className="size-8 lg:size-12" />
 						<FaGoogle className="size-8 lg:size-11" />
 						<SiMeta className="size-8 lg:size-12" />
-						<SiTwilio className="size-8 lg:size-11" />
+						<CgTwilio className="size-8 lg:size-11" />
 					</div>
 				</div>
 			</div>
