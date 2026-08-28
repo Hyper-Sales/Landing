@@ -2,7 +2,6 @@
 
 import gsap from "gsap";
 import { Phone } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 
@@ -26,14 +25,15 @@ function MarqueeItemBlue() {
   );
 }
 
-/** Shared cursor-follower logic. Returns cleanup fn. */
-function setupCursor(
-  container: HTMLDivElement,
-  cursor: HTMLDivElement,
-  withWobble: boolean,
-) {
-  gsap.set(cursor, { scale: 0, opacity: 0 });
-
+/**
+ * Positions the cursor bubble. Visibility is left to CSS `:hover` — a JS
+ * enter/leave pair can desync and leave the bubble stuck open, since scroll or
+ * resize can move the container out from under a stationary pointer without
+ * firing `mouseleave`.
+ *
+ * Returns cleanup fn.
+ */
+function setupCursor(container: HTMLDivElement, cursor: HTMLDivElement) {
   // quickTo caches the tween internally — no new tween created per mousemove
   const quickX = gsap.quickTo(cursor, "x", {
     duration: 0.35,
@@ -50,68 +50,43 @@ function setupCursor(
     rect = container.getBoundingClientRect();
   };
 
-  let rotation = -6;
-  let wobbleTimeout: ReturnType<typeof setTimeout>;
+  // Snap on the first move of a hover so the bubble doesn't fly in from
+  // wherever the previous hover left it.
+  let snapNext = true;
+  const onEnter = () => {
+    refreshRect();
+    snapNext = true;
+  };
 
   const onMove = (e: MouseEvent) => {
-    quickX(e.clientX - rect.left);
-    quickY(e.clientY - rect.top);
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
 
-    if (withWobble) {
-      clearTimeout(wobbleTimeout);
-      rotation = rotation === -6 ? -4 : -6;
-      gsap.to(cursor, { rotation, duration: 0.25, ease: "power1.inOut" });
-      wobbleTimeout = setTimeout(() => {
-        gsap.to(cursor, {
-          rotation: -6,
-          duration: 0.4,
-          ease: "elastic.out(1, 0.4)",
-        });
-      }, 120);
+    if (snapNext) {
+      snapNext = false;
+      gsap.set(cursor, { x, y });
+      return;
     }
-  };
 
-  const onEnter = () => {
-    rect = container.getBoundingClientRect(); // refresh on enter too
-    rotation = -6;
-    gsap.to(cursor, {
-      scale: 1,
-      opacity: 1,
-      rotation,
-      duration: 0.5,
-      ease: "elastic.out(1, 0.55)",
-    });
-  };
-
-  const onLeave = () => {
-    gsap.to(cursor, {
-      scale: 0,
-      opacity: 0,
-      duration: 0.3,
-      ease: "back.in(1.5)",
-    });
-    clearTimeout(wobbleTimeout);
+    quickX(x);
+    quickY(y);
   };
 
   container.addEventListener("mouseenter", onEnter);
-  container.addEventListener("mouseleave", onLeave);
   container.addEventListener("mousemove", onMove);
   window.addEventListener("resize", refreshRect, { passive: true });
   window.addEventListener("scroll", refreshRect, { passive: true });
 
   return () => {
     container.removeEventListener("mouseenter", onEnter);
-    container.removeEventListener("mouseleave", onLeave);
     container.removeEventListener("mousemove", onMove);
     window.removeEventListener("resize", refreshRect);
     window.removeEventListener("scroll", refreshRect);
-    clearTimeout(wobbleTimeout);
   };
 }
 
 export function FinalCTADot() {
   const isMobile = useIsMobile();
-  const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
   const [sectionRef, isIntersecting] = useIntersectionObserver({
@@ -124,7 +99,7 @@ export function FinalCTADot() {
     const container = containerRef.current;
     const cursor = cursorRef.current;
     if (!container || !cursor) return;
-    return setupCursor(container, cursor, false);
+    return setupCursor(container, cursor);
   }, []);
 
   async function makeCall() {
@@ -158,7 +133,7 @@ export function FinalCTADot() {
 
       <div
         ref={containerRef}
-        className="relative flex h-[200px] w-full cursor-pointer items-center overflow-hidden rounded-3xl bg-neutral-100 sm:h-[350px] md:h-[400px] lg:h-[500px]"
+        className="group relative flex h-[200px] w-full cursor-pointer items-center overflow-hidden rounded-3xl bg-neutral-100 sm:h-[350px] md:h-[400px] lg:h-[500px]"
         onClick={makeCall}
       >
         <DotPattern
@@ -168,15 +143,27 @@ export function FinalCTADot() {
           className="z-0 text-blue-400/30"
         />
 
-        {/* Cursor bubble */}
+        {/* Cursor bubble. Outer div is GSAP's alone — it parses the computed
+            transform matrix on first write and re-emits it wholesale, so any
+            rotate/scale here would get baked in and frozen. */}
         <div
           ref={cursorRef}
-          className="absolute z-20 flex items-center justify-center rounded-2xl bg-blue-600 px-6 py-3 text-center shadow-xl"
-          style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
+          className="pointer-events-none absolute top-0 left-0 z-20"
+          style={{ transform: "translate(-50%, -50%)" }}
         >
-          <span className="font-sans text-sm leading-tight font-semibold whitespace-nowrap text-white uppercase">
-            {isMobile ? "Call Me" : "Go to a quick demo"}
-          </span>
+          <div
+            className={cn(
+              "flex items-center justify-center text-center",
+              "scale-0 -rotate-6 rounded-2xl px-6 py-3",
+              "bg-blue-600 opacity-0 shadow-xl",
+              "transition-[scale,opacity] delay-150 duration-300 ease-[cubic-bezier(0.34,1.6,0.64,1)]",
+              "group-hover:scale-100 group-hover:opacity-100 group-hover:delay-0",
+            )}
+          >
+            <span className="font-sans text-sm leading-tight font-semibold whitespace-nowrap text-white uppercase">
+              {isMobile ? "Call Me" : "Go to a quick demo"}
+            </span>
+          </div>
         </div>
 
         {/* Marquee — same CSS-animation approach */}
