@@ -157,7 +157,8 @@ export function FinalCTADot() {
 
 			<div
 				ref={containerRef}
-				className="relative w-full h-[200px] sm:h-[350px] md:h-[400px] lg:h-[500px] overflow-hidden rounded-3xl flex items-center bg-neutral-100 cursor-none"
+        className="cursor-pointer relative w-full h-[200px] sm:h-[350px] md:h-[400px] lg:h-[500px] overflow-hidden rounded-3xl flex items-center bg-neutral-100"
+        onClick={makeCall}
 			>
 				<DotPattern
 					width={28}
@@ -169,8 +170,8 @@ export function FinalCTADot() {
 				{/* Cursor bubble */}
 				<div
 					ref={cursorRef}
-					className="pointer-events-none absolute z-20 rounded-2xl bg-blue-600 flex items-center justify-center text-center shadow-xl px-6 py-3"
-					style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
+					className="absolute z-20 rounded-2xl bg-blue-600 flex items-center justify-center text-center shadow-xl px-6 py-3"
+          style={{ top: 0, left: 0, transform: "translate(-50%, -50%)" }}
 				>
 					<span className="text-white font-sans uppercase font-semibold text-sm leading-tight whitespace-nowrap">
 						{isMobile ? "Call Me" : "Go to a quick demo"}
