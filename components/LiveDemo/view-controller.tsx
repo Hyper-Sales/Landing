@@ -5,7 +5,6 @@ import { AnimatePresence, motion, type MotionProps } from "motion/react";
 
 import SessionView from "./session-view";
 import WelcomeView from "./welcome-view";
-import { LiveDemoProvider } from "@/components/LiveDemo/contexts/LiveDemo";
 import { cn } from "@/lib/utils";
 
 const MotionWelcomeView = motion.create(WelcomeView);
@@ -37,42 +36,40 @@ export default function ViewController({ widgetId }: { widgetId: string }) {
   const sessionVariant = showWelcome ? "split" : "full";
 
   return (
-    <LiveDemoProvider>
-      <div
-        className={cn(
-          "flex flex-col items-center justify-center gap-2.5 min-[1160px]:flex-row",
-          "w-full p-[5dvw] min-[1160px]:h-[75dvh] min-[1160px]:w-[max(1160px,70dvw)]",
-        )}
-      >
-        <AnimatePresence mode="sync">
-          {/* Welcome view */}
-          {showWelcome && (
-            <MotionWelcomeView
-              key="welcome"
-              variants={WELCOME_VARIANTS}
-              initial="hidden"
-              animate="visible"
-              exit="hidden"
-              transition={TRANSITION}
-              className={cn(
-                "h-auto min-w-0 shrink basis-0 bg-accent min-[600px]:aspect-square",
-                "shadow-[inset_0_0_48px_accent]",
-              )}
-              widgetId={widgetId}
-            />
-          )}
-          {/* Session view */}
-          <MotionSessionView
-            key="session-view"
-            variants={SESSION_VARIANTS}
+    <div
+      className={cn(
+        "flex flex-col items-center justify-center gap-2.5 min-[1160px]:flex-row",
+        "w-full p-[5dvw] min-[1160px]:h-[75dvh] min-[1160px]:w-[max(1160px,70dvw)]",
+      )}
+    >
+      <AnimatePresence mode="sync">
+        {/* Welcome view */}
+        {showWelcome && (
+          <MotionWelcomeView
+            key="welcome"
+            variants={WELCOME_VARIANTS}
             initial="hidden"
-            animate={sessionVariant}
+            animate="visible"
             exit="hidden"
             transition={TRANSITION}
-            className="aspect-square h-auto min-w-0 shrink basis-0 border"
+            className={cn(
+              "h-auto min-w-0 shrink basis-0 bg-accent min-[600px]:aspect-square",
+              "shadow-[inset_0_0_48px_accent]",
+            )}
+            widgetId={widgetId}
           />
-        </AnimatePresence>
-      </div>
-    </LiveDemoProvider>
+        )}
+        {/* Session view */}
+        <MotionSessionView
+          key="session-view"
+          variants={SESSION_VARIANTS}
+          initial="hidden"
+          animate={sessionVariant}
+          exit="hidden"
+          transition={TRANSITION}
+          className="aspect-square h-auto min-w-0 shrink basis-0 border"
+        />
+      </AnimatePresence>
+    </div>
   );
 }

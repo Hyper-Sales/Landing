@@ -2,7 +2,7 @@
 import { headers } from "next/headers";
 
 import { getWidget } from "./widget";
-import { getSessionId } from "@/lib/session";
+import { ensureSessionId } from "@/lib/session";
 import { createServiceRoleClient } from "@/lib/supabase/server";
 
 const version = process.env.NEXT_PUBLIC_VERSION!;
@@ -13,10 +13,7 @@ const version = process.env.NEXT_PUBLIC_VERSION!;
  * @returns The created WidgetSession.
  */
 export async function createWidgetSession(data: WidgetSessionCreate) {
-  const session_id = await getSessionId();
-  if (!session_id) {
-    throw new Error("Session ID not found");
-  }
+  const session_id = await ensureSessionId();
 
   const supabase = await createServiceRoleClient();
 
@@ -38,10 +35,7 @@ export async function createWidgetSession(data: WidgetSessionCreate) {
  * @returns The selected WidgetSession instance.
  */
 export async function getWidgetSession() {
-  const session_id = await getSessionId();
-  if (!session_id) {
-    throw new Error("Session ID not found");
-  }
+  const session_id = await ensureSessionId();
 
   const supabase = await createServiceRoleClient();
 
@@ -65,10 +59,7 @@ export async function getWidgetSession() {
  * @returns The updated WidgetSession.
  */
 export async function updateWidgetSession(data: WidgetSessionUpdate) {
-  const session_id = await getSessionId();
-  if (!session_id) {
-    throw new Error("Session ID not found");
-  }
+  const session_id = await ensureSessionId();
 
   const supabase = await createServiceRoleClient();
 
@@ -91,11 +82,6 @@ export async function updateWidgetSession(data: WidgetSessionUpdate) {
  * @returns The created or updated WidgetSession.
  */
 export async function upsertWidgetSession(data: WidgetSessionCreate) {
-  const session_id = await getSessionId();
-  if (!session_id) {
-    throw new Error("Session ID not found");
-  }
-
   try {
     await getWidgetSession();
     return await updateWidgetSession(data);
@@ -110,10 +96,7 @@ export async function upsertWidgetSession(data: WidgetSessionCreate) {
  * @returns The deleted WidgetSession.
  */
 export async function deleteWidgetSession() {
-  const session_id = await getSessionId();
-  if (!session_id) {
-    throw new Error("Session ID not found");
-  }
+  const session_id = await ensureSessionId();
 
   const supabase = await createServiceRoleClient();
   const { data: widgetSessionData, error: widgetSessionError } = await supabase
@@ -138,13 +121,10 @@ export async function collectWidgetSessionData(widget_id: string) {
   const widget = await getWidget(widget_id);
 
   const business_id = widget.business_id;
-  const session_id = await getSessionId();
+  const session_id = await ensureSessionId();
 
   if (!business_id || typeof business_id != "string") {
     throw new Error("Widget not found");
-  }
-  if (!session_id) {
-    throw new Error("Session ID not found");
   }
 
   // Extract IP address (check various headers for proxied requests)

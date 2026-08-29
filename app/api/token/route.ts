@@ -29,8 +29,11 @@ export async function POST(req: NextRequest) {
       throw new Error("widget_id is required");
     }
 
-    // Get phone number from cookies
-    const phoneNumber = req.cookies.get("phone_number")?.value;
+    // Prefer the phone number sent explicitly by the client over the cookie:
+    // it's already in client memory, and cookies can be blocked (privacy
+    // extensions, browser tracking protection, etc.) even on a first-party page.
+    const phoneNumber: string | undefined =
+      body?.phone_number ?? req.cookies.get("phone_number")?.value;
     if (!phoneNumber) {
       return NextResponse.json(
         { error: "Phone number not found" },

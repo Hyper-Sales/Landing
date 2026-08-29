@@ -1,6 +1,9 @@
 import { TokenSource } from "livekit-client";
 
-export function getWidgetTokenSource(widgetId: string) {
+export function getWidgetTokenSource(
+  widgetId: string,
+  getPhoneNumber: () => string | undefined,
+) {
   return TokenSource.custom(async () => {
     const url = new URL("/api/token", window.location.origin);
     try {
@@ -11,6 +14,7 @@ export function getWidgetTokenSource(widgetId: string) {
         },
         body: JSON.stringify({
           widget_id: widgetId,
+          phone_number: getPhoneNumber(),
         }),
       });
       return await res.json();
