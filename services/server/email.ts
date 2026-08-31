@@ -1,3 +1,4 @@
+import { clientEnv } from "@/lib/env";
 import { getResendClient } from "@/lib/resend";
 
 interface ContactEmailPayload {
@@ -20,8 +21,8 @@ async function sendContactEmail(payload: ContactEmailPayload) {
 
   const resend = await getResendClient();
   const { data, error: resendError } = await resend.emails.send({
-    from: "Hyper Sales <contact@hyper-sales.com>",
-    to: ["contact@hyper-sales.com"],
+    from: `${clientEnv.NEXT_PUBLIC_PROJECT_NAME} <${clientEnv.NEXT_PUBLIC_CONTACT_MAIL}>`,
+    to: [`${clientEnv.NEXT_PUBLIC_CONTACT_MAIL}`],
     replyTo: email,
     subject: `New contact from ${firstName} ${lastName}`,
     html: `

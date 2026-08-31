@@ -1,6 +1,7 @@
 "use client";
 
 import { H3, LI, P, Section, UL } from "@/components/legal/primitives";
+import { clientEnv } from "@/lib/env";
 
 export default function TermsOfServicePage() {
   const scrollToSection = (id: string) => {
@@ -37,10 +38,11 @@ export default function TermsOfServicePage() {
             {/* Intro Sections */}
             <div className="mb-12">
               <P>
-                Welcome to Hyper Sales. By accessing or using our AI-powered
-                customer communication platform and services, you agree to be
-                bound by these Terms of Service (&quot;Terms&quot;). Please read
-                these Terms carefully before using our services.
+                Welcome to {clientEnv.NEXT_PUBLIC_PROJECT_NAME}. By accessing or
+                using our AI-powered customer communication platform and
+                services, you agree to be bound by these Terms of Service
+                (&quot;Terms&quot;). Please read these Terms carefully before
+                using our services.
               </P>
               <P>
                 If you do not agree to these Terms, you may not access or use
@@ -52,10 +54,10 @@ export default function TermsOfServicePage() {
 
             <Section id="section-1" heading="1. About Our Services">
               <P>
-                Hyper Sales provides an AI-powered customer communication
-                platform that enables businesses to automate customer service
-                interactions and qualified lead management through intelligent
-                AI agents. Our services include:
+                {clientEnv.NEXT_PUBLIC_PROJECT_NAME} provides an AI-powered
+                customer communication platform that enables businesses to
+                automate customer service interactions and qualified lead
+                management through intelligent AI agents. Our services include:
               </P>
 
               <UL>
@@ -80,7 +82,7 @@ export default function TermsOfServicePage() {
               id="section-2"
               heading="2. Account Registration and Eligibility"
             >
-              <P>To use Hyper Sales, you must:</P>
+              <P>To use {clientEnv.NEXT_PUBLIC_PROJECT_NAME}, you must:</P>
               <UL>
                 <LI>
                   Be at least 18 years old or the age of majority in your
@@ -131,12 +133,15 @@ export default function TermsOfServicePage() {
                 Electronic records of your acceptance and transactions will be
                 maintained in accordance with applicable law. You have the right
                 to receive a paper copy of any electronic communications by
-                contacting us at contact@hyper-sales.com.
+                contacting us at {clientEnv.NEXT_PUBLIC_CONTACT_MAIL}.
               </P>
             </Section>
 
             <Section id="section-3" heading="3. Subscription Plans and Pricing">
-              <P>Hyper Sales offers multiple subscription tiers:</P>
+              <P>
+                {clientEnv.NEXT_PUBLIC_PROJECT_NAME} offers multiple
+                subscription tiers:
+              </P>
               <UL>
                 <LI>
                   <strong>Basic Plan:</strong> $999/month — 10,000 minutes per
@@ -180,8 +185,8 @@ export default function TermsOfServicePage() {
               </P>
               <P>
                 Our current Merchant of Record provider is Creem (Armitage Labs
-                OÜ). By subscribing to Hyper Sales, you also agree to
-                Creem&apos;s Buyer Terms of Service, available at{" "}
+                OÜ). By subscribing to {clientEnv.NEXT_PUBLIC_PROJECT_NAME}, you
+                also agree to Creem&apos;s Buyer Terms of Service, available at{" "}
                 <a
                   href="https://www.creem.io/buyer-terms"
                   target="_blank"
@@ -199,16 +204,17 @@ export default function TermsOfServicePage() {
               <H3>14-Day Money-Back Guarantee</H3>
               <P>
                 We offer a 14-day refund policy for new subscribers. If you are
-                not satisfied with Hyper Sales for any reason, you may request a
-                full refund within 14 days of your initial subscription
-                purchase.
+                not satisfied with {clientEnv.NEXT_PUBLIC_PROJECT_NAME} for any
+                reason, you may request a full refund within 14 days of your
+                initial subscription purchase.
               </P>
 
               <H3>To request a refund:</H3>
               <UL>
                 <LI>
-                  Contact our support team at contact@hyper-sales.com within 14
-                  days of purchase
+                  Contact our support team at{" "}
+                  {clientEnv.NEXT_PUBLIC_CONTACT_MAIL} within 14 days of
+                  purchase
                 </LI>
                 <LI>
                   Include your account email and reason for the refund request
@@ -248,8 +254,8 @@ export default function TermsOfServicePage() {
               <P>
                 You may cancel your subscription at any time through your
                 account settings, by contacting our support team at
-                contact@hyper-sales.com, or through the Creem Customer Portal
-                accessible from your account dashboard.
+                {clientEnv.NEXT_PUBLIC_CONTACT_MAIL}, or through the Creem
+                Customer Portal accessible from your account dashboard.
               </P>
               <P>
                 Cancellations take effect at the end of the current billing
@@ -308,16 +314,17 @@ export default function TermsOfServicePage() {
               </P>
 
               <P>
-                You agree to indemnify Hyper Sales against any claims arising
-                from your non-compliance with communications laws and
-                regulations.
+                You agree to indemnify {clientEnv.NEXT_PUBLIC_PROJECT_NAME}{" "}
+                against any claims arising from your non-compliance with
+                communications laws and regulations.
               </P>
             </Section>
 
             <Section id="section-7" heading="7. Acceptable Use Policy">
               <P>
-                You agree to use Hyper Sales services only for lawful purposes
-                and in compliance with these Terms. You may not:
+                You agree to use {clientEnv.NEXT_PUBLIC_PROJECT_NAME} services
+                only for lawful purposes and in compliance with these Terms. You
+                may not:
               </P>
 
               <UL>
@@ -386,11 +393,12 @@ export default function TermsOfServicePage() {
             <Section id="section-8" heading="8. Intellectual Property Rights">
               <H3>Our Property</H3>
               <P>
-                All rights, title, and interest in and to Hyper Sales, including
-                all software, technology, content, trademarks, and intellectual
-                property, are owned by Hyper Sales and our licensors. These
-                Terms do not grant you any ownership rights to our services or
-                intellectual property.
+                All rights, title, and interest in and to{" "}
+                {clientEnv.NEXT_PUBLIC_PROJECT_NAME}, including all software,
+                technology, content, trademarks, and intellectual property, are
+                owned by {clientEnv.NEXT_PUBLIC_PROJECT_NAME} and our licensors.
+                These Terms do not grant you any ownership rights to our
+                services or intellectual property.
               </P>
 
               <H3>Your Content</H3>
@@ -462,9 +470,9 @@ export default function TermsOfServicePage() {
 
             <Section id="section-11" heading="11. Limitation of Liability">
               <P>
-                TO THE MAXIMUM EXTENT PERMITTED BY LAW, HYPER SALES AND ITS
-                OFFICERS, DIRECTORS, EMPLOYEES, AND AGENTS SHALL NOT BE LIABLE
-                FOR:
+                TO THE MAXIMUM EXTENT PERMITTED BY LAW,{" "}
+                {clientEnv.NEXT_PUBLIC_PROJECT_NAME} AND ITS OFFICERS,
+                DIRECTORS, EMPLOYEES, AND AGENTS SHALL NOT BE LIABLE FOR:
               </P>
 
               <UL>
@@ -497,7 +505,8 @@ export default function TermsOfServicePage() {
 
             <Section id="section-12" heading="12. Indemnification">
               <P>
-                You agree to indemnify, defend, and hold harmless Hyper Sales
+                You agree to indemnify, defend, and hold harmless{" "}
+                {clientEnv.NEXT_PUBLIC_PROJECT_NAME}
                 and its officers, directors, employees, and agents from any
                 claims, liabilities, damages, losses, costs, or expenses
                 (including reasonable attorneys&apos; fees) arising from:
@@ -522,7 +531,7 @@ export default function TermsOfServicePage() {
               <P>
                 You may terminate your account at any time by canceling your
                 subscription through your account settings or contacting our
-                support team at contact@hyper-sales.com.
+                support team at {clientEnv.NEXT_PUBLIC_CONTACT_MAIL}.
               </P>
 
               <H3>Our Right to Terminate</H3>
@@ -552,8 +561,8 @@ export default function TermsOfServicePage() {
               <H3>Informal Resolution</H3>
               <P>
                 Before filing any formal dispute, you agree to contact us at
-                contact@hyper-sales.com and attempt to resolve the issue
-                informally. We will make good faith efforts to resolve any
+                {clientEnv.NEXT_PUBLIC_CONTACT_MAIL} and attempt to resolve the
+                issue informally. We will make good faith efforts to resolve any
                 disputes amicably.
               </P>
 
@@ -607,12 +616,15 @@ export default function TermsOfServicePage() {
                 Our Service integrates with Google API Services, including the
                 Gmail API and Google Calendar API, to enable email sending and
                 calendar management features. By connecting your Google account
-                to Hyper Sales, you authorize us to access and use your Google
-                account data solely for the purposes described in our Privacy
-                Policy.
+                to {clientEnv.NEXT_PUBLIC_PROJECT_NAME}, you authorize us to
+                access and use your Google account data solely for the purposes
+                described in our Privacy Policy.
               </P>
 
-              <P>Specifically, Hyper Sales uses Google APIs to:</P>
+              <P>
+                Specifically, {clientEnv.NEXT_PUBLIC_PROJECT_NAME} uses Google
+                APIs to:
+              </P>
               <UL>
                 <LI>
                   <strong>Gmail API:</strong> Send emails on your behalf (such
@@ -626,8 +638,8 @@ export default function TermsOfServicePage() {
               </UL>
 
               <P>
-                Hyper Sales&apos; use and transfer of information received from
-                Google APIs adheres to the{" "}
+                {clientEnv.NEXT_PUBLIC_PROJECT_NAME}&apos; use and transfer of
+                information received from Google APIs adheres to the{" "}
                 <a
                   href="https://developers.google.com/terms/api-services-user-data-policy"
                   target="_blank"
@@ -663,11 +675,11 @@ export default function TermsOfServicePage() {
               </P>
 
               <P>
-                You may disconnect your Google account from Hyper Sales at any
-                time through your account settings. Upon disconnection, we will
-                immediately revoke and delete stored OAuth tokens. No Google
-                user content (emails, calendar events) is ever stored in our
-                systems.
+                You may disconnect your Google account from{" "}
+                {clientEnv.NEXT_PUBLIC_PROJECT_NAME} at any time through your
+                account settings. Upon disconnection, we will immediately revoke
+                and delete stored OAuth tokens. No Google user content (emails,
+                calendar events) is ever stored in our systems.
               </P>
             </Section>
 
@@ -693,8 +705,9 @@ export default function TermsOfServicePage() {
               <P>
                 These Terms, together with our Privacy Policy and any other
                 policies referenced herein, constitute the entire agreement
-                between you and Hyper Sales regarding our services and supersede
-                all prior agreements and understandings.
+                between you and {clientEnv.NEXT_PUBLIC_PROJECT_NAME} regarding
+                our services and supersede all prior agreements and
+                understandings.
               </P>
 
               <H3>Modifications</H3>
@@ -743,8 +756,10 @@ export default function TermsOfServicePage() {
                 Terms of Service, please contact us:
               </P>
               <div className="flex flex-col gap-2 rounded-lg bg-muted p-6">
-                <p className="font-medium">Hyper Sales Legal Team</p>
-                <p>Email: contact@hyper-sales.com</p>
+                <p className="font-medium">
+                  {clientEnv.NEXT_PUBLIC_PROJECT_NAME} Legal Team
+                </p>
+                <p>Email: {clientEnv.NEXT_PUBLIC_CONTACT_MAIL}</p>
                 <p>Address: Huhit Street, Afula 24, Israel</p>
                 <p>Phone: +972-53-719-0123</p>
               </div>
@@ -756,8 +771,9 @@ export default function TermsOfServicePage() {
 
             {/* Footer Note */}
             <div className="mt-[60px] border-t border-[#EEE] pt-10 font-semibold">
-              By using Hyper Sales, you acknowledge that you have read,
-              understood, and agree to be bound by these Terms of Service.
+              By using {clientEnv.NEXT_PUBLIC_PROJECT_NAME}, you acknowledge
+              that you have read, understood, and agree to be bound by these
+              Terms of Service.
             </div>
           </div>
 

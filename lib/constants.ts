@@ -18,11 +18,11 @@ export const navigationLinks = [
 ];
 
 export const socialLinks = [
-  { label: "Linkedin", href: "http://linkedin.com/company/hypersalesx" },
-  { label: "X (Twitter)", href: "https://x.com/HyperSalesX" },
+  { label: "Linkedin", href: "http://linkedin.com/company/108098022" },
+  { label: "X (Twitter)", href: "https://x.com/hyper.sc.ai" },
   {
     label: "Facebook",
-    href: "https://www.facebook.com/profile.php?id=61578808021466",
+    href: "#",
   },
 ];
 

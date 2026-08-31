@@ -3,6 +3,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { legalLinks, navigationLinks, socialLinks } from "@/lib/constants";
+import { clientEnv } from "@/lib/env";
 import { addToNewsletter } from "@/services/newsletter.service";
 
 export default function Footer() {
@@ -33,7 +34,7 @@ export default function Footer() {
                   Get Support:{" "}
                 </p>
                 <a href="#" className="hover:underline">
-                  contact@hyper-sales.com
+                  {clientEnv.NEXT_PUBLIC_CONTACT_MAIL}
                 </a>
               </div>
             </div>

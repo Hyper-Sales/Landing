@@ -9,6 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { clientEnv } from "@/lib/env";
 import { contactSchema } from "@/lib/validations/contact";
 import { emailService } from "@/services/email.service";
 
@@ -123,7 +124,7 @@ export default function ContactUs({ searchParams }: PageProps) {
                   aria-hidden="true"
                 />
                 <span className="group-hover:underline">
-                  contact@hyper-sales.com
+                  {clientEnv.NEXT_PUBLIC_CONTACT_MAIL}
                 </span>
               </a>
               <a

@@ -8,6 +8,7 @@ import { motion } from "motion/react";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 
 import { useTypewriter } from "@/hooks/useTypewriter";
+import { clientEnv } from "@/lib/env";
 
 type ToolLineType = `tool-${string}`;
 
@@ -51,7 +52,7 @@ const DEMO_TRANSCRIPT: TranscriptLine[] = [
   {
     type: "text",
     speaker: "AI Agent",
-    text: "Hi Sarah, this is Ava from Hyper Sales. I'm calling to help you schedule a demo with our team.",
+    text: `Hi Sarah, this is Ava from ${clientEnv.NEXT_PUBLIC_PROJECT_NAME}. I'm calling to help you schedule a demo with our team.`,
   },
   {
     type: "text",

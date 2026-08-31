@@ -5,6 +5,8 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 
+import { clientEnv } from "@/lib/env";
+
 const BOUNCE_VARIANTS = {
   idle: 0.5,
   "ring-idle": 0.5,
@@ -62,7 +64,7 @@ const Ring = () => (
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#262262] p-1.5">
         <Image
           src="/images/logos/logo.svg"
-          alt="Hyper Sales Logo"
+          alt={`${clientEnv.NEXT_PUBLIC_PROJECT_NAME} Logo`}
           width={32}
           height={32}
           className="h-full w-auto object-contain"
@@ -75,7 +77,7 @@ const Ring = () => (
           Incoming Call
         </p>
         <p className="pointer-events-none text-sm leading-tight font-medium tracking-tight text-white">
-          Hyper Sales
+          {clientEnv.NEXT_PUBLIC_PROJECT_NAME}
         </p>
       </div>
     </div>
@@ -139,7 +141,7 @@ export const ActiveCall = ({ isPaused = false }: { isPaused?: boolean }) => (
       <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#262262] p-1.5">
         <Image
           src="/images/logos/logo.svg"
-          alt="Hyper Sales Logo"
+          alt={`${clientEnv.NEXT_PUBLIC_PROJECT_NAME} Logo`}
           width={32}
           height={32}
           className="h-full w-auto object-contain"
@@ -152,7 +154,7 @@ export const ActiveCall = ({ isPaused = false }: { isPaused?: boolean }) => (
         <CallTimer isPaused={isPaused} />
         {/* Caller Name */}
         <p className="pointer-events-none text-sm leading-tight font-normal text-white">
-          Hyper Sales
+          {clientEnv.NEXT_PUBLIC_PROJECT_NAME}
         </p>
       </div>
     </div>

@@ -15,6 +15,7 @@ const serverSchema = z.object({
 // Public vars (exposed to browser)
 const clientSchema = z.object({
   NEXT_PUBLIC_PROJECT_NAME: z.string().min(1),
+  NEXT_PUBLIC_CONTACT_MAIL: z.string().min(1),
   NEXT_PUBLIC_URL: z.url(),
   NEXT_PUBLIC_APP_URL: z.url(),
   NEXT_PUBLIC_WIDGETS_URL: z.url(),
@@ -47,6 +48,7 @@ export const serverEnv = new Proxy({} as ServerEnv, {
 
 export const clientEnv = clientSchema.parse({
   NEXT_PUBLIC_PROJECT_NAME: process.env.NEXT_PUBLIC_PROJECT_NAME,
+  NEXT_PUBLIC_CONTACT_MAIL: process.env.NEXT_PUBLIC_CONTACT_MAIL,
   NEXT_PUBLIC_URL: process.env.NEXT_PUBLIC_URL,
   NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
   NEXT_PUBLIC_WIDGETS_URL: process.env.NEXT_PUBLIC_WIDGETS_URL,

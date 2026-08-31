@@ -96,7 +96,7 @@ export function HeaderExperimental() {
       >
         <Image
           src="/images/logos/logo.svg"
-          alt="Hyper Sales Logo"
+          alt={`${clientEnv.NEXT_PUBLIC_PROJECT_NAME} Logo`}
           width={24}
           height={24}
         />

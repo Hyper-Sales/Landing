@@ -4,10 +4,7 @@ import { useSession } from "@livekit/components-react";
 import { useContext, useEffect, useMemo, useRef } from "react";
 
 import { AgentSessionProvider } from "../agents-ui/agent-session-provider";
-import {
-  LiveDemoContext,
-  LiveDemoProvider,
-} from "./contexts/LiveDemo";
+import { LiveDemoContext, LiveDemoProvider } from "./contexts/LiveDemo";
 import ViewController from "./view-controller";
 import { clientEnv } from "@/lib/env";
 import { getWidgetTokenSource } from "@/lib/livekit/token";

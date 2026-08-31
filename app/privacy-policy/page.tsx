@@ -1,6 +1,7 @@
 "use client";
 
 import { H3, LI, P, Section, UL } from "@/components/legal/primitives";
+import { clientEnv } from "@/lib/env";
 
 export default function PrivacyPolicyPage() {
   const scrollToSection = (id: string) => {
@@ -46,25 +47,26 @@ export default function PrivacyPolicyPage() {
             {/* Intro Sections */}
             <div className="mb-12">
               <P>
-                At Hyper Sales, we are committed to protecting your privacy and
-                ensuring the security of your personal information. This Privacy
-                Policy explains how we collect, use, disclose, and safeguard
-                your information when you use our AI-powered customer
-                communication platform and services.
+                At {clientEnv.NEXT_PUBLIC_PROJECT_NAME}, we are committed to
+                protecting your privacy and ensuring the security of your
+                personal information. This Privacy Policy explains how we
+                collect, use, disclose, and safeguard your information when you
+                use our AI-powered customer communication platform and services.
               </P>
               <P>
-                By using Hyper Sales services, you consent to the data practices
-                described in this policy. We encourage you to read this policy
-                carefully to understand our privacy practices.
+                By using {clientEnv.NEXT_PUBLIC_PROJECT_NAME} services, you
+                consent to the data practices described in this policy. We
+                encourage you to read this policy carefully to understand our
+                privacy practices.
               </P>
             </div>
 
             <Section id="section-1" heading="1. Information We Collect">
               <P>
-                Hyper Sales operates as a customer communication platform
-                designed for authorized business communications, customer
-                service, and qualified lead management. We do not facilitate
-                unsolicited telemarketing activities.
+                {clientEnv.NEXT_PUBLIC_PROJECT_NAME} operates as a customer
+                communication platform designed for authorized business
+                communications, customer service, and qualified lead management.
+                We do not facilitate unsolicited telemarketing activities.
               </P>
 
               <H3>Personal Information You Provide</H3>
@@ -480,17 +482,18 @@ export default function PrivacyPolicyPage() {
               <P>
                 <strong>
                   To exercise your rights, contact us at:
-                  contact@hyper-sales.com
+                  {clientEnv.NEXT_PUBLIC_CONTACT_MAIL}
                 </strong>
               </P>
             </Section>
 
             <Section id="section-6" heading="6. International Data Transfers">
               <P>
-                Hyper Sales operates from Israel and may transfer and process
-                your information in countries other than your country of
-                residence. When we transfer personal data internationally, we
-                ensure compliance with applicable data protection laws.
+                {clientEnv.NEXT_PUBLIC_PROJECT_NAME} operates from Israel and
+                may transfer and process your information in countries other
+                than your country of residence. When we transfer personal data
+                internationally, we ensure compliance with applicable data
+                protection laws.
               </P>
 
               <H3>For European Users (GDPR)</H3>
@@ -575,14 +578,15 @@ export default function PrivacyPolicyPage() {
               heading="8. Google API Services — User Data Disclosure"
             >
               <P>
-                Hyper Sales integrates with Google API Services to provide core
-                application functionality. This section describes how we access,
-                use, store, and protect data obtained through Google APIs.
+                {clientEnv.NEXT_PUBLIC_PROJECT_NAME} integrates with Google API
+                Services to provide core application functionality. This section
+                describes how we access, use, store, and protect data obtained
+                through Google APIs.
               </P>
               <P>
                 <strong>
-                  Hyper Sales&apos; use and transfer of information received
-                  from Google APIs adheres to the{" "}
+                  {clientEnv.NEXT_PUBLIC_PROJECT_NAME}&apos; use and transfer of
+                  information received from Google APIs adheres to the{" "}
                   <a
                     href="https://developers.google.com/terms/api-services-user-data-policy"
                     target="_blank"
@@ -604,7 +608,8 @@ export default function PrivacyPolicyPage() {
                 <strong>How we use it:</strong> Solely to send emails (such as
                 appointment confirmations, follow-ups, and notifications) on
                 behalf of the user through their connected Gmail account, as
-                part of Hyper Sales&apos; communication automation features.
+                part of {clientEnv.NEXT_PUBLIC_PROJECT_NAME}&apos; communication
+                automation features.
               </P>
               <P>
                 <strong>What we do NOT do:</strong> We do not read, scan, index,
@@ -622,8 +627,8 @@ export default function PrivacyPolicyPage() {
                 <strong>How we use it:</strong> Solely to search, create,
                 update, or cancel calendar events (such as scheduled
                 appointments and meetings) on behalf of the user, as part of
-                Hyper Sales&apos; scheduling and appointment management
-                features.
+                {clientEnv.NEXT_PUBLIC_PROJECT_NAME}&apos; scheduling and
+                appointment management features.
               </P>
               <P>
                 <strong>What we do NOT do:</strong> We do not export, store, or
@@ -656,8 +661,8 @@ export default function PrivacyPolicyPage() {
                 <LI>
                   We <strong>limit our use</strong> of Google user data to
                   providing and improving user-facing features that are
-                  prominent in Hyper Sales&apos; user interface (email sending
-                  and calendar management).
+                  prominent in {clientEnv.NEXT_PUBLIC_PROJECT_NAME}&apos; user
+                  interface (email sending and calendar management).
                 </LI>
                 <LI>
                   We <strong>do not use</strong> Google user data for
@@ -719,10 +724,11 @@ export default function PrivacyPolicyPage() {
 
               <H3>Disconnecting Google Services</H3>
               <P>
-                You may disconnect your Google account from Hyper Sales at any
-                time through your account settings. Upon disconnection, we will
-                immediately revoke and delete the stored OAuth tokens. You may
-                also revoke access directly from your{" "}
+                You may disconnect your Google account from{" "}
+                {clientEnv.NEXT_PUBLIC_PROJECT_NAME} at any time through your
+                account settings. Upon disconnection, we will immediately revoke
+                and delete the stored OAuth tokens. You may also revoke access
+                directly from your{" "}
                 <a
                   href="https://myaccount.google.com/permissions"
                   target="_blank"
@@ -777,7 +783,7 @@ export default function PrivacyPolicyPage() {
               <P>
                 <strong>
                   For privacy inquiries under Israeli law, contact:
-                  contact@hyper-sales.com
+                  {clientEnv.NEXT_PUBLIC_CONTACT_MAIL}
                 </strong>
               </P>
             </Section>
@@ -801,15 +807,15 @@ export default function PrivacyPolicyPage() {
 
             <Section id="section-11" heading="11. Children's Privacy">
               <P>
-                Hyper Sales is not intended for use by children under the age of
-                16. We do not knowingly collect personal information from
-                children under 16.
+                {clientEnv.NEXT_PUBLIC_PROJECT_NAME} is not intended for use by
+                children under the age of 16. We do not knowingly collect
+                personal information from children under 16.
               </P>
               <P>
                 If you believe we have inadvertently collected information from
                 a child under 16, please contact us immediately at
-                contact@hyper-sales.com, and we will take prompt steps to delete
-                such information.
+                {clientEnv.NEXT_PUBLIC_CONTACT_MAIL}, and we will take prompt
+                steps to delete such information.
               </P>
             </Section>
 
@@ -843,7 +849,8 @@ export default function PrivacyPolicyPage() {
 
               <P>
                 <strong>
-                  To exercise CCPA rights, contact: contact@hyper-sales.com
+                  To exercise CCPA rights, contact:{" "}
+                  {clientEnv.NEXT_PUBLIC_CONTACT_MAIL}
                 </strong>
               </P>
             </Section>
@@ -886,8 +893,10 @@ export default function PrivacyPolicyPage() {
                 Privacy Policy or our data practices, please contact us:
               </P>
               <div className="flex flex-col gap-2 rounded-lg bg-muted p-6">
-                <p className="font-medium">Hyper Sales Privacy Team</p>
-                <p>Email: contact@hyper-sales.com</p>
+                <p className="font-medium">
+                  {clientEnv.NEXT_PUBLIC_PROJECT_NAME} Privacy Team
+                </p>
+                <p>Email: {clientEnv.NEXT_PUBLIC_CONTACT_MAIL}</p>
                 <p>Address: Huhit Street, Afula 24, Israel</p>
                 <p>Phone: +972-53-719-0123</p>
               </div>
@@ -899,8 +908,8 @@ export default function PrivacyPolicyPage() {
 
             {/* Footer Note */}
             <div className="mt-[60px] border-t border-[#EEE] pt-10 font-bold">
-              By using Hyper Sales, you acknowledge that you have read,
-              understood, and agree to this Privacy Policy.
+              By using {clientEnv.NEXT_PUBLIC_PROJECT_NAME}, you acknowledge
+              that you have read, understood, and agree to this Privacy Policy.
             </div>
           </div>
 
