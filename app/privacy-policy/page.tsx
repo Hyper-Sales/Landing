@@ -27,7 +27,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="text-center text-sm font-medium tracking-[1px] text-stone-700 uppercase">
-            Last updated: April 23, 2026
+            Last updated: September 1, 2026
           </p>
         </div>
         {/* <div className="flex flex-col items-center gap-8 py-30 px-[10%] bg-blue-600">
@@ -172,13 +172,13 @@ export default function PrivacyPolicyPage() {
 
               <H3>Customer Data (Data We Process on Your Behalf)</H3>
               <P>
-                Through our AI sales agents, we process customer data on your
+                Through our AI voice agents, we process customer data on your
                 behalf as a data processor, including:
               </P>
               <UL>
                 <LI>Contact information of your customers and leads</LI>
                 <LI>Communication records and interaction history</LI>
-                <LI>Sales conversation data and outcomes</LI>
+                <LI>Conversation data and outcomes</LI>
                 <LI>CRM data you integrate with our platform</LI>
               </UL>
               <P>
@@ -195,8 +195,8 @@ export default function PrivacyPolicyPage() {
               <H3>Service Delivery</H3>
               <UL>
                 <LI>
-                  Provide, operate, and maintain our AI sales automation
-                  platform
+                  Provide, operate, and maintain our conversational AI
+                  automation platform
                 </LI>
                 <LI>Process your transactions and manage your subscription</LI>
                 <LI>Enable AI voice calling and conversation automation</LI>
