@@ -17,6 +17,9 @@ export function getWidgetTokenSource(
           phone_number: getPhoneNumber(),
         }),
       });
+      if (!res.ok) {
+        throw new Error(`Token request failed: ${res.status} ${await res.text()}`);
+      }
       return await res.json();
     } catch (error) {
       console.error("Error fetching connection details:", error);

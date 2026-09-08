@@ -79,6 +79,7 @@ export default function WelcomeView({
       await onStartCall();
     } catch (error) {
       console.error("Error starting call:", error);
+      toast.error("Failed to start the call. Please try again.");
     }
   }, [phoneNumber, onStartCall, widgetId]);
 
