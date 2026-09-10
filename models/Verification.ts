@@ -21,9 +21,7 @@ export const TerminalVerificationStatus = z.enum([
 
 export const VerificationCreateSchema = z.object({
   phone_number: phoneNumber.describe("Phone Number"),
-  channel: VerificationChannel.describe("Channel")
-    .default("whatsapp")
-    .optional(),
+  channel: VerificationChannel.describe("Channel").default("sms").optional(),
 });
 
 export const VerificationCheckSchema = z.object({
