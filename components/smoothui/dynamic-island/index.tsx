@@ -1,6 +1,6 @@
 "use client";
 
-import { Phone, Volume1 } from "lucide-react";
+import { Phone } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
@@ -50,18 +50,44 @@ const EXIT_VARIANTS = {
   }),
 };
 
+const SpeakerIcon = ({ className = "" }: { className?: string }) => (
+  <svg
+    viewBox="0 0 84 75"
+    className={className}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      d="M39.389,13.769 L22.235,28.606 L11.412,28.606 L11.412,47.699 L21.989,47.699 L39.389,62.75 L39.389,13.769z"
+      fill="currentColor"
+      stroke="currentColor"
+      strokeWidth={5}
+      strokeLinejoin="round"
+    />
+    <path
+      d="M49.9,27.6a19.5,19.5 0 0 1 0,21.4M60.4,20.5a30,30 0 0 1 0,35.6M70.9,14a38.8,38.8 0 0 1 0,48.6"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={4}
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
 // Idle Component with Weather
 const DefaultIdle = () => {
-  return <motion.div className="flex h-6 items-center" layout></motion.div>;
+  return (
+    <motion.div className="flex h-6 items-center p-2.5" layout></motion.div>
+  );
 };
 
 // Ring Component matching the image
 const Ring = () => (
-  <div className="flex w-full flex-row items-center justify-between p-2">
+  <div className="flex w-full flex-row items-center justify-between p-2.5">
     {/* Left side: Logo and Caller Info */}
-    <div className="flex flex-row items-center gap-3 pl-1">
+    <div className="flex flex-row items-center gap-2">
       {/* Logo Wrapper */}
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#262262] p-1.5">
+      <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#262262] p-1.5">
         <Image
           src="/images/logos/logo.svg"
           alt={`${clientEnv.NEXT_PUBLIC_PROJECT_NAME} Logo`}
@@ -73,21 +99,21 @@ const Ring = () => (
 
       {/* Text Info */}
       <div className="flex flex-col justify-center text-left">
-        <p className="pointer-events-none mb-0.5 text-[11px] leading-tight font-medium text-[#9CA3AF]">
-          Incoming Call
+        <p className="pointer-events-none mb-0.5 text-[10px] leading-tight font-medium text-[#666666]">
+          Incoming call
         </p>
-        <p className="pointer-events-none text-sm leading-tight font-medium tracking-tight text-white">
+        <p className="pointer-events-none text-xs leading-tight font-medium tracking-tight text-white">
           {clientEnv.NEXT_PUBLIC_PROJECT_NAME}
         </p>
       </div>
     </div>
 
     {/* Right side: Action Buttons */}
-    <div className="flex flex-row items-center gap-2 pr-1">
+    <div className="flex flex-row items-center gap-2">
       {/* Decline Button (Red) */}
       <button
         type="button"
-        className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#FF3B30] transition-opacity hover:opacity-80"
+        className="flex size-10 cursor-pointer items-center justify-center rounded-full bg-[#FF3B30] transition-opacity hover:opacity-80"
         aria-label="Decline Call"
       >
         <Phone className="size-4 rotate-135 fill-white text-white" />
@@ -96,7 +122,7 @@ const Ring = () => (
       {/* Accept Button (Green) */}
       <button
         type="button"
-        className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#34C759] transition-opacity hover:opacity-80"
+        className="flex size-10 cursor-pointer items-center justify-center rounded-full bg-[#34C759] transition-opacity hover:opacity-80"
         aria-label="Accept Call"
       >
         <Phone className="size-4 fill-white text-white" />
@@ -127,18 +153,18 @@ const CallTimer = ({ isPaused = false }: { isPaused?: boolean }) => {
   };
 
   return (
-    <p className="pointer-events-none mb-0.5 text-xs leading-tight font-normal text-green-500 tabular-nums">
+    <p className="pointer-events-none mb-0.5 text-[10px] leading-tight font-normal text-green-500 tabular-nums">
       {formatTime(seconds)}
     </p>
   );
 };
 
 export const ActiveCall = ({ isPaused = false }: { isPaused?: boolean }) => (
-  <div className="flex w-full flex-row items-center justify-between p-2">
+  <div className="flex w-full flex-row items-center justify-between p-2.5">
     {/* Left side: Avatar and Call Info */}
-    <div className="flex flex-row items-center gap-3 pl-1">
+    <div className="flex flex-row items-center gap-2">
       {/* Avatar Wrapper */}
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#262262] p-1.5">
+      <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#262262] p-1.5">
         <Image
           src="/images/logos/logo.svg"
           alt={`${clientEnv.NEXT_PUBLIC_PROJECT_NAME} Logo`}
@@ -153,25 +179,25 @@ export const ActiveCall = ({ isPaused = false }: { isPaused?: boolean }) => (
         {/* Call Timer */}
         <CallTimer isPaused={isPaused} />
         {/* Caller Name */}
-        <p className="pointer-events-none text-sm leading-tight font-normal text-white">
+        <p className="pointer-events-none text-xs leading-tight font-normal text-white">
           {clientEnv.NEXT_PUBLIC_PROJECT_NAME}
         </p>
       </div>
     </div>
 
-    <div className="flex flex-row items-center gap-1.5 pr-1">
+    <div className="flex flex-row items-center gap-2">
       <button
         type="button"
-        className="flex size-7.5 cursor-pointer items-center justify-center rounded-full bg-[#2C2C2E] transition-opacity hover:opacity-80"
+        className="flex size-10 cursor-pointer items-center justify-center rounded-full bg-[#4b4b4b] transition-opacity hover:opacity-80"
         aria-label="Toggle Speaker"
       >
-        <Volume1 className="size-4 fill-white text-white" />
+        <SpeakerIcon className="size-6 text-[#9f9f9f]" />
       </button>
 
       {/* End Call Button (Red) */}
       <button
         type="button"
-        className="flex size-7.5 cursor-pointer items-center justify-center rounded-full bg-[#FF3B30] transition-opacity hover:opacity-80"
+        className="flex size-10 cursor-pointer items-center justify-center rounded-full bg-[#d94c3e] transition-opacity hover:opacity-80"
         aria-label="End Call"
       >
         <Phone className="size-4 rotate-135 fill-white text-white" />
@@ -239,12 +265,12 @@ export default function DynamicIsland({
 
   return (
     <div className={`h-fit w-full ${className}`}>
-      <div className="relative flex h-full w-full flex-col justify-center">
+      <div className="relative flex h-full w-full flex-col justify-center p-2.5">
         <motion.div
           className={`mx-auto overflow-hidden rounded-full bg-black ${
             view === "ring" || view === "activeCall"
-              ? "w-[95%] max-w-[360px]"
-              : "w-fit min-w-[80px]"
+              ? "w-full max-w-90"
+              : "w-fit min-w-20"
           }`}
           layout
           style={{ borderRadius: 32 }}

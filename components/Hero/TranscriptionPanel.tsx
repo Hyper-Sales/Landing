@@ -227,7 +227,7 @@ const TypedTranscriptLine = memo(function TypedTranscriptLine({
     : `relative max-w-[85%] rounded-2xl px-3 py-2 text-[15px] lg:text-sm leading-snug ${
         line.speaker === "Lead"
           ? "ml-auto bg-blue-700 text-white rounded-br-sm"
-          : "mr-auto bg-[#E9E9EB] text-black dark:bg-[#262626] dark:text-white rounded-bl-sm"
+          : "mr-auto bg-[#262626] text-white rounded-bl-sm"
       }`;
 
   const renderContent = () => {
@@ -405,7 +405,10 @@ export function TranscriptionPanel({
       <div className="flex h-full flex-col px-4 pt-4 pb-20">
         <div
           ref={scrollRef}
-          className="no-scrollbar flex-1 space-y-3 overflow-y-auto pb-10 transition-transform duration-300"
+          className="no-scrollbar flex-1 space-y-3 overflow-y-auto pt-1.5 pb-10 transition-transform duration-300"
+          style={{
+            borderRadius: `${radiusH}% / ${radiusV}%`,
+          }}
         >
           {DEMO_TRANSCRIPT.map((line, index) => {
             if (index > activeIndex) {
