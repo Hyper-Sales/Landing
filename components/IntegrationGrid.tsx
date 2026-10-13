@@ -76,6 +76,8 @@ export const IntegrationGrid = ({ className }: { className?: string }) => {
     <section
       ref={sectionRef as React.RefObject<HTMLElement>}
       className={cn("w-full overflow-hidden", className)}
+      // A drawing: the same layout in every language.
+      dir="ltr"
     >
       <div
         className="mx-auto flex max-w-lg flex-col gap-3 md:gap-3 lg:gap-3 xl:gap-5"

@@ -1,0 +1,69 @@
+{
+  "seo": {
+    "title": "Press & Media",
+    "description": "Logos, banners, a founders photo and press contact for {name}."
+  },
+  "title": "Press & Media",
+  "intro": "For interviews, background or anything else you need for a story about{space}{name}, contact us at <link>{email}</link>. The assets below are free to use in coverage of {name}.",
+  "enquirySubject": "Press enquiry",
+  "backers": "Trusted & backed by",
+  "logos": {
+    "title": "Logos",
+    "description": "Every logo in PNG and SVG, with a square version for avatars and tiles."
+  },
+  "banners": {
+    "title": "Banners",
+    "description": "Wordmark banners for social profiles and headers."
+  },
+  "founders": {
+    "title": "Founders",
+    "description": "Hyper's co-founders, from left: Alexey Yusufov (CTO) and Yam Kisluk (CEO). Free to use in coverage, in full resolution."
+  },
+  "assets": {
+    "logo": {
+      "title": "Logo",
+      "usage": "Full color, for dark backgrounds."
+    },
+    "app-icon": {
+      "title": "App icon",
+      "usage": "Rounded, or with square corners."
+    },
+    "monochrome-inverted": {
+      "title": "Monochrome inverted",
+      "usage": "For dark backgrounds where color is not available."
+    },
+    "monochrome": {
+      "title": "Monochrome",
+      "usage": "For light backgrounds and black and white print."
+    },
+    "banner-gradient": {
+      "title": "Gradient banner",
+      "usage": "LinkedIn cover, 1128 × 191 px."
+    },
+    "banner-dark": {
+      "title": "Dark banner",
+      "usage": "Transparent background, for dark backgrounds. 1128 × 191 px."
+    }
+  },
+  "files": {
+    "png": "PNG",
+    "svg": "SVG",
+    "squarePng": "Square PNG",
+    "squareSvg": "Square SVG"
+  },
+  "media": {
+    "founders": {
+      "title": "Alexey Yusufov and Yam Kisluk",
+      "alt": "Alexey Yusufov (CTO, left) and Yam Kisluk (CEO, right), Hyper's co-founders, in navy Hyper.sc polo shirts under a tree"
+    }
+  },
+  "preview": "{title} preview",
+  "download": "Download",
+  "downloadLabel": "Download {title}, {detail}",
+  "jpg": "JPG",
+  "fileDetail": "{label}, {size}",
+  "needElse": {
+    "title": "Need something else?",
+    "body": "Other formats, more photos, product screenshots or a quote? Just ask."
+  }
+}

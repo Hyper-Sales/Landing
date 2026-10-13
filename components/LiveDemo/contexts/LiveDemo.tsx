@@ -1,6 +1,14 @@
 "use client";
 // Hooks
-import { createContext, useCallback, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
+
+import { VerifiedPhoneContext } from "./VerifiedPhone";
 
 // Utils
 import { getCookie, setCookie } from "@/lib/client_cookies";
@@ -36,7 +44,17 @@ export function LiveDemoProvider({ children }: { children: React.ReactNode }) {
     setCookie("phone_number", value, 30);
   }, []);
 
-  const [verifiedPhoneNumber, setVerifiedPhoneNumber] = useState<string>();
+  // Shared by every demo on the site (see VerifiedPhone.tsx); a demo
+  // rendered outside the provider keeps its own.
+  const shared = useContext(VerifiedPhoneContext);
+  const [ownVerifiedPhoneNumber, setOwnVerifiedPhoneNumber] =
+    useState<string>();
+  const verifiedPhoneNumber = shared
+    ? shared.verifiedPhoneNumber
+    : ownVerifiedPhoneNumber;
+  const setVerifiedPhoneNumber = shared
+    ? shared.setVerifiedPhoneNumber
+    : setOwnVerifiedPhoneNumber;
 
   return (
     <LiveDemoContext.Provider

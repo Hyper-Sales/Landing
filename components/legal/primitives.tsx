@@ -30,11 +30,34 @@ export function P({ children }: { children: ReactNode }) {
 }
 
 export function UL({ children }: { children: ReactNode }) {
-  return <ul className="mb-4 list-disc pl-6">{children}</ul>;
+  return <ul className="mb-4 list-disc ps-6">{children}</ul>;
 }
 
 export function LI({ children }: { children: ReactNode }) {
   return <li className="mb-1 leading-relaxed">{children}</li>;
+}
+
+/** A numbered sub-clause, e.g. "2.1", with an optional bold lead-in. */
+export function Clause({
+  n,
+  title,
+  children,
+}: {
+  n: string;
+  title?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="mb-4 flex gap-3 leading-relaxed sm:gap-4">
+      <span className="w-8 shrink-0 font-medium text-stone-500 tabular-nums">
+        {n}
+      </span>
+      <div className="min-w-0 flex-1 [&>ul]:mt-2 [&>ul]:mb-0">
+        {title && <span className="font-semibold">{title}. </span>}
+        {children}
+      </div>
+    </div>
+  );
 }
 
 export function ContactCard({ children }: { children: ReactNode }) {

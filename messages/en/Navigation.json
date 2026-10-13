@@ -1,0 +1,84 @@
+{
+  "menus": {
+    "product": "Product",
+    "solutions": "Solutions",
+    "developers": "Developers",
+    "resources": "Resources",
+    "pricing": "Pricing"
+  },
+  "columns": {
+    "build": "Build",
+    "deploy": "Deploy",
+    "useCases": "Use cases",
+    "industries": "Industries",
+    "company": "Company",
+    "partners": "Partners"
+  },
+  "liveDemoStrip": {
+    "title": "Hear Hyper on a real call",
+    "cta": "Try the live demo"
+  },
+  "storiesCard": {
+    "title": "Customer stories",
+    "description": "How Matenix reaches every lead in seconds and sells without a human in the loop.",
+    "cta": "Read the stories"
+  },
+  "apiCard": {
+    "title": "API reference",
+    "description": "Endpoints, authentication and examples for the Hyper API.",
+    "cta": "Read the docs"
+  },
+  "pages": {
+    "blog": {
+      "title": "Blog",
+      "description": "Tutorials, announcements and field notes"
+    },
+    "careers": {
+      "title": "Careers",
+      "description": "Join the team"
+    },
+    "press": {
+      "title": "Press & Media",
+      "description": "Logos, photos and press contact"
+    },
+    "trust": {
+      "title": "Trust Center",
+      "description": "Security, privacy and our platform partners"
+    },
+    "contact": {
+      "title": "Contact us",
+      "description": "Talk to our team"
+    },
+    "affiliates": {
+      "title": "Affiliates",
+      "description": "Earn a share of every customer you refer"
+    },
+    "partners": {
+      "title": "Partners",
+      "description": "Set up voice agents for your clients"
+    },
+    "tutorials": {
+      "title": "Tutorials",
+      "description": "Step-by-step guides"
+    },
+    "announcements": {
+      "title": "Announcements",
+      "description": "What's new at Hyper"
+    }
+  },
+  "footerColumns": {
+    "product": "Product",
+    "industries": "Industries",
+    "useCases": "Use cases",
+    "resources": "Resources",
+    "company": "Company"
+  },
+  "footerLinks": {
+    "features": "Features",
+    "liveDemo": "Live demo",
+    "solutions": "Solutions",
+    "pricing": "Pricing",
+    "apiDocs": "API docs",
+    "customerStories": "Customer stories"
+  }
+}

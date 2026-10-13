@@ -3,6 +3,7 @@
 import { useSessionContext } from "@livekit/components-react";
 import { type VariantProps } from "class-variance-authority";
 import { PhoneOffIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { type ComponentProps } from "react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -56,6 +57,7 @@ export function AgentDisconnectButton({
   onClick,
   ...props
 }: AgentDisconnectButtonProps) {
+  const t = useTranslations("LiveDemo.controls");
   const { end } = useSessionContext();
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     onClick?.(event);
@@ -69,7 +71,7 @@ export function AgentDisconnectButton({
       {icon ?? <PhoneOffIcon />}
       {children ?? (
         <span className={cn(size?.includes("icon") && "sr-only")}>
-          END CALL
+          {t("endCall")}
         </span>
       )}
     </Button>

@@ -1,4 +1,5 @@
 import { Bot, Calendar, FileText, Mail, PhoneCall } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import type React from "react";
 
@@ -51,15 +52,19 @@ const WorkflowCard = ({
 );
 
 export function WorkflowSvg(props: React.SVGProps<SVGSVGElement>) {
+  const t = useTranslations("Home.features.diagrams");
   return (
     <svg
+      // A drawing: the same layout, and labels anchored the same way, in
+      // every language.
+      direction="ltr"
       viewBox="0 0 820 480"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
       {...props}
     >
-      <title>Workflow Automation Visualization</title>
+      <title>{t("workflow")}</title>
       <defs>
         <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
           <feDropShadow
@@ -108,7 +113,7 @@ export function WorkflowSvg(props: React.SVGProps<SVGSVGElement>) {
         height={110}
         icon={<PhoneCall size={32} color="#22C55E" strokeWidth={2} />}
         title="555-555-3211"
-        subtitle="Incoming Call"
+        subtitle={t("incomingCall")}
       />
 
       <WorkflowCard
@@ -117,32 +122,32 @@ export function WorkflowSvg(props: React.SVGProps<SVGSVGElement>) {
         width={240}
         height={110}
         icon={<Bot size={32} color="#4F46E5" strokeWidth={2} />}
-        title="AI Agent"
-        subtitle="Process Inquiry"
+        title={t("aiAgent")}
+        subtitle={t("processInquiry")}
       />
       <WorkflowCard
         x={580}
         y={190}
         width={230}
         icon={<FileText size={32} color="#64748B" strokeWidth={2} />}
-        title="Business Info"
-        subtitle="Knowledge Base"
+        title={t("businessInfoCard")}
+        subtitle={t("knowledgeBase")}
       />
       <WorkflowCard
         x={70}
         y={350}
         width={230}
         icon={<Mail size={32} color="#EF4444" strokeWidth={2} />}
-        title="Send Email"
-        subtitle="Action"
+        title={t("sendEmail")}
+        subtitle={t("action")}
       />
       <WorkflowCard
         x={350}
         y={350}
         width={230}
         icon={<Calendar size={32} color="#10B981" strokeWidth={2} />}
-        title="Schedule Event"
-        subtitle="Action"
+        title={t("scheduleEvent")}
+        subtitle={t("action")}
       />
     </svg>
   );

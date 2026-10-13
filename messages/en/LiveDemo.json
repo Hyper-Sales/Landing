@@ -1,0 +1,51 @@
+{
+  "title": "Try Our Live Demo",
+  "defaultAgent": "Voice AI Agent",
+  "intro": "Experience our <agent></agent> in action. Start a live conversation and challenge it with any question or scenario.",
+  "phonePlaceholder": "Enter your phone number",
+  "loading": "Loading...",
+  "verifyCode": "Verify code",
+  "start": "Start conversation",
+  "errors": {
+    "noPhone": "Please enter a phone number",
+    "startFailed": "Failed to start the call. Please try again.",
+    "mic": "Microphone error: {name} - {message}",
+    "unknown": "Unknown",
+    "noDetails": "No details",
+    "generic": "An error occurred. Please try again."
+  },
+  "verification": {
+    "noPhone": "Please enter a phone number",
+    "wait": "Please wait {seconds} seconds before resending",
+    "sendFailed": "Failed to send verification code",
+    "noCode": "Please enter a phone number and verification code",
+    "afterError": "An error occurred after verification.",
+    "pending": "Verify your phone number.",
+    "failed": "Verification failed. Please try again.",
+    "maxAttempts": "Maximum attempts reached. Please try again later.",
+    "expired": "Verification expired. Please try again.",
+    "deleted": "Verification deleted.",
+    "canceled": "Verification cancelled.",
+    "approved": "Verification successful.",
+    "resendIn": "Resend in {seconds}s",
+    "resend": "Resend code"
+  },
+  "controls": {
+    "typeSomething": "Type something...",
+    "sending": "Sending...",
+    "send": "Send",
+    "controls": "Voice assistant controls",
+    "toggleMic": "Toggle microphone",
+    "toggleCamera": "Toggle camera",
+    "toggleScreen": "Toggle screen share",
+    "toggleTranscript": "Toggle transcript",
+    "toggle": "Toggle {source}",
+    "select": "Select a {kind}",
+    "endCall": "END CALL",
+    "end": "END"
+  },
+  "session": {
+    "waiting": "Agent is waiting for you to join...",
+    "connecting": "Connecting..."
+  }
+}

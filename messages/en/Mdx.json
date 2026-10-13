@@ -1,0 +1,23 @@
+{
+  "callout": {
+    "note": "Note",
+    "tip": "Tip",
+    "warning": "Warning",
+    "caution": "Caution"
+  },
+  "code": {
+    "copy": "Copy code",
+    "copied": "Copied"
+  },
+  "figRef": "the figure below",
+  "lineChart": {
+    "label": "Line chart{of}{against}. Series: {series}.",
+    "of": " of {label}",
+    "against": " against {label}"
+  },
+  "speakers": {
+    "caller": "Caller",
+    "agent": "Agent",
+    "system": "System"
+  }
+}

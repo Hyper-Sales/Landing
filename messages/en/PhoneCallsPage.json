@@ -1,0 +1,90 @@
+{
+  "seo": {
+    "title": "AI Phone Agent",
+    "description": "Get a phone number in {name}, choose the workflows for the calls it answers and the calls it makes, and your agent handles both, day or night."
+  },
+  "hero": {
+    "eyebrow": "Phone calls",
+    "title": "Inbound and outbound calls, on your own number",
+    "body": "Get a number in the app and choose the workflows for the calls it answers and the calls it makes. Your agent handles both, day or night.",
+    "cta": "Get a number",
+    "demo": "Try the live demo",
+    "onThisPage": "On this page",
+    "inbound": "Inbound",
+    "outbound": "Outbound"
+  },
+  "inbound": {
+    "eyebrow": "Inbound",
+    "title": "Every call answered, day or night",
+    "body": "When someone calls your number, its inbound workflow starts and your agent answers.",
+    "cards": {
+      "answered": {
+        "title": "Answered day or night",
+        "body": "When someone calls your number, your agent picks up, at any hour."
+      },
+      "workflow": {
+        "title": "The right workflow per number",
+        "body": "Each number runs the workflow you choose, like reception on your main line and sales on your sales line."
+      },
+      "person": {
+        "title": "A person when it matters",
+        "body": "A Transfer step puts the caller through to your team, with the full context of the call."
+      }
+    }
+  },
+  "outbound": {
+    "eyebrow": "Outbound",
+    "title": "Calls that go out on time",
+    "body": "Your agent calls from your number and follows its outbound workflow. A call can start three ways.",
+    "cards": {
+      "scheduled": {
+        "title": "Scheduled calls",
+        "body": "Schedule calls from the Call button in the app, and your agent makes them on time."
+      },
+      "callbacks": {
+        "title": "Callbacks on request",
+        "body": "When a customer asks to be called back, your agent calls them back."
+      },
+      "automations": {
+        "title": "From your automations",
+        "body": "Connect your automations to the API and start calls from your own systems.",
+        "link": "API docs"
+      }
+    }
+  },
+  "numbers": {
+    "eyebrow": "Numbers",
+    "title": "Your number, ready in the app",
+    "cards": {
+      "get": {
+        "title": "Get a number in the app",
+        "body": "Pick an available number on the Telephony page and give it a display name."
+      },
+      "whatsapp": {
+        "title": "WhatsApp on the same number",
+        "body": "The number your agent calls from works on WhatsApp too."
+      }
+    },
+    "enterprise": "<b>Enterprise:</b> run multiple lines, and transfer your existing numbers from another provider.",
+    "contact": "Contact us"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions",
+    "more": "Something else? <link>Contact us</link>.",
+    "items": {
+      "keep-number": {
+        "question": "Can I keep my current phone number?",
+        "answer": "On Enterprise, yes: transfer your numbers from your current provider. Contact us to set it up."
+      },
+      "both-ways": {
+        "question": "Can one number handle inbound and outbound calls?",
+        "answer": "Yes. Each number has its own workflows for the calls it answers and the calls it makes."
+      },
+      "whatsapp": {
+        "question": "Does it work on WhatsApp?",
+        "answer": "Yes, the same number works on WhatsApp too."
+      }
+    }
+  }
+}

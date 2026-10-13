@@ -1,0 +1,110 @@
+{
+  "seo": {
+    "title": "AI Voice Widget",
+    "description": "Add a {name} widget to your site with one script tag. Visitors talk to your agent in the browser, each page can have its own workflow, and the agent knows the page it's on."
+  },
+  "hero": {
+    "label": "Website widget",
+    "title": "Your agent, live on your website",
+    "body": "One script tag puts your agent on every page. Visitors talk to it right in the browser.",
+    "cta": "Add a widget",
+    "demo": "Try the live demo"
+  },
+  "exampleCaption": "An example widget on a made-up insurance company's website.",
+  "setup": {
+    "eyebrow": "Setup",
+    "title": "One script tag",
+    "body": "Paste the code where you want the widget to appear. Want it to open from your own button? Enter the button's ID in the widget's settings.",
+    "codeLabel": "HTML"
+  },
+  "widgets": {
+    "eyebrow": "Widgets",
+    "title": "A widget for every page",
+    "body": "Create as many widgets as you need, each with its own workflow.",
+    "examples": {
+      "sales": "Sales",
+      "claims": "Claims",
+      "support": "Customer support"
+    },
+    "workflow": "workflow",
+    "reads": "It reads each page of your website, so visitors can ask about what they're looking at.",
+    "readsLink": "How the knowledge base works"
+  },
+  "layers": {
+    "eyebrow": "How it works",
+    "title": "From your website to your agent",
+    "steps": [
+      {
+        "title": "Start with your website",
+        "description": "The site your visitors already know. Nothing to rebuild."
+      },
+      {
+        "title": "Add the widget with one script tag",
+        "description": "A talk button appears on the pages you choose."
+      },
+      {
+        "title": "The widget runs a workflow",
+        "description": "Pick the workflow for each widget: its steps, tools and handoff."
+      },
+      {
+        "title": "The workflow runs your agent",
+        "description": "Your agent talks with the visitor, right in the browser."
+      }
+    ],
+    "names": ["Your website", "Widget", "Workflow", "Agent"],
+    "phoneLink": "Phone numbers work the same way",
+    "ariaLabel": "Four layers, front to back: your website, the widget on it, the workflow the widget runs, and the agent the workflow runs."
+  },
+  "metOne": {
+    "text": "<b>You've already met one.</b> The live demo on our homepage is a {name} widget.",
+    "cta": "Try it"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions",
+    "more": "Something else? <link>Contact us</link>.",
+    "items": {
+      "install": {
+        "question": "Do visitors need to install anything?",
+        "answer": "No. They talk to your agent right in the browser, after allowing the microphone."
+      },
+      "appearance": {
+        "question": "Can I change how it looks?",
+        "answer": "Yes. Change how the widget looks to fit your website, and put your own logo on its button."
+      },
+      "own-button": {
+        "question": "Can the widget open from my own button?",
+        "answer": "Yes. Enter your button's ID in the widget's settings, and it opens the widget."
+      },
+      "many": {
+        "question": "Can different pages have different widgets?",
+        "answer": "Yes. Create as many widgets as you need, each with its own workflow."
+      },
+      "page": {
+        "question": "Does it know what's on the page?",
+        "answer": "Yes. It reads each page of your website, so visitors can ask about what they're looking at."
+      }
+    }
+  },
+  "browser": {
+    "ariaLabel": "Example: an insurance company's car insurance page with the website widget open. A visitor talks to the agent Jasmin in the browser, and Jasmin answers using the plans on the page.",
+    "title": "Car insurance",
+    "plans": [
+      { "name": "Basic", "price": "$29/mo" },
+      { "name": "Standard", "price": "$49/mo" },
+      { "name": "Full cover", "price": "$79/mo" }
+    ],
+    "agent": "Jasmin",
+    "visitor": "Visitor",
+    "lines": [
+      "What does the basic plan cover?",
+      "Damage you cause to others. As it says here, it's $29 a month.",
+      "Can I get a quote for my car?",
+      "Sure. What's the make and year of your car?"
+    ],
+    "speaking": "Speaking…",
+    "listening": "Listening…",
+    "onThisPage": "On this page",
+    "poweredBy": "Powered by {name}"
+  }
+}

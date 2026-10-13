@@ -1,0 +1,132 @@
+---
+title: "Agents now switch language mid-call"
+description: "Detection in under a second, no menu, no transfer. Plus the honest numbers on where it still struggles."
+date: 2026-08-12
+category: announcements
+authors:
+  - name: Yam Kisluk
+    affiliation: Hyper
+---
+
+Until now, a Hyper agent picked a language when the call connected and
+stayed there. If a caller switched, you got a transfer or a bad
+conversation.
+
+As of today every agent detects and follows a language change mid-call,
+across 150 languages, with no configuration.
+
+<Figure caption="A caller opens in English and switches to Spanish at 0:11. Detection and voice change complete before the agent's next turn; the caller is never asked to repeat themselves or press a number.">
+  <Transcript
+    turns={[
+      { t: "0:03", speaker: "agent", text: "Northwind Dental, this is Ada. How can I help?" },
+      { t: "0:07", speaker: "caller", text: "Hi, I need to move my appointment." },
+      { t: "0:11", speaker: "caller", text: "Perdón — ¿puedo continuar en español?" },
+      { t: "0:12", speaker: "system", text: "language: en → es (confidence 0.94, 780ms)", note: "Detected on the first switched phrase. No turn lost." },
+      { t: "0:13", speaker: "agent", text: "Claro que sí. ¿Para cuándo le gustaría moverla?" },
+    ]}
+  />
+</Figure>
+
+## How it behaves
+
+Detection runs continuously on the caller's audio, not just at the start.
+A switch needs two things: sustained speech in the new language and a
+confidence threshold, which is what keeps a stray loanword from flipping
+the whole call.
+
+<Figure
+  id="fig:switch-path"
+  wide
+  caption="The detection path. Language state is held per call and consulted by both transcription and synthesis, so a switch changes what the agent hears and how it sounds in the same step."
+>
+  <FlowDiagram
+    description="Flow diagram of mid-call language switching. Caller audio feeds continuous language detection, which updates a per-call language state. That state is read by both the transcription stage and the synthesis stage. A dashed edge shows low-confidence detections being discarded rather than applied."
+    nodes={[
+      { id: "audio", label: "Caller audio", col: 0, row: 1 },
+      { id: "detect", label: "Detect language", sublabel: "Continuous", col: 1, row: 1, accent: true },
+      { id: "discard", label: "Discard", sublabel: "Below threshold", col: 2, row: 2, ghost: true },
+      { id: "state", label: "Call language state", col: 2, row: 0 },
+      { id: "asr", label: "Transcribe", col: 3, row: 0 },
+      { id: "tts", label: "Synthesize", col: 3, row: 1 },
+    ]}
+    edges={[
+      { from: "audio", to: "detect" },
+      { from: "detect", to: "state", label: "confident" },
+      { from: "detect", to: "discard", dashed: true, label: "unsure" },
+      { from: "state", to: "asr" },
+      { from: "state", to: "tts" },
+    ]}
+  />
+</Figure>
+
+## Where it is strong, and where it is not
+
+We would rather publish the weak tiers than let you find them on a live
+call. Detection accuracy on first switched utterance, measured on 12,000
+labelled switches:
+
+<CompareTable
+  columns={[
+    { key: "tier", label: "Tier" },
+    { key: "langs", label: "Examples" },
+    { key: "acc", label: "Detection", align: "right" },
+    { key: "lat", label: "Median latency", align: "right" },
+  ]}
+  rows={[
+    { tier: "Tier 1", langs: "English, Spanish, French, German, Portuguese, Mandarin", acc: "97.8%", lat: "740 ms", _highlight: true },
+    { tier: "Tier 2", langs: "Italian, Dutch, Polish, Japanese, Korean, Arabic, Hebrew", acc: "94.1%", lat: "820 ms" },
+    { tier: "Tier 3", langs: "Vietnamese, Thai, Tagalog, Ukrainian, Greek", acc: "89.6%", lat: "910 ms" },
+    { tier: "Tier 4", langs: "Remaining ~120 languages", acc: "78.3%", lat: "1,180 ms" },
+  ]}
+/>
+
+<Callout type="warning" title="Two known weak spots">
+  **Close language pairs.** Portuguese and Spanish, Hindi and Urdu, Czech
+  and Slovak. Detection is materially worse on short utterances in these
+  pairs; a two-word switch may not flip.
+
+  **Code-switching within a sentence.** Callers who mix two languages in
+  one breath — common in Hindi-English and Spanish-English — get whichever
+  language dominates. We do not currently split a turn.
+</Callout>
+
+<Figure
+  wide
+  caption="Detection accuracy against the length of the switched utterance. Below about eight words the close-pair penalty dominates; above it, tiers converge. Most real switches are a full sentence, which is why aggregate accuracy is higher than the short-utterance case suggests."
+>
+  <LineChart
+    xLabel="Words in switched utterance"
+    yLabel="Detection accuracy"
+    yUnit="%"
+    series={[
+      { name: "Distant pairs (en → ja)", points: [[2, 84], [4, 92], [6, 96], [8, 97.5], [12, 98.4], [20, 98.8]] },
+      { name: "Close pairs (es → pt)", points: [[2, 51], [4, 66], [6, 79], [8, 88], [12, 94], [20, 96.5]] },
+    ]}
+  />
+</Figure>
+
+## Turning it off
+
+Some deployments do not want it — a single-language contact centre with
+heavy background noise is better served by a fixed language.
+
+```ts
+await hyper.agents.update("agent_ada_01", {
+  language: { mode: "fixed", primary: "en-US" },
+});
+
+// Or restrict switching to a set you actually support:
+await hyper.agents.update("agent_ada_01", {
+  language: { mode: "auto", allow: ["en-US", "es-MX"], minConfidence: 0.9 },
+});
+```
+
+Raising `minConfidence` is the right lever if you see spurious switches;
+`allow` is the right lever if you see switches into languages your team
+cannot handle on escalation.
+
+## Availability
+
+Live now on all plans, on by default for new agents. Existing agents keep
+their current behaviour until you enable it — we did not want to change
+how a production agent sounds without you asking.

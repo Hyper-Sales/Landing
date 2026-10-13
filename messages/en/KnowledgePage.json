@@ -1,0 +1,125 @@
+{
+  "seo": {
+    "title": "AI Knowledge Base",
+    "description": "Give your {name} agent your products and services, PDFs and other documents, and your website, and it answers callers from them."
+  },
+  "hero": {
+    "eyebrow": "Knowledge base",
+    "title": "An agent that knows your business",
+    "body": "Add your products and services, upload your files or let it read your website. Your agent answers callers from what you give it.",
+    "cta": "Build your agent",
+    "demo": "Try the live demo",
+    "caption": "An example knowledge base, drawn to show how it works."
+  },
+  "sources": {
+    "eyebrow": "Sources",
+    "title": "Everything your agent can learn from",
+    "body": "Give it the same material your team works from, and it answers callers from it.",
+    "items": {
+      "products": {
+        "title": "Products and services",
+        "body": "Add what you sell, with its price, category, link and description, so the agent can answer questions about each one."
+      },
+      "pdf": {
+        "title": "PDF files",
+        "body": "Upload price lists, brochures, policies and guides."
+      },
+      "documents": {
+        "title": "Other documents",
+        "body": "Add the other documents your team already works from."
+      },
+      "website": {
+        "title": "Your website",
+        "body": "Let it scrape your whole website, or add just the pages you choose by their link."
+      }
+    }
+  },
+  "howItAnswers": {
+    "eyebrow": "How it answers",
+    "title": "Instant answers, precise details",
+    "body": "{name}'s smart knowledge base uses both CAG and RAG, so your agent answers in the moment and gets the details right.",
+    "cag": {
+      "name": "CAG",
+      "fullName": "Cache-augmented generation",
+      "tag": "Instant",
+      "body": "Your key information is loaded into the agent before the call starts, so it answers common questions instantly, with no lookup.",
+      "ready": "Ready before the call",
+      "items": [
+        "Room rates",
+        "Check-in and check-out times",
+        "Common questions"
+      ]
+    },
+    "rag": {
+      "name": "RAG",
+      "fullName": "Retrieval-augmented generation",
+      "tag": "Precise",
+      "body": "For anything specific, the agent searches your files and pulls up the exact piece it needs, so prices, dates and policies come straight from your sources.",
+      "search": "free cancellation",
+      "file": "cancellation-policy.pdf",
+      "passage": "Guests can <mark>cancel for free up to 48 hours before check-in</mark>. Later cancellations are charged one night."
+    }
+  },
+  "canvas": {
+    "ariaLabel": "Example knowledge base for a hotel: folders for products and services, documents and the website, with a deluxe room and its price, a cancellation policy PDF, a spa menu document and the check-in page. When a caller asks a question, the agent answers from the file that holds the answer.",
+    "knowledgeBase": "Knowledge base",
+    "hotel": "Hotel",
+    "liveCall": "Live call",
+    "caller": "Caller:",
+    "agent": "Yoni:",
+    "lookingUp": "Looking it up…",
+    "listening": "Listening…",
+    "quoted": "“{text}”",
+    "from": "From {file}",
+    "folders": "Folders",
+    "files": "Files",
+    "folderNames": {
+      "services": "Products & services",
+      "documents": "Documents",
+      "website": "Website"
+    },
+    "fileNames": {
+      "room": "Deluxe room",
+      "cancellation": "cancellation-policy.pdf",
+      "spa": "spa-menu.docx",
+      "check-in": "example.com/check-in"
+    },
+    "questions": [
+      {
+        "question": "How much is a deluxe room per night?",
+        "answer": "A deluxe room is $180 a night, with breakfast included."
+      },
+      {
+        "question": "Can I cancel for free?",
+        "answer": "Yes, up to 48 hours before check-in."
+      },
+      {
+        "question": "What massages does the spa offer?",
+        "answer": "Swedish, deep tissue and hot stone, for 60 or 90 minutes."
+      },
+      {
+        "question": "What time is check-in?",
+        "answer": "Check-in starts at 3 pm. Early check-in is on request."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions",
+    "more": "Something else? <link>Contact us</link>.",
+    "items": {
+      "sources": {
+        "question": "What can my agent learn from?",
+        "answer": "Your products and services, PDF files and other documents, and your website: the whole site or just the pages you pick."
+      },
+      "unknown": {
+        "question": "What happens when it doesn't know the answer?",
+        "answer": "You decide in its workflow, for example by transferring the caller to your team."
+      },
+      "updates": {
+        "question": "How do I keep it up to date?",
+        "answer": "Edit a product, upload a new file or add a page whenever something changes."
+      }
+    }
+  }
+}

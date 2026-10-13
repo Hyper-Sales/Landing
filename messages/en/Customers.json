@@ -1,0 +1,37 @@
+{
+  "index": {
+    "seo": {
+      "title": "Customer stories",
+      "description": "How companies use {name} voice agents to reach every lead, sell and support their customers."
+    },
+    "title": "Customer stories",
+    "photoAlt": "{name}, {role}",
+    "meta": "{company} · {industry}",
+    "read": "Read the story",
+    "share": "Using {name} and want to share your story? <link>Get in touch</link>."
+  },
+  "stories": {
+    "matenix": {
+      "company": "Matenix",
+      "title": "How Matenix reaches every lead in seconds and sells EV chargers without a human in the loop",
+      "summary": "From one agent qualifying leads by phone to sales and support across phone and web.",
+      "industry": "EV charging",
+      "person": {
+        "name": "Eliasaf Nahmani",
+        "role": "CEO, Matenix"
+      },
+      "quote": "We had more leads than 15 salespeople could ever call back. Today every one of them hears from us within seconds."
+    },
+    "kisluk-engineering": {
+      "company": "Kisluk Engineering",
+      "title": "How Kisluk Engineering, a family manufacturer since 1936, answers every website visitor in Hebrew",
+      "summary": "A voice agent on the website explains the company, qualifies buyers and hands them to the family team to close.",
+      "industry": "Agricultural machinery",
+      "person": {
+        "name": "Sigalit Kisluk",
+        "role": "COO, Kisluk Engineering"
+      },
+      "quote": "We're a small family company. Now every customer who visits our website gets an answer, in Hebrew that sounds like us."
+    }
+  }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 
 import { clientEnv } from "@/lib/env";
@@ -26,6 +27,7 @@ export function PricingCard({
   features,
   variant = "basic",
 }: PricingCardProps) {
+  const t = useTranslations("Pricing");
   const isPrimary = variant === "primary";
   const router = useRouter();
 
@@ -44,7 +46,7 @@ export function PricingCard({
       )}
     >
       {/* {badge && (
-                <div className="absolute -top-4 right-8 bg-blue-500 text-white text-[13px] font-medium px-4 py-1.5 rounded-full shadow-md tracking-tight">
+                <div className="absolute -top-4 end-8 bg-blue-500 text-white text-[13px] font-medium px-4 py-1.5 rounded-full shadow-md tracking-tight">
                     {badge}
                 </div>
             )} */}
@@ -113,7 +115,7 @@ export function PricingCard({
             isPrimary ? "text-blue-200" : "text-slate-500",
           )}
         >
-          Features
+          {t("features")}
         </h4>
         <ul className="space-y-4">
           {features.map((item, i) => (
@@ -140,7 +142,9 @@ export function PricingCard({
                   d="M5 13l4 4L19 7"
                 />
               </svg>
-              <span className="text-left leading-snug font-normal">{item}</span>
+              <span className="text-start leading-snug font-normal">
+                {item}
+              </span>
             </li>
           ))}
         </ul>

@@ -1,0 +1,14 @@
+{
+  "directions": {
+    "inbound": "שיחה נכנסת",
+    "outbound": "שיחה יוצאת",
+    "website-chat": "צ׳אט באתר",
+    "website-call": "שיחה מהאתר"
+  },
+  "example": "דוגמה",
+  "noteSuffix": " · {note}",
+  "agent": "סוכן: ",
+  "customer": "לקוח: ",
+  "actions": "מה הסוכן עשה",
+  "inEnglish": "בתרגום: "
+}

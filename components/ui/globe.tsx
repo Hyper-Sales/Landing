@@ -44,9 +44,6 @@ export function Globe({
   config?: COBEOptions;
   animated?: boolean;
 }) {
-  let phi = config.phi || 0;
-
-  let width = 0;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointerInteracting = useRef<number | null>(null);
   const pointerInteractionMovement = useRef(0);
@@ -79,9 +76,11 @@ export function Globe({
   }, [animated]);
 
   useEffect(() => {
+    let phi = config.phi || 0;
+    let width = 0;
+
     const onResize = () => {
       if (canvasRef.current) {
-        // eslint-disable-next-line react-hooks/exhaustive-deps
         width = canvasRef.current.offsetWidth;
       }
     };

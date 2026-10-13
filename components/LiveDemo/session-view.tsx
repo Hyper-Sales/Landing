@@ -7,9 +7,15 @@ import { AgentSessionProvider } from "@/components/agents-ui/agent-session-provi
 import { cn } from "@/lib/utils";
 
 export default function SessionView({
+  color = "#1447e6",
+  colorShift = 0,
   className,
   ...divProps
-}: React.ComponentProps<"div">) {
+}: React.ComponentProps<"div"> & {
+  /** The aura's color and how much it varies across its layers. */
+  color?: `#${string}`;
+  colorShift?: number;
+}) {
   const session = useSessionContext();
 
   return (
@@ -25,8 +31,8 @@ export default function SessionView({
             supportsVideoInput={false}
             supportsScreenShare={false}
             isPreConnectBufferEnabled={false}
-            audioVisualizerColor="#1447e6"
-            audioVisualizerColorShift={0}
+            audioVisualizerColor={color}
+            audioVisualizerColorShift={colorShift}
           />
         </AgentSessionProvider>
       </section>

@@ -26,14 +26,15 @@ export const PrimaryButton = ({
         className,
       )}
     >
-      {/* Subtle shine effect on hover */}
-      <span className="pointer-events-none absolute inset-0 h-full w-full -translate-x-full rounded-full bg-linear-to-r from-transparent via-white/10 to-transparent" />
+      {/* Subtle shine effect on hover. Parked off the side the page can't
+          scroll to: left in English, right in Hebrew. */}
+      <span className="pointer-events-none absolute inset-0 h-full w-full -translate-x-full rounded-full bg-linear-to-r from-transparent via-white/10 to-transparent rtl:translate-x-full" />
 
       <span className="relative flex items-center gap-2">
         {text}
         {/* Subtle arrow icon for a "forward" feel */}
         <svg
-          className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+          className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"

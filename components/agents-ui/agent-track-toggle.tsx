@@ -9,7 +9,8 @@ import {
   VideoIcon,
   VideoOffIcon,
 } from "lucide-react";
-import { Fragment, type ComponentProps, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
+import { type ComponentProps, useMemo, useState } from "react";
 
 import { Toggle } from "@/components/ui/toggle";
 import { cn } from "@/lib/utils";
@@ -44,24 +45,24 @@ export const agentTrackToggleVariants = cva(["size-9"], {
   },
 });
 
-function getSourceIcon(
+function renderSourceIcon(
   source: Track.Source,
   enabled: boolean,
   pending = false,
 ) {
   if (pending) {
-    return LoaderIcon;
+    return <LoaderIcon className="animate-spin" />;
   }
 
   switch (source) {
     case Track.Source.Microphone:
-      return enabled ? MicIcon : MicOffIcon;
+      return enabled ? <MicIcon /> : <MicOffIcon />;
     case Track.Source.Camera:
-      return enabled ? VideoIcon : VideoOffIcon;
+      return enabled ? <VideoIcon /> : <VideoOffIcon />;
     case Track.Source.ScreenShare:
-      return enabled ? MonitorUpIcon : MonitorOffIcon;
+      return enabled ? <MonitorUpIcon /> : <MonitorOffIcon />;
     default:
-      return Fragment;
+      return null;
   }
 }
 
@@ -133,6 +134,7 @@ export function AgentTrackToggle({
   onPressedChange,
   ...props
 }: AgentTrackToggleProps) {
+  const t = useTranslations("LiveDemo.controls");
   const [uncontrolledPressed, setUncontrolledPressed] = useState(
     defaultPressed ?? false,
   );
@@ -140,11 +142,6 @@ export function AgentTrackToggle({
   const resolvedPressed = useMemo(
     () => (isControlled ? pressed : uncontrolledPressed) ?? false,
     [isControlled, pressed, uncontrolledPressed],
-  );
-  const IconComponent = getSourceIcon(
-    source as Track.Source,
-    resolvedPressed,
-    pending,
   );
   const handlePressedChange = (nextPressed: boolean) => {
     if (!isControlled) {
@@ -159,7 +156,7 @@ export function AgentTrackToggle({
       variant={variant}
       pressed={isControlled ? pressed : undefined}
       defaultPressed={isControlled ? undefined : defaultPressed}
-      aria-label={`Toggle ${source}`}
+      aria-label={t("toggle", { source })}
       onPressedChange={handlePressedChange}
       className={cn(
         agentTrackToggleVariants({
@@ -170,7 +167,7 @@ export function AgentTrackToggle({
       )}
       {...props}
     >
-      <IconComponent className={cn(pending && "animate-spin")} />
+      {renderSourceIcon(source as Track.Source, resolvedPressed, pending)}
       {props.children}
     </Toggle>
   );

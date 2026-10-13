@@ -1,0 +1,16 @@
+{
+  "openMenu": "פתיחת התפריט",
+  "closeMenu": "סגירת התפריט",
+  "logoAlt": "הלוגו של הייפר",
+  "login": "כניסה",
+  "signUp": "הרשמה",
+  "integrations": "אינטגרציות",
+  "fromTheBlog": "מהבלוג",
+  "readThePost": "לקריאת הפוסט",
+  "mobile": {
+    "logIn": "כניסה",
+    "signUp": "הרשמה",
+    "social": "רשתות חברתיות",
+    "legal": "מידע משפטי"
+  }
+}

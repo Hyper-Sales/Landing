@@ -1,4 +1,5 @@
 import { useSessionContext } from "@livekit/components-react";
+import { useTranslations } from "next-intl";
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
@@ -7,6 +8,7 @@ import { LiveDemoContext } from "@/components/LiveDemo/contexts/LiveDemo";
 import { Button } from "@/components/ui/button";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { useVerification } from "@/hooks/useVerification";
+import { jsxText } from "@/i18n/jsx-text";
 import { collectClientSessionData } from "@/lib/session_data";
 import { cn } from "@/lib/utils";
 import {
@@ -18,13 +20,21 @@ import { TerminalVerificationStatus } from "@/models/Verification";
 
 interface WelcomeViewProps {
   widgetId: string;
+  /**
+   * Who the visitor talks to, in "Experience our <agentLabel> in action."
+   * When it changes, only these words fade over.
+   */
+  agentLabel?: string;
 }
 
 export default function WelcomeView({
   widgetId,
+  agentLabel,
   className,
   ...divProps
 }: React.ComponentProps<"div"> & WelcomeViewProps) {
+  const t = useTranslations("LiveDemo");
+  const label = agentLabel ?? t("defaultAgent");
   const { start: onStartCall } = useSessionContext();
 
   // Phone Number Context
@@ -53,7 +63,7 @@ export default function WelcomeView({
   // Start call function
   const startCall = useCallback(async () => {
     if (!phoneNumber) {
-      toast.error("Please enter a phone number");
+      toast.error(t("errors.noPhone"));
       return;
     }
     try {
@@ -79,9 +89,9 @@ export default function WelcomeView({
       await onStartCall();
     } catch (error) {
       console.error("Error starting call:", error);
-      toast.error("Failed to start the call. Please try again.");
+      toast.error(t("errors.startFailed"));
     }
-  }, [phoneNumber, onStartCall, widgetId]);
+  }, [phoneNumber, onStartCall, widgetId, t]);
 
   // Use verification hook
   const codeLength = 6;
@@ -108,29 +118,36 @@ export default function WelcomeView({
   // Set button text
   const buttonText = useMemo(() => {
     if (verificationStatus && verificationStatus !== "approved") {
-      return "Verify code";
+      return t("verifyCode");
     } else {
-      return "Start conversation";
+      return t("start");
     }
-  }, [verificationStatus]);
+  }, [verificationStatus, t]);
 
   // Set button onclick handler
   const buttonOnclick = useCallback(async () => {
     // Check phone number
     if (!phoneNumber) {
-      toast.error("Please enter a phone number");
+      toast.error(t("errors.noPhone"));
       return;
     }
 
     // Request microphone permission immediately in the click handler
     try {
       await requestMicrophonePermission();
-    } catch (err: any) {
+    } catch (err) {
+      const { name, message } = (err ?? {}) as {
+        name?: string;
+        message?: string;
+      };
       console.error("Microphone permission denied:", err);
-      console.error("Error name:", err?.name);
-      console.error("Error message:", err?.message);
+      console.error("Error name:", name);
+      console.error("Error message:", message);
       toast.error(
-        `Microphone error: ${err?.name || "Unknown"} - ${err?.message || "No details"}`,
+        t("errors.mic", {
+          name: name || t("errors.unknown"),
+          message: message || t("errors.noDetails"),
+        }),
       );
       return;
     }
@@ -156,7 +173,7 @@ export default function WelcomeView({
       }
     } catch (error) {
       console.error("Error in button onclick handler:", error);
-      toast.error("An error occurred. Please try again.");
+      toast.error(t("errors.generic"));
     } finally {
       // Clear loading state
       setLoading(false);
@@ -169,6 +186,7 @@ export default function WelcomeView({
     startCall,
     verifiedPhoneNumber,
     requestMicrophonePermission,
+    t,
   ]);
 
   // Determine if button is disabled
@@ -182,9 +200,7 @@ export default function WelcomeView({
       verificationStatus === "max_attempts_reached" ||
       // Verification terminal state
       (verificationStatus &&
-        TerminalVerificationStatus.options.includes(
-          verificationStatus as any,
-        )) ||
+        TerminalVerificationStatus.safeParse(verificationStatus).success) ||
       // Verification in progress but code not complete
       (verificationStatus &&
         verificationStatus != "approved" &&
@@ -220,9 +236,21 @@ export default function WelcomeView({
           "relative flex h-full max-w-[40ch] min-w-0 flex-col items-stretch justify-center gap-6 p-4 text-center min-[600px]:gap-16 min-[600px]:p-8",
         )}
       >
-        <h3 className="text-left font-roboto text-[1.5rem] leading-[1.1] font-medium tracking-tighter">
-          Experience our Voice AI Agent in action. Start a live conversation and
-          challenge it with any question or scenario.
+        <h3 className="text-start font-roboto text-[1.5rem] leading-[1.1] font-medium tracking-tighter">
+          {jsxText((v) => t.rich("intro", v), {
+            // A new key restarts the fade when the agent changes (inside a
+            // fragment: the translator sets the key of what it is given).
+            agent: () => (
+              <>
+                <span
+                  key={label}
+                  className="animate-[fade-in_250ms_ease-out] motion-reduce:animate-none"
+                >
+                  {label}
+                </span>
+              </>
+            ),
+          })}
         </h3>
         <div className="flex flex-col items-center justify-center gap-4">
           <PhoneInput
@@ -230,7 +258,7 @@ export default function WelcomeView({
             value={phoneNumber}
             defaultCountry="IL"
             international
-            placeholder="Enter your phone number"
+            placeholder={t("phonePlaceholder")}
             className="w-full"
           />
 
@@ -243,7 +271,7 @@ export default function WelcomeView({
             className="w-full font-mono"
             disabled={buttonDisabled}
           >
-            {loading ? <LoadingPlaceholder text="Loading..." /> : buttonText}
+            {loading ? <LoadingPlaceholder text={t("loading")} /> : buttonText}
           </Button>
         </div>
       </section>

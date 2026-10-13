@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Careers",
+    "description": "Open roles at {name}. We build autonomous voice agents in Tel Aviv."
+  },
+  "title": "Careers",
+  "intro": "We are building voice agents that hold real conversations, for customers already running them in production. Small team, Tel Aviv, shipping fast.",
+  "openPositions": "{count} open {positions}",
+  "positions": "{count, plural, one {position} other {positions}}",
+  "none": "No open positions right now.",
+  "cvNote": "We still read every CV that arrives at <link>{email}</link>.",
+  "otherDepartment": "Other",
+  "fit": {
+    "title": "Nothing here fits?",
+    "body": "Send us what you have built and why Hyper. We hire ahead of the list when someone is clearly right.",
+    "subject": "General application",
+    "cta": "Get in touch"
+  },
+  "role": {
+    "description": "{title} — {type}, {location}.",
+    "allPositions": "All positions",
+    "aboutCompany": "About the Company",
+    "companyBlurb": "Hyper builds autonomous voice agents that hold real conversations on the phone — qualifying leads, booking appointments, answering support calls and handling reception, in over 150 languages. Teams design a workflow once and run it across thousands of simultaneous calls, without a queue and without adding headcount. We are a small team in Tel Aviv shipping quickly to production customers.",
+    "otherPositions": "Other open positions"
+  },
+  "apply": {
+    "button": "Apply for this position",
+    "orEmail": "Or email <link>{email}</link> with your CV.",
+    "subject": "Application: {title}",
+    "body": "Hi,\n\nI'd like to apply for the {title} role.\n\nPlease find my CV attached.\n\n"
+  }
+}

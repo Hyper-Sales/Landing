@@ -1,0 +1,186 @@
+---
+title: "One million calls: what interruption handling actually costs"
+description: "We measured every barge-in across a million production calls. The setting most teams never touch turns out to move containment more than the model does."
+date: 2026-09-05
+category: general
+featured: false
+authors:
+  - name: Yam Kisluk
+    affiliation: Hyper
+---
+
+Interruption is the part of voice that has no analogue in chat. A caller
+talks over the agent; the agent has to decide, in about two hundred
+milliseconds and with no punctuation, whether that was a correction, an
+agreement, or a cough.
+
+We instrumented every barge-in across 1,043,000 production calls between
+March and August 2026 and looked at what actually predicts a good
+outcome. The short version: end-of-turn timing matters more than model
+choice, and almost nobody tunes it.
+
+<StatCallout
+  stats={[
+    { value: "38.4%", label: "Of calls contain a barge-in", sublabel: "At least one, n=1,043,000" },
+    { value: "2.7×", label: "Escalation rate after a bad cut", sublabel: "Versus calls with none" },
+    { value: "±180ms", label: "Range that matters", sublabel: "Between too eager and too slow" },
+  ]}
+/>
+
+## What we measured
+
+A barge-in is any caller speech that starts while the agent is still
+producing audio. We classified each one by what the agent did next.
+
+<CompareTable
+  columns={[
+    { key: "class", label: "Class" },
+    { key: "def", label: "Definition" },
+    { key: "share", label: "Share", align: "right" },
+  ]}
+  rows={[
+    { class: "Clean yield", def: "Agent stopped, caller finished, agent responded to the new content", share: "61.2%", _highlight: true },
+    { class: "Talk-over", def: "Agent continued; both speaking for more than 800ms", share: "18.9%" },
+    { class: "Premature cut", def: "Agent stopped on a filler or breath, caller had not started a turn", share: "14.4%" },
+    { class: "Dead air", def: "Agent stopped and did not resume within 1.5s", share: "5.5%" },
+  ]}
+/>
+
+The two failure classes pull in opposite directions, which is why a
+single "sensitivity" slider is a blunt instrument: turning it down fixes
+premature cuts and creates talk-overs.
+
+## The cost of each failure
+
+Not all failures cost the same. We compared containment on calls
+containing exactly one barge-in of each class against matched calls with
+none.
+
+<Figure
+  wide
+  caption="Containment by barge-in class, against a matched no-barge-in baseline of 79.1%. A clean yield is very slightly better than no interruption at all — the caller got to correct the agent early. Dead air is catastrophic; callers treat silence as a dropped call."
+>
+  <BarChart
+    unit="%"
+    labelWidth="12rem"
+    data={[
+      { label: "Clean yield", value: 80.3, highlight: true },
+      { label: "No barge-in", value: 79.1, note: "Baseline" },
+      { label: "Talk-over", value: 64.8 },
+      { label: "Premature cut", value: 58.2 },
+      { label: "Dead air", value: 31.5 },
+    ]}
+  />
+</Figure>
+
+Dead air is worth dwelling on. It is only 5.5% of barge-ins, but it
+accounts for a disproportionate share of hang-ups, and it is almost
+always a configuration problem rather than a model one — the agent
+yielded and then waited for a turn that the caller had already finished.
+
+## End-of-turn delay dominates
+
+We swept the end-of-turn delay — how long the agent waits after the
+caller stops before it starts talking — across a subset of 84,000 calls,
+holding the model fixed.
+
+<Figure
+  wide
+  caption="Containment against end-of-turn delay, for two models. The curves are nearly parallel: the gap between the best and worst delay setting for a single model (11.6 points) is larger than the gap between the two models at their respective optima (2.9 points)."
+>
+  <LineChart
+    xLabel="End-of-turn delay (ms)"
+    yLabel="Containment"
+    yUnit="%"
+    series={[
+      { name: "Model A", points: [[200, 66.1], [400, 73.8], [600, 78.9], [700, 80.4], [900, 79.2], [1200, 74.3], [1600, 68.8]] },
+      { name: "Model B", points: [[200, 63.4], [400, 70.9], [600, 76.2], [700, 77.5], [900, 76.4], [1200, 71.8], [1600, 66.2]] },
+    ]}
+  />
+</Figure>
+
+The optimum sits near 700ms for both, and the curve is asymmetric —
+being 300ms too slow costs about half as much as being 300ms too fast.
+If you are going to be wrong, be patient.
+
+<Callout type="note" title="This optimum is not universal">
+  700ms is the aggregate. Collections calls optimise near 900ms and
+  drive-through ordering near 450ms. The shape of the curve transfers;
+  the peak does not. Sweep it on your own traffic.
+</Callout>
+
+## What a premature cut looks like
+
+The failure is rarely dramatic. The agent stops on an "um", decides the
+caller is done, and answers a question that was never finished.
+
+<Figure caption="A premature cut at 0:19. The agent treated a mid-sentence pause as the end of the caller's turn and answered the wrong question, then compounded it by not noticing the correction.">
+  <Transcript
+    turns={[
+      { t: "0:14", speaker: "agent", text: "I can help with that. What is the account number?" },
+      { t: "0:17", speaker: "caller", text: "It's four four two... um..." },
+      { t: "0:19", speaker: "agent", text: "Thank you. I have found account 442.", flag: true, note: "Yielded after 340ms of silence. The caller was still reading the number." },
+      { t: "0:21", speaker: "caller", text: "No, wait, that's not the whole thing—" },
+      { t: "0:23", speaker: "agent", text: "Your balance is $1,204.10." },
+      { t: "0:26", speaker: "caller", text: "That's not my account." },
+    ]}
+  />
+</Figure>
+
+The same call at 700ms yields the full number and never branches. No
+prompt change, no model change.
+
+## Barge-in phrases are not equal
+
+Roughly a fifth of barge-ins are not corrections at all. They are
+backchannels — "mhm", "right", "okay" — and yielding to them is what
+produces most dead air.
+
+<ComparisonPanels
+  prompt="…so I can move that appointment to Thursday at—"
+  panels={[
+    {
+      label: "Naive yield",
+      tone: "bad",
+      body: 'Caller: "mhm"\nAgent: [stops, waits 1.5s]\nCaller: "…sorry, go on?"',
+      footnote: "Agent treats acknowledgement as a turn.",
+    },
+    {
+      label: "Backchannel-aware",
+      tone: "good",
+      body: 'Caller: "mhm"\nAgent: "…Thursday at 2pm. Does that work?"',
+      footnote: "Continues through the acknowledgement.",
+    },
+  ]}
+  note="Backchannel suppression moved dead air from 5.5% to 1.9% of barge-ins in the treated cohort, with no measurable increase in talk-overs."
+/>
+
+## Limitations
+
+This is observational data from production traffic, not a controlled
+experiment, and it carries the usual problems.
+
+**Traffic is not uniform.** Roughly 40% of the corpus comes from four
+large deployments. We report medians across deployments rather than
+across calls to blunt this, but a heavy customer still pulls the
+aggregate.
+
+**Containment is a proxy.** A contained call is not necessarily a good
+one. We have seen agents "contain" calls by being difficult to escalate
+from, which is worse than a fast handoff.
+
+**The delay sweep was not randomised per call.** Settings were changed
+per deployment over time, so the two models were not always serving
+comparable traffic mixes. The parallel shape of the curves is the robust
+finding; the absolute values are softer.
+
+**We cannot see what the caller meant.** Every classification here is
+inferred from audio timing and the transcript. A "premature cut" that the
+caller did not mind is indistinguishable, to us, from one that annoyed
+them.
+
+## What to do on Monday
+
+Sweep end-of-turn delay on your own traffic before you touch anything
+else. It is one setting, the curve is smooth, and for most deployments it
+is worth more than the next model upgrade.

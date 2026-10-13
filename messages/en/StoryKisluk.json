@@ -1,0 +1,116 @@
+{
+  "seoTitle": "{company} customer story",
+  "intro": "Kisluk Engineering has built agricultural machinery for the animal-feed industry since 1936: mills, hoppers, augers and corn shellers, each made to order. This is how a small family team uses a Hebrew-speaking agent to reach more customers and close more projects.",
+  "badge": "Every website visitor answered in Hebrew",
+  "quotes": {
+    "challenge": "We're a family business. The same few people who design and build the machines also answer the customers. Every hour on the phone explaining the basics was an hour away from the workshop.",
+    "hebrew": "What amazed me most was the Hebrew. It doesn't sound like a translation. It speaks naturally, understands our customers and gets the words of our trade right.",
+    "handoff": "The agent knows who is a serious buyer. Those customers come straight to us, and we take it from there. We've closed projects we simply wouldn't have had time for before.",
+    "control": "I can adjust the agent myself, easily, whenever I want. It gives me a feeling of complete control. And every call is recorded and saved, so I can always go back and hear exactly what a customer asked.",
+    "closing": "Ours is a traditional field. When customers see a company founded in 1936 talking to them with AI, they're impressed, and they want to hear more."
+  },
+  "stats": [
+    {
+      "value": "Hebrew",
+      "label": "natural conversations with every website visitor"
+    },
+    {
+      "value": "Every buyer",
+      "label": "qualified, then handed to the family team"
+    },
+    { "value": "Every call", "label": "recorded and saved" }
+  ],
+  "facts": [
+    {
+      "label": "Company",
+      "value": "Kisluk Engineering, agricultural machinery for animal feed"
+    },
+    { "label": "Headquarters", "value": "Kfar Tavor, Israel, since 1936" },
+    {
+      "label": "Uses Hyper for",
+      "value": "Answering website visitors, qualifying buyers and handoff"
+    },
+    { "label": "Channel", "value": "Website widget, in Hebrew" }
+  ],
+  "call": {
+    "note": "In Hebrew",
+    "lines": [
+      {
+        "text": "שלום, אני צריך מגרסה לרפת שלנו. מה אתם מציעים?",
+        "translation": "Hi, I need a mill for our dairy farm. What do you offer?"
+      },
+      {
+        "text": "הדגם המוביל שלנו, מגרסה HM-51, גורס 12 עד 15 טון תירס בשעה, וכל מערך מתוכנן לפי הרפת. איזו תפוקה אתם צריכים?",
+        "translation": "Our leading model, the HM-51 mill, grinds 12 to 15 tons of corn an hour, and every system is planned around the farm. What output do you need?"
+      },
+      {
+        "text": "בערך 12 טון בשעה, תירס ושעורה.",
+        "translation": "About 12 tons an hour, corn and barley."
+      },
+      {
+        "text": "זה בדיוק בטווח שלה. מעבירים אותך עכשיו לצוות שלנו כדי להתחיל בתכנון.",
+        "translation": "That's right in its range. We're transferring you to our team now to start planning."
+      }
+    ],
+    "actions": [
+      "Explained the HM-51 from Kisluk's product information",
+      "Qualified the buyer: dairy farm, 12 tons an hour",
+      "Transferred the call to the team"
+    ]
+  },
+  "recorded": {
+    "title": "Recorded calls",
+    "example": "Example",
+    "length": "Length ",
+    "calls": [
+      { "who": "Dairy farm, Galilee", "outcome": "Transferred to the team" },
+      { "who": "Feed producer", "outcome": "Asked about the HM-51" },
+      { "who": "Cattle farm, Golan", "outcome": "Asked about spare parts" }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "A family team in a traditional trade",
+      "body": "Kisluk Engineering builds feed machinery for cattle farms in Israel and exports to Africa. Every system is made to order, and a senior engineer stays with each project from design to installation. The team is small, and the people who design and build the machines are the same people who answer customers."
+    },
+    {
+      "title": "An agent that speaks its customers' Hebrew",
+      "body": "Kisluk put a Hyper voice agent on kisluke.com as a website widget. It explains the company and how it works, from the HM-51 mill to systems built for each farm, and talks with visitors in natural Hebrew: the language of the people who buy the machines, including the words of the trade."
+    },
+    {
+      "title": "Serious buyers go straight to the team",
+      "body": "The agent tells a serious buyer from a curious visitor. When a visitor is ready to plan a project, it transfers the call to the team, who take it from there. The family spends its time on customers who are ready to buy, and has closed projects it had no time to reach before."
+    },
+    {
+      "title": "Complete control, and every call on record",
+      "body": "Sigalit adjusts the agent herself, whenever the business needs it, with no developer involved. Every call is recorded and saved, so the team can listen back to exactly what a customer asked."
+    }
+  ],
+  "rollout": [
+    {
+      "title": "Answer every visitor",
+      "body": "The agent explains the company, its machines and how a made-to-order project works, in Hebrew.",
+      "useCases": ["Customer support"]
+    },
+    {
+      "title": "Qualify the buyer",
+      "body": "It asks what the buyer needs, like the grain and the output, and tells serious buyers from curious visitors.",
+      "useCases": ["Lead qualification"]
+    },
+    {
+      "title": "Hand off to the team",
+      "body": "Ready buyers are transferred to the family team, who plan and build the project.",
+      "useCases": ["Sales"]
+    }
+  ],
+  "how": {
+    "eyebrow": "How it works",
+    "title": "From website visitor to a new project"
+  },
+  "build": "Build an agent like Kisluk's",
+  "cta": {
+    "title": "Start where Kisluk did",
+    "body": "An agent on your website that explains your business, in Hebrew or any of 150+ languages, and hands ready buyers to your team.",
+    "prompt": "Build an agent for my website that explains my business in Hebrew, qualifies visitors and transfers serious buyers to my team."
+  }
+}

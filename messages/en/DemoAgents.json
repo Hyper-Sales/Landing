@@ -1,0 +1,26 @@
+{
+  "sales-agent": {
+    "name": "our sales agent",
+    "label": "Sales Agent"
+  },
+  "customer-support": {
+    "name": "our support agent",
+    "label": "Support Agent"
+  },
+  "receptionist": {
+    "name": "our receptionist",
+    "label": "Receptionist"
+  },
+  "appointment-booking": {
+    "name": "our booking agent",
+    "label": "Booking Agent"
+  },
+  "lead-qualification": {
+    "name": "our lead qualification agent",
+    "label": "Lead Qualification Agent"
+  },
+  "survey": {
+    "name": "our survey agent",
+    "label": "Survey Agent"
+  }
+}

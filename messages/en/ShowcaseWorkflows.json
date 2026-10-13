@@ -1,0 +1,348 @@
+{
+  "sales-agent": {
+    "graph": {
+      "description": "The sales agent's workflow: an opening hook, then a question about company size. An Enterprise fit gets the Enterprise pitch and a transfer to the team. An Advanced or Basic fit gets that plan's pitch; if the prospect is hesitant, the agent handles the objection and ends the call unless they are convinced. Interested prospects give their booking details and get an email with them.",
+      "nodes": [
+        {
+          "title": "Start"
+        },
+        {
+          "title": "Opening Hook",
+          "body": "“Hi, this is [Your Name] from Hyper…”"
+        },
+        {
+          "title": "Qualify Company Size",
+          "body": "Ask the prospect two quick questions"
+        },
+        {
+          "title": "Pitch Enterprise & Gauge Interest",
+          "body": "Deliver the Enterprise plan pitch"
+        },
+        {
+          "title": "Pitch Advanced & Gauge Interest",
+          "body": "Deliver the Advanced plan pitch"
+        },
+        {
+          "title": "Pitch Basic & Gauge Interest",
+          "body": "Deliver the Basic plan pitch"
+        },
+        {
+          "title": "Transfer"
+        },
+        {
+          "title": "Handle Objection",
+          "body": "Acknowledge the prospect's concern"
+        },
+        {
+          "title": "End"
+        },
+        {
+          "title": "Collect Booking Details",
+          "body": "Open with: “Excellent! I would love…”"
+        },
+        {
+          "title": "Send Mail",
+          "body": "Send the client all the details"
+        },
+        {
+          "title": "End"
+        }
+      ],
+      "edges": [
+        null,
+        null,
+        {
+          "label": "Enterprise fit"
+        },
+        {
+          "label": "Advanced fit"
+        },
+        {
+          "label": "Basic fit"
+        },
+        null,
+        {
+          "label": "Hesitant / Objection"
+        },
+        {
+          "label": "Hesitant / Objection"
+        },
+        {
+          "label": "Interested"
+        },
+        {
+          "label": "Interested"
+        },
+        {
+          "label": "False"
+        },
+        {
+          "label": "Convinced"
+        },
+        null,
+        null
+      ]
+    }
+  },
+  "customer-support": {
+    "steps": [
+      {
+        "title": "Opening Greeting",
+        "body": "“Thanks for calling [Company Name]…”"
+      },
+      {
+        "title": "Verify Customer",
+        "body": "Ask for the email address or account number",
+        "exit": [
+          "Cannot verify",
+          {
+            "title": "End (Not Verified)"
+          }
+        ]
+      },
+      {
+        "title": "Understand The Issue",
+        "body": "Ask them to describe what is happening",
+        "condition": "Identity confirmed"
+      },
+      {
+        "title": "Attempt Resolution",
+        "body": "Make one honest attempt to help",
+        "condition": "Issue understood"
+      }
+    ],
+    "branches": [
+      [
+        "Resolved on the call",
+        {
+          "title": "End (Resolved On Call)"
+        }
+      ],
+      [
+        "Needs a ticket",
+        {
+          "title": "Log Ticket Details",
+          "body": "Tell them you are logging this for the team"
+        },
+        {
+          "title": "End (Ticket Logged)",
+          "condition": "Ticket logged"
+        }
+      ],
+      [
+        "Urgent, escalate now",
+        {
+          "title": "Escalated Urgent"
+        }
+      ]
+    ]
+  },
+  "receptionist": {
+    "steps": [
+      {
+        "title": "Opening Greeting",
+        "body": "“Thank you for calling [Company]…”"
+      },
+      {
+        "title": "Ask What They Need",
+        "body": "Find out what the caller needs and route the call"
+      }
+    ],
+    "branches": [
+      [
+        "Sales enquiry",
+        {
+          "title": "Routed To Sales"
+        }
+      ],
+      [
+        "Other",
+        {
+          "title": "Routed To Other"
+        }
+      ],
+      [
+        "Existing customer",
+        {
+          "title": "Routed To Support"
+        }
+      ]
+    ]
+  },
+  "appointment-booking": {
+    "graph": {
+      "description": "The booking agent's workflow: a greeting, then a check for an existing meeting. A client with one hears about it and either keeps the date, getting a reminder, or picks a new one. Otherwise the agent collects the meeting details and checks availability; an available slot is confirmed and booked, followed by a WhatsApp or SMS reminder, and an unavailable one ends the call.",
+      "nodes": [
+        {
+          "title": "Start"
+        },
+        {
+          "title": "Say",
+          "body": "“Greet the client and briefly explain…”"
+        },
+        {
+          "title": "Check Existing Meeting",
+          "body": "Search the calendar using private details"
+        },
+        {
+          "title": "Handle Existing Meeting",
+          "body": "Inform the client about their existing meeting"
+        },
+        {
+          "title": "Collect Meeting Details",
+          "body": "Ask for the client's preferred date and time"
+        },
+        {
+          "title": "Verify Availability",
+          "body": "Search the calendar for the requested slot"
+        },
+        {
+          "title": "Confirm & Book Meeting",
+          "body": "Confirm the final {Date} and {Time}"
+        },
+        {
+          "title": "Send Reminder & Close",
+          "body": "Send a WhatsApp/SMS reminder"
+        },
+        {
+          "title": "End"
+        }
+      ],
+      "edges": [
+        null,
+        null,
+        {
+          "label": "Has existing meeting"
+        },
+        {
+          "label": "No existing meeting"
+        },
+        {
+          "label": "Yes, new date"
+        },
+        {
+          "label": "No, keep same date"
+        },
+        {
+          "label": "Details collected"
+        },
+        {
+          "label": "Available"
+        },
+        {
+          "label": "Not Available"
+        },
+        {
+          "label": "Booked & confirmed"
+        },
+        null
+      ]
+    }
+  },
+  "lead-qualification": {
+    "steps": [
+      {
+        "title": "Opening Greeting",
+        "body": "“Thanks for reaching out to [Company]…”"
+      },
+      {
+        "title": "Understand The Need",
+        "body": "Ask what prompted them to get in touch"
+      },
+      {
+        "title": "Check Budget Fit",
+        "body": "Find out whether they have budget",
+        "condition": "Need understood"
+      }
+    ],
+    "branches": [
+      [
+        "Budget fits",
+        {
+          "title": "Capture Lead Details",
+          "body": "They are a fit. Tell them you will get back to them"
+        },
+        {
+          "title": "End (Qualified)",
+          "condition": "Details captured"
+        }
+      ],
+      [
+        "No budget fit",
+        {
+          "title": "End (Not Qualified)"
+        }
+      ]
+    ]
+  },
+  "survey": {
+    "graph": {
+      "description": "The survey agent's workflow: a greeting, then a request for two minutes. A busy customer books a callback and one who declines is thanked. One who agrees rates their experience from 0 to 10; a low score gets asked what went wrong and whether the team should follow up, a high score what they liked. Both end with a last question and a thank-you.",
+      "nodes": [
+        {
+          "title": "Start"
+        },
+        {
+          "title": "Opening Greeting",
+          "body": "“Hi, this is Noa from Juniper Home…”"
+        },
+        {
+          "title": "Ask Permission",
+          "body": "Ask for two minutes for three questions"
+        },
+        {
+          "title": "Book Callback",
+          "body": "Ask when suits them better"
+        },
+        {
+          "title": "End (Callback Booked)"
+        },
+        {
+          "title": "End (Opted Out)"
+        },
+        {
+          "title": "Rate Experience",
+          "body": "Ask for a score from 0 to 10"
+        },
+        {
+          "title": "Ask What Went Wrong",
+          "body": "Ask the main reason, offer a follow-up"
+        },
+        {
+          "title": "Ask What They Liked",
+          "body": "Ask what they liked most"
+        },
+        {
+          "title": "Final Comments",
+          "body": "Ask if there is anything else to share"
+        },
+        {
+          "title": "End (Survey Complete)"
+        }
+      ],
+      "edges": [
+        null,
+        null,
+        {
+          "label": "Busy now"
+        },
+        {
+          "label": "Agrees"
+        },
+        {
+          "label": "Declines"
+        },
+        null,
+        {
+          "label": "Score 0 to 6"
+        },
+        {
+          "label": "Score 7 to 10"
+        },
+        null,
+        null,
+        null
+      ]
+    }
+  }
+}

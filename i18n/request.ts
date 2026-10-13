@@ -1,0 +1,19 @@
+import { hasLocale } from "next-intl";
+import { getRequestConfig } from "next-intl/server";
+
+import { joinPrefixes } from "./join-prefixes";
+import { TIME_ZONE, routing } from "./routing";
+
+export default getRequestConfig(async ({ requestLocale }) => {
+  const requested = await requestLocale;
+  const locale = hasLocale(routing.locales, requested)
+    ? requested
+    : routing.defaultLocale;
+
+  const messages = (await import(`../messages/${locale}.ts`)).default;
+  return {
+    locale,
+    messages: locale === "he" ? joinPrefixes(messages) : messages,
+    timeZone: TIME_ZONE,
+  };
+});

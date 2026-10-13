@@ -1,0 +1,206 @@
+{
+  "ariaLabel": "Example calls on the bank's number",
+  "previous": "Previous call",
+  "next": "Next call",
+  "scenes": {
+    "inbound": {
+      "label": "Inbound call",
+      "caption": "Maya dials the bank's number, it rings, and Avi answers and opens her account.",
+      "contact": "Example Bank",
+      "customer": "Maya",
+      "lines": [
+        {
+          "say": "Hi, I'd like to open a checking account."
+        },
+        {
+          "say": "Happy to help. Can I have your full name and date of birth?"
+        },
+        {
+          "say": "Maya Cohen, March 4, 1992."
+        },
+        {
+          "tool": "Verify identity",
+          "done": "Identity verified"
+        },
+        {
+          "say": "Thanks, Maya, you're verified. Would you like a debit card too?"
+        },
+        {
+          "say": "Yes, please."
+        },
+        {
+          "tool": "Open account",
+          "done": "Account opened"
+        },
+        {
+          "say": "Done. Your card arrives in five days, and I'll send the checklist on WhatsApp."
+        },
+        {
+          "say": "Perfect, thank you!"
+        }
+      ]
+    },
+    "whatsapp": {
+      "label": "WhatsApp",
+      "caption": "After the call, Maya approves messages from the bank on WhatsApp, and Avi sends the checklist from the same number.",
+      "contact": "Example Bank",
+      "lines": [
+        {
+          "say": "Hi Maya, thanks for calling Example Bank. For further messaging with us, please approve.",
+          "buttons": ["Approve"]
+        },
+        {
+          "say": "Approve",
+          "quote": "For further messaging with us, please approve."
+        },
+        {
+          "say": "Thanks, Maya! To finish opening your account, please send a photo ID and a proof of address."
+        },
+        {
+          "say": "Can I send them here?"
+        },
+        {
+          "say": "Yes, photos here are perfect."
+        },
+        {
+          "say": "Sent both 👍"
+        },
+        {
+          "say": "Got them, thanks! Your account is all set."
+        }
+      ]
+    },
+    "reminder": {
+      "label": "Outbound call",
+      "caption": "A scheduled call: Avi reminds Daniel his loan payment is due.",
+      "contact": "Daniel",
+      "lines": [
+        {
+          "say": "Hi Daniel, it's Avi from the bank. Your loan payment is due on Friday."
+        },
+        {
+          "say": "Right, how much is it?"
+        },
+        {
+          "tool": "Look up balance",
+          "done": "$412.50 due Friday"
+        },
+        {
+          "say": "It's $412.50. Should I schedule it from your checking account?"
+        },
+        {
+          "say": "Yes, do that."
+        },
+        {
+          "tool": "Schedule payment",
+          "done": "Payment scheduled"
+        },
+        {
+          "say": "Done. You'll get a text to confirm it."
+        }
+      ]
+    },
+    "sms": {
+      "label": "SMS",
+      "caption": "Lena gets a text from the bank's number to confirm her branch appointment.",
+      "contact": "Example Bank",
+      "lines": [
+        {
+          "say": "Hi Lena, your appointment at the Main St. branch is tomorrow at 10:00 AM. Reply 1 to confirm or 2 to reschedule."
+        },
+        {
+          "say": "1"
+        },
+        {
+          "say": "Confirmed. See you tomorrow at 10:00!"
+        },
+        {
+          "say": "Can my partner come too?"
+        },
+        {
+          "say": "Of course, you're both welcome."
+        }
+      ]
+    },
+    "after-hours": {
+      "label": "After hours",
+      "caption": "Close to midnight, a customer has lost a card, and Avi freezes it.",
+      "lines": [
+        {
+          "say": "Hi, I think I lost my card."
+        },
+        {
+          "say": "I can freeze it right away. What's your date of birth?"
+        },
+        {
+          "say": "July 18, 1985."
+        },
+        {
+          "tool": "Verify identity",
+          "done": "Identity verified"
+        },
+        {
+          "say": "Thanks. Freeze the card ending 4417?"
+        },
+        {
+          "say": "Yes, please."
+        },
+        {
+          "tool": "Freeze card",
+          "done": "Card frozen"
+        },
+        {
+          "say": "It's frozen, and a new card is on its way."
+        }
+      ]
+    },
+    "callback": {
+      "label": "Callback",
+      "caption": "Noah asked for a callback about his loan, and Avi calls him back.",
+      "contact": "Noah",
+      "lines": [
+        {
+          "say": "Hi Noah, it's Avi from the bank, calling back about your loan."
+        },
+        {
+          "say": "Thanks! Where's my application at?"
+        },
+        {
+          "tool": "Look up application",
+          "done": "Application approved"
+        },
+        {
+          "say": "Good news, it's approved. Want to sign at a branch?"
+        },
+        {
+          "say": "Sure, Thursday morning?"
+        },
+        {
+          "tool": "Book appointment",
+          "done": "Thu 9:30 AM booked"
+        },
+        {
+          "say": "Booked for Thursday at 9:30. I'll text you the address."
+        }
+      ]
+    }
+  },
+  "ui": {
+    "lockDate": "Saturday, October 10",
+    "agent": "Avi",
+    "you": "You",
+    "caller": "Caller",
+    "inboundCall": "Inbound call · {timer}",
+    "outboundCall": "Outbound call · {timer}",
+    "calling": "Calling…",
+    "bank": "Example Bank",
+    "typing": "typing…",
+    "businessAccount": "Business account",
+    "today": "Today",
+    "smsToday": "Text Message · Today {time}",
+    "textMessage": "Text Message",
+    "incomingCall": "Incoming call",
+    "show": "Show the {label}",
+    "example": "Example"
+  }
+}

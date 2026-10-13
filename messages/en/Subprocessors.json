@@ -1,0 +1,30 @@
+{
+  "headers": {
+    "name": "Name",
+    "purpose": "Purpose",
+    "location": "Location"
+  },
+  "purposeLabel": "Purpose: ",
+  "locationLabel": "Location: ",
+  "locations": {
+    "eu-belgium": "European Union (Belgium)",
+    "us": "United States",
+    "eu": "European Union"
+  },
+  "purposes": {
+    "gcp": "Hosting, storage and compute for the Services",
+    "vertex": "AI responses, speech and voice models",
+    "openai": "AI responses (language and real-time voice models)",
+    "xai": "AI responses (real-time voice models)",
+    "soniox": "Speech recognition, transcription and voice generation",
+    "elevenlabs": "Voice generation",
+    "cartesia": "Voice generation",
+    "inworld": "Voice generation",
+    "livekit": "Real-time call audio, voice agent infrastructure and AI model hosting",
+    "twilio": "Phone numbers, and placing and receiving calls",
+    "meta": "Sending and receiving WhatsApp messages",
+    "supabase": "Database and authentication",
+    "resend": "Email delivery",
+    "sentry": "Error monitoring"
+  }
+}

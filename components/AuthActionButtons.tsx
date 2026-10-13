@@ -16,11 +16,13 @@ interface CoolButtonHeaderProps {
 }
 
 export function SignupButton({
+  label,
   onClick,
   className,
   disabled,
   isLoading,
 }: {
+  label: string;
   onClick?: () => void;
   className?: string;
   disabled?: boolean;
@@ -41,7 +43,7 @@ export function SignupButton({
       )}
     >
       <span className="relative flex items-center gap-2">
-        Sign Up
+        {label}
         {isLoading ? (
           <Loader2 size={16} className="animate-spin" />
         ) : (

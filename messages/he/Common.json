@@ -1,0 +1,17 @@
+{
+  "social": {
+    "linkedin": "LinkedIn",
+    "x": "X (טוויטר)",
+    "facebook": "Facebook"
+  },
+  "legal": {
+    "privacy": "מדיניות פרטיות",
+    "terms": "תנאי שימוש",
+    "dpa": "הסכם עיבוד נתונים (DPA)"
+  },
+  "tags": {
+    "soon": "בקרוב",
+    "comingSoon": "בקרוב",
+    "hiring": "מגייסים"
+  }
+}

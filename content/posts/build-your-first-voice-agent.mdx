@@ -1,0 +1,116 @@
+---
+title: "Build your first voice agent in ten minutes"
+description: "From an empty workspace to an agent that answers a real phone number, with the three settings that actually matter."
+date: 2026-08-19
+category: tutorials
+authors:
+  - name: Yam Kisluk
+    affiliation: Hyper
+---
+
+This walks through the shortest path to a working agent: create it, give it a
+number, and make it useful. No SDK required for the first half.
+
+<Callout type="tip" title="Before you start">
+  You need a Hyper workspace and a payment method on file — outbound numbers are
+  provisioned per country and billed monthly. The free tier covers inbound on a
+  shared number, which is enough to follow along.
+</Callout>
+
+## 1. Create the agent
+
+In the dashboard, open **Agents → New agent**. The only field that matters right
+now is the system prompt. Keep it short; a long prompt makes an agent that
+rambles.
+
+```text
+You are Ada, the receptionist for Northwind Dental in Portland.
+Book appointments, answer questions about hours and insurance,
+and take a message for anything clinical.
+Never give medical advice. Keep replies under two sentences.
+```
+
+Two things worth copying from that: the **hard boundary** ("never give medical
+advice") and the **length constraint**. Voice is not chat — a three-sentence
+answer feels like a lecture when you cannot skim it.
+
+## 2. Give it a voice and a number
+
+Pick a voice, then attach a phone number under **Telephony**. Inbound is
+immediate; outbound needs verification, which usually clears in under an hour.
+
+<Figure
+  id="fig:call-path"
+  wide
+  caption="What happens between a ring and a reply. The two boxes you control are the prompt and the workflow — everything else is managed."
+>
+  <FlowDiagram
+    description="Flow diagram of the inbound call path. A caller reaches the telephony layer, which passes audio to speech recognition, then to the agent runtime holding your prompt and workflow, then to speech synthesis, and back to the caller. The agent runtime also writes to integrations."
+    nodes={[
+      { id: "caller", label: "Caller", col: 0, row: 1 },
+      { id: "tel", label: "Telephony", sublabel: "SIP trunk", col: 1, row: 1 },
+      { id: "asr", label: "Transcribe", col: 2, row: 0 },
+      { id: "agent", label: "Agent runtime", sublabel: "Prompt + workflow", col: 3, row: 1, accent: true },
+      { id: "tts", label: "Synthesize", col: 2, row: 2 },
+      { id: "crm", label: "Integrations", sublabel: "CRM, calendar", col: 4, row: 1, ghost: true },
+    ]}
+    edges={[
+      { from: "caller", to: "tel" },
+      { from: "tel", to: "asr" },
+      { from: "asr", to: "agent" },
+      { from: "agent", to: "tts" },
+      { from: "tts", to: "tel" },
+      { from: "agent", to: "crm", dashed: true },
+    ]}
+  />
+</Figure>
+
+## 3. The three settings that matter
+
+Everything else in the panel has a sane default. These three do not.
+
+<CompareTable
+  columns={[
+    { key: "setting", label: "Setting" },
+    { key: "default", label: "Default", align: "center" },
+    { key: "use", label: "Change it when" },
+  ]}
+  rows={[
+    { setting: "Interruption sensitivity", default: "Medium", use: "Callers talk over the agent, or it stops for background noise", _highlight: true },
+    { setting: "End-of-turn delay", default: "700 ms", use: "Callers pause to think — raise it, or the agent cuts them off" },
+    { setting: "Max call duration", default: "10 min", use: "Support calls that legitimately run long" },
+    { setting: "Fallback number", default: "None", use: "Always. Set it before you go live." },
+  ]}
+/>
+
+<Callout type="warning" title="Set a fallback number">
+  Without one, a failed call ends in silence. With one, it rings a human. This is
+  the single most common thing teams forget before their first live day.
+</Callout>
+
+## 4. Test it before anyone else does
+
+Call your own number. Then call it again and try to break it — interrupt
+mid-sentence, mumble, switch language, ask something out of scope. The
+transcript view in **Call center** shows exactly where it went wrong.
+
+```bash
+# Or drive a test call from the CLI
+npx @hyper-sc/cli call \
+  --agent agent_ada_01 \
+  --to "+15035550188" \
+  --record
+```
+
+## 5. Go live
+
+Flip the agent to **Active**. Inbound calls start routing immediately.
+
+<Callout type="note">
+  Watch the first twenty calls in the live transcript view. You will find one
+  phrasing problem in the prompt and one missing branch in the workflow. Both
+  take a minute to fix, and neither is visible in testing.
+</Callout>
+
+That is the whole loop: prompt, number, three settings, test, live. The next
+tutorial covers connecting a calendar so the agent can actually book.

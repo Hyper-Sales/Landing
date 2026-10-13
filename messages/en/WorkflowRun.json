@@ -1,0 +1,36 @@
+{
+  "tags": {
+    "trigger": "Trigger",
+    "say": "Say",
+    "task": "Task",
+    "transfer": "Transfer",
+    "end": "End"
+  },
+  "running": "Running",
+  "completed": "Completed",
+  "steps": [
+    { "title": "Incoming call", "body": "A customer calls the store" },
+    {
+      "title": "Opening greeting",
+      "body": "“Hi, thanks for calling the store…”"
+    },
+    {
+      "title": "Understand the request",
+      "body": "Find out what the customer needs"
+    }
+  ],
+  "outcomes": [
+    {
+      "condition": "Order status",
+      "title": "Check the order",
+      "body": "Look it up by the order number"
+    },
+    {
+      "condition": "Complaint",
+      "title": "Transfer to a manager",
+      "body": "Put the caller through now"
+    }
+  ],
+  "ariaLabel": "Example run of a store's support workflow: an incoming call, the greeting, understanding what the caller needs, then either checking their order or transferring a complaint to a manager.",
+  "caption": "Example: a store's support line"
+}

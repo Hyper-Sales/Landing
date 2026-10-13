@@ -1,0 +1,176 @@
+---
+title: "Connect a calendar so your agent can book"
+description: "The second half of the ten-minute tutorial: giving an agent write access, and the three failure modes that show up the moment it has it."
+date: 2026-08-26
+category: tutorials
+authors:
+  - name: Yam Kisluk
+    affiliation: Hyper
+---
+
+The [first tutorial](/blog/build-your-first-voice-agent) ended with an
+agent that could answer questions. This one gives it write access, which
+is where most of the value and all of the interesting failures live.
+
+<Callout type="note" title="Prerequisite">
+  An agent that already answers calls. If you have not built one, start
+  with the first tutorial — this picks up from a live agent.
+</Callout>
+
+## The shape of a booking
+
+Booking is not one action. It is a read, a decision, and a write, and
+each one can fail differently.
+
+<Figure
+  id="fig:booking-path"
+  wide
+  caption="The booking path. The read and the write are separate integration calls; the confirm step in between exists so the caller hears the slot before it is taken, not after."
+>
+  <FlowDiagram
+    description="Flow diagram of a booking path. The agent collects an intent, reads availability from the calendar, offers slots to the caller, waits for confirmation, then writes the event and sends a confirmation. A dashed branch returns from confirmation back to offering slots when the caller declines."
+    nodes={[
+      { id: "intent", label: "Collect intent", sublabel: "Service, urgency", col: 0, row: 1 },
+      { id: "read", label: "Read availability", sublabel: "Calendar API", col: 1, row: 1 },
+      { id: "offer", label: "Offer slots", col: 2, row: 1, accent: true },
+      { id: "write", label: "Write event", sublabel: "Calendar API", col: 3, row: 0 },
+      { id: "retry", label: "Re-offer", col: 3, row: 2, ghost: true },
+      { id: "confirm", label: "Send confirmation", sublabel: "SMS", col: 4, row: 0 },
+    ]}
+    edges={[
+      { from: "intent", to: "read" },
+      { from: "read", to: "offer" },
+      { from: "offer", to: "write", label: "accepted" },
+      { from: "offer", to: "retry", dashed: true, label: "declined" },
+      { from: "retry", to: "offer", dashed: true },
+      { from: "write", to: "confirm" },
+    ]}
+  />
+</Figure>
+
+## 1. Connect the calendar
+
+Under **Integrations**, connect Google Calendar or Outlook and grant
+write scope. Read-only will connect fine and then fail silently at the
+last step, which is the single most common setup mistake.
+
+<Callout type="warning" title="Grant write scope, not read">
+  A read-only connection produces an agent that confidently tells callers
+  their appointment is booked and books nothing. Check the scope on the
+  integration card before your first test call.
+</Callout>
+
+## 2. Give the agent the tool
+
+Tools are declared per agent. The description matters more than the
+schema — it is what the model reads when deciding whether to call it.
+
+```ts
+await hyper.agents.update("agent_ada_01", {
+  tools: [
+    {
+      name: "book_appointment",
+      // Written for the model, not for a developer. State when NOT to
+      // call it; that is what stops speculative bookings.
+      description:
+        "Book a confirmed appointment. Only call after the caller has " +
+        "explicitly agreed to a specific date and time you offered. " +
+        "Never call this to check availability.",
+      parameters: {
+        type: "object",
+        required: ["startsAt", "service", "callerName"],
+        properties: {
+          startsAt: { type: "string", description: "ISO 8601, with timezone" },
+          service: { type: "string", enum: ["cleaning", "consult", "followup"] },
+          callerName: { type: "string" },
+        },
+      },
+    },
+  ],
+});
+```
+
+The `enum` on `service` is doing real work. Without it the model invents
+service names that your calendar does not recognise, and the write fails
+after the caller has already been told it succeeded.
+
+## 3. What goes wrong
+
+Three failure modes account for nearly every bad booking we see. All
+three are visible in the transcript view within the first fifty calls.
+
+### Booking before agreement
+
+<Figure caption="The agent treats a question about availability as consent. The caller never agreed to anything, and now holds an appointment they did not ask for.">
+  <Transcript
+    turns={[
+      { t: "0:22", speaker: "caller", text: "Do you have anything Tuesday afternoon?" },
+      { t: "0:25", speaker: "agent", text: "Yes, I have 2pm and 4:30pm on Tuesday." },
+      { t: "0:29", speaker: "caller", text: "Hm. What about Wednesday?" },
+      { t: "0:32", speaker: "system", text: "book_appointment(startsAt: 2026-09-08T14:00)", flag: true, note: "Tool fired on the earlier slot. The caller was still comparing." },
+      { t: "0:34", speaker: "agent", text: "You are booked for Tuesday at 2pm." },
+    ]}
+  />
+</Figure>
+
+The fix is in the tool description, not the prompt: the sentence "only
+call after the caller has explicitly agreed" is what suppresses this.
+
+### Timezone drift
+
+The model will happily emit a local time with no offset, and your
+calendar will interpret it in the server's zone.
+
+<ComparisonPanels
+  mono
+  panels={[
+    {
+      label: "Drifts",
+      tone: "bad",
+      body: '"startsAt": "2026-09-08T14:00"',
+      footnote: "Interpreted as UTC. A Portland caller gets 7am.",
+    },
+    {
+      label: "Correct",
+      tone: "good",
+      body: '"startsAt": "2026-09-08T14:00:00-07:00"',
+      footnote: "Offset carried explicitly.",
+    },
+  ]}
+  note="Put the required format in the parameter description, and set the workspace timezone under Settings. Doing only one of the two is not enough."
+/>
+
+### The double book
+
+Two callers offered the same slot seconds apart both accept. The read
+was correct for each of them and stale by the time either wrote.
+
+<Callout type="tip" title="Cheap fix">
+  Enable **hold on offer** in the integration settings. It places a
+  provisional hold when a slot is spoken aloud and releases it after
+  ninety seconds if the caller does not confirm. It costs a little
+  availability and removes this class of bug entirely.
+</Callout>
+
+## 4. Verify it end to end
+
+Call the agent, book something, then check three places: the calendar
+event exists, the confirmation SMS arrived, and the call transcript shows
+the tool result rather than an error.
+
+<CompareTable
+  columns={[
+    { key: "check", label: "Check" },
+    { key: "where", label: "Where" },
+    { key: "fail", label: "If it fails" },
+  ]}
+  rows={[
+    { check: "Event exists", where: "Your calendar", fail: "Scope is read-only", _highlight: true },
+    { check: "Correct time", where: "Event detail", fail: "Missing timezone offset" },
+    { check: "Confirmation sent", where: "Call center → Messages", fail: "No SMS number on the agent" },
+    { check: "Tool succeeded", where: "Transcript → Tool calls", fail: "Schema mismatch, usually the service enum" },
+  ]}
+/>
+
+Once all four pass, turn on **hold on offer** and go live. The next
+tutorial covers handing a call to a human without dropping context.

@@ -1,6 +1,12 @@
+import { useTranslations } from "next-intl";
+
 export function BusinessInfoSvg(props: React.SVGProps<SVGSVGElement>) {
+  const t = useTranslations("Home.features.diagrams");
   return (
     <svg
+      // A drawing: the same layout, and labels anchored the same way, in
+      // every language.
+      direction="ltr"
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 500 280"
       width="100%"
@@ -8,7 +14,7 @@ export function BusinessInfoSvg(props: React.SVGProps<SVGSVGElement>) {
       role="img"
       {...props}
     >
-      <title>Business Information Visualization</title>
+      <title>{t("businessInfo")}</title>
       <defs>
         <filter id="serverShadow" x="-10%" y="-10%" width="130%" height="130%">
           <feDropShadow

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import { contactSchema } from "@/lib/validations/contact";
+import en from "@/messages/en/Contact.json";
 import { addToNewsletter } from "@/services/newsletter.service";
 import { emailServerService } from "@/services/server/email";
 
@@ -8,7 +9,8 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
 
-    const parseResult = contactSchema.safeParse(body);
+    // The form already checked in the visitor's language.
+    const parseResult = contactSchema(en.validation).safeParse(body);
     if (!parseResult.success) {
       return NextResponse.json(
         { error: parseResult.error.issues[0]?.message || "Invalid input data" },

@@ -5,7 +5,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { memo, useCallback, useMemo, useState } from "react";
 import useMeasure from "react-use-measure";
 
+import { JsonLd } from "@/components/JsonLd";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
+import { faqJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export interface AccordionItem {
@@ -72,7 +74,7 @@ const AccordionItemComponent = memo(function AccordionItemComponent({
         type="button"
         onClick={onToggle}
         className={cn(
-          "flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left text-base font-medium tracking-[-0.32px] sm:text-lg md:text-xl",
+          "flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-start text-base font-medium tracking-[-0.32px] sm:text-lg md:text-xl",
           triggerClassName,
         )}
         aria-expanded={isOpen}
@@ -129,6 +131,9 @@ export function CustomAccordion({
 
   return (
     <div className={cn("flex w-full flex-col space-y-6", className)}>
+      {/* Every page's FAQ is this accordion, so it also tells search
+          engines the questions and answers. */}
+      <JsonLd data={faqJsonLd(items)} />
       {items.map((item, index) => (
         <AccordionItemComponent
           key={item.id}

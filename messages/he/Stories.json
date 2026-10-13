@@ -1,0 +1,34 @@
+{
+  "quoted": "\"{text}\"",
+  "breadcrumb": "נתיב ניווט",
+  "customerStories": "סיפורי לקוחות",
+  "rollout": {
+    "step": "שלב {n}",
+    "useCases": "שימושים",
+    "channels": "ערוצים",
+    "phone": "טלפון",
+    "widget": "וידג׳ט לאתר"
+  },
+  "timeToContact": {
+    "title": "הזמן מליד חדש ועד השיחה הראשונה",
+    "subtitle": "סדר הגודל שדיווחה Matenix, בסקאלה לוגריתמית משנייה אחת ועד שבוע",
+    "ticks": ["שנייה", "דקה", "שעה", "יום", "שבוע"],
+    "rows": [
+      {
+        "label": "לפני הייפר",
+        "value": "ימים",
+        "range": "מיום ועד שבוע"
+      },
+      {
+        "label": "עם הייפר",
+        "value": "שניות",
+        "range": "משנייה ועד דקה"
+      }
+    ],
+    "barTitle": "{label}: {range}",
+    "tableCaption": "הזמן מליד חדש ועד השיחה הראשונה ב-Matenix",
+    "period": "תקופה",
+    "timeToFirstCall": "זמן עד השיחה הראשונה",
+    "cell": "{value} ({range})"
+  }
+}

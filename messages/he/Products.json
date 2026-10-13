@@ -1,0 +1,22 @@
+{
+  "agents": {
+    "title": "סוכנים",
+    "tagline": "פרסונות, קולות ויותר מ-150 שפות"
+  },
+  "workflows": {
+    "title": "תהליכי עבודה",
+    "tagline": "שלבים, כלים והעברה לנציג"
+  },
+  "knowledgeBase": {
+    "title": "מאגר ידע",
+    "tagline": "מוצרים, קבצים והאתר שלכם"
+  },
+  "phoneCalls": {
+    "title": "שיחות טלפון",
+    "tagline": "נכנסות, יוצאות, SMS ו-WhatsApp"
+  },
+  "websiteWidget": {
+    "title": "וידג׳ט לאתר",
+    "tagline": "מדברים עם המבקרים ישר באתר"
+  }
+}

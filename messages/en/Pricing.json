@@ -1,0 +1,54 @@
+{
+  "seo": {
+    "title": "Hyper Pricing",
+    "description": "Explore {name} pricing plans. Find the right plan for your business — from startups to enterprise. Start building AI voice agents today."
+  },
+  "title": "Choose a plan that is right for you",
+  "body": "Start with the minutes you need and scale as your call volume grows. Every plan includes human-like AI voice agents that handle inbound and outbound calls for your sales and support teams.",
+  "period": " / monthly",
+  "features": "Features",
+  "plans": {
+    "basic": {
+      "name": "Basic",
+      "price": "$999",
+      "description": "Perfect for small businesses getting started with AI",
+      "features": [
+        "10,000 min/month (~333 calls)",
+        "$0.10 / extra minute",
+        "Human-like voice models",
+        "Basic CRM integration",
+        "Basic integrations",
+        "Standard analytics",
+        "Email & chat support"
+      ],
+      "button": "Get Started"
+    },
+    "advanced": {
+      "name": "Advanced",
+      "price": "$3,000",
+      "description": "Ideal for growing businesses with advanced needs",
+      "features": [
+        "60,000 min/month (~2,000 calls)",
+        "$0.05 / extra minute",
+        "Full CRM integration & automation",
+        "Advanced real-time analytics",
+        "Advanced integrations",
+        "Priority phone & chat support"
+      ],
+      "button": "Choose Advanced"
+    },
+    "custom": {
+      "name": "Custom",
+      "price": "Contact Us",
+      "description": "Enterprise solution tailored to your business",
+      "features": [
+        "Everything in Advanced plus:",
+        "Custom AI model training",
+        "Dedicated account manager",
+        "Enterprise-grade security",
+        "Custom integrations"
+      ],
+      "button": "Contact Sales"
+    }
+  }
+}

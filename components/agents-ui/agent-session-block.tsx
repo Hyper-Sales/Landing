@@ -6,6 +6,7 @@ import {
   useSessionMessages,
 } from "@livekit/components-react";
 import { AnimatePresence, type MotionProps, motion } from "motion/react";
+import { useTranslations } from "next-intl";
 import React, { useEffect, useRef, useState } from "react";
 
 import { AgentChatTranscript } from "@/components/agents-ui/agent-chat-transcript";
@@ -153,7 +154,7 @@ export interface AgentSessionViewProps {
 }
 
 export function AgentSessionView({
-  preConnectMessage = "Agent is waiting for you to join...",
+  preConnectMessage,
   supportsChatInput = true,
   supportsVideoInput = true,
   supportsScreenShare = true,
@@ -165,6 +166,7 @@ export function AgentSessionView({
   className,
   ...props
 }: React.ComponentProps<"section"> & AgentSessionViewProps) {
+  const t = useTranslations("LiveDemo.session");
   const session = useSessionContext();
   const { messages } = useSessionMessages(session);
   const [isChatOpen, setIsChatOpen] = useState(false);
@@ -243,7 +245,9 @@ export function AgentSessionView({
               {...SHIMMER_MOTION_PROPS}
               className="pointer-events-none mx-auto block w-full max-w-2xl pb-4 text-center text-sm font-semibold"
             >
-              {session.isConnected ? "Connecting..." : preConnectMessage}
+              {session.isConnected
+                ? t("connecting")
+                : (preConnectMessage ?? t("waiting"))}
             </MotionMessage>
           )}
         </AnimatePresence>

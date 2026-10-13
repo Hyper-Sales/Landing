@@ -1,0 +1,77 @@
+{
+  "hero": {
+    "pill": "Live demo",
+    "pillCta": "Hear an agent on a real call",
+    "title": "Professional voice agents. <line>Zero lines of code.</line>",
+    "subtitle": "Launch human-like voice agents that manage your entire customer journey. Easy setup, infinite possibilities, and a voice your customers will appreciate."
+  },
+  "logos": {
+    "title": "Trusted by Global Leaders"
+  },
+  "features": {
+    "title": "<nowrap>Every role.</nowrap> <nowrap>Every strategy.</nowrap> <nowrap>Every <blue>hour.</blue></nowrap>",
+    "description": "Deploy as many AI voice agents as you need - each one built for a different scenario, all running in parallel, around the clock.",
+    "alwaysOn": {
+      "title": "Always on.<br></br> Every channel.",
+      "subtitle": "Calls, messages, email, and directly on your website via an embeddable widget."
+    },
+    "knows": {
+      "title": "An Agent That<br></br> Knows Your Business.",
+      "subtitle": "Feed it your docs, FAQs, pricing, and website. It answers like your best employee."
+    },
+    "minutes": {
+      "title": "Built in Minutes.<br></br> Not Weeks. No Code.",
+      "subtitle": "No engineers needed. Configure your AI phone agent in under an hour with our no-code builder."
+    },
+    "languages": {
+      "title": "Speak Every Language.<br></br> Win Every Customer.",
+      "subtitle": "Supporting 150+ languages so no customer ever gets lost in translation."
+    },
+    "integrate": {
+      "title": "Integrate With Your Existing Stack.<br></br> Act Automatically.",
+      "subtitle": "Your AI agents connect to the tools and systems you already use and then actually do things with them. Real-time actions during the call, automated workflows after it ends. Cutting down manual work."
+    },
+    "diagrams": {
+      "leadGetter": "Lead Getter Workflow Visualization",
+      "support": "Support",
+      "bookMeeting": "Book Meeting",
+      "sales": "Sales",
+      "businessInfo": "Business Information Visualization",
+      "workflow": "Workflow Automation Visualization",
+      "incomingCall": "Incoming Call",
+      "aiAgent": "AI Agent",
+      "processInquiry": "Process Inquiry",
+      "businessInfoCard": "Business Info",
+      "knowledgeBase": "Knowledge Base",
+      "sendEmail": "Send Email",
+      "action": "Action",
+      "scheduleEvent": "Schedule Event"
+    }
+  },
+  "liveMinutes": {
+    "badge": "Live",
+    "title": "No AI hype here. <blue>Just live minutes.</blue>",
+    "countLabel": "minutes on live calls with Hyper agents (and counting)",
+    "today": "Today",
+    "stats": [
+      { "value": "150+", "label": "languages, switching mid-call" },
+      { "value": "24/7", "label": "every call answered, no queue" },
+      { "value": "< 1 hour", "label": "from a prompt to a live agent" }
+    ],
+    "proofTitle": "Don't take our word for it",
+    "proofBody": "Talk to one of our agents on a real call, or build your own in under an hour.",
+    "tryDemo": "Try the live demo",
+    "build": "Build your agent"
+  },
+  "faq": {
+    "title": "Everything you need to know",
+    "description": "Do you have any further questions? Contact us through our <link>contact page</link>."
+  },
+  "finalCta": {
+    "title": "The <blue>future</blue> is here, call it.",
+    "description": "Experience our AI voice agent in action. Call the number below and see how it handles customer conversations like a real person.",
+    "callMe": "Call Me",
+    "quickDemo": "Go to a quick demo",
+    "copied": "Phone number copied to clipboard!"
+  }
+}

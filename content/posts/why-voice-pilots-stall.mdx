@@ -1,0 +1,84 @@
+---
+title: "Why voice AI pilots stall at 60%"
+description: "The gap between a demo that works and a deployment that survives contact with real callers is almost never the model."
+date: 2026-07-28
+category: general
+authors:
+  - name: Yam Kisluk
+    affiliation: Hyper
+---
+
+We have now watched a few hundred voice deployments go from demo to production,
+or fail to. The failures rhyme. They almost never fail because the model was not
+good enough.
+
+## The shape of the stall
+
+A pilot goes well. Containment — the share of calls resolved without a human —
+climbs fast in the first two weeks, then flattens somewhere in the fifties or
+sixties, and sits there. The team adds prompt text. It does not move.
+
+<Figure
+  wide
+  caption="Containment over the first twelve weeks of four deployments we instrumented. Three plateau in week three and stay there; the fourth keeps climbing because the team changed what they were measuring, not what they were prompting.">
+  <LineChart
+    xLabel="Week"
+    yLabel="Containment"
+    yUnit="%"
+    series={[
+      { name: "Kept climbing", points: [[1, 31], [2, 48], [3, 57], [4, 63], [6, 71], [8, 78], [10, 83], [12, 86]] },
+      { name: "Plateaued (n=3, median)", points: [[1, 29], [2, 47], [3, 58], [4, 60], [6, 61], [8, 60], [10, 62], [12, 61]], dashed: true },
+    ]}
+  />
+</Figure>
+
+## Three causes, in order of how often we see them
+
+**The escalation path is undefined.** The agent hits something it cannot handle
+and there is nowhere to put the call. So it apologises in a loop, or it hangs
+up. Both count as a failure, and neither shows up as a model problem.
+
+**Nobody reads the transcripts.** Teams watch the containment number and not the
+calls behind it. The number tells you that something is wrong; only the
+transcript tells you it is because callers keep saying a product name your agent
+has never heard.
+
+**The integration is read-only.** An agent that can look up an order but cannot
+change it will always hand off. Half the "the AI could not help me" calls we
+review are calls where the AI knew the answer and lacked the permission.
+
+<Callout type="note" title="A useful test">
+  Pick ten escalated calls at random. If more than three escalated because the
+  agent lacked a write permission rather than because it misunderstood, your
+  ceiling is an integrations problem, not a model problem.
+</Callout>
+
+## What the teams that break through do differently
+
+They change the unit of measurement. Instead of containment across all calls,
+they pick one call type — order status, appointment change, balance enquiry —
+and drive that one to ninety percent. Then the next.
+
+<Figure caption="Containment by call type for a retail deployment, before and after twelve weeks of per-type work. The blended number moved from 58% to 81%, but no single change accounts for it.">
+  <BarChart
+    unit="%"
+    labelWidth="13rem"
+    data={[
+      { label: "Order status", value: 94.0, highlight: true },
+      { label: "Appointment change", value: 89.5, highlight: true },
+      { label: "Balance enquiry", value: 86.1, highlight: true },
+      { label: "Returns", value: 62.4, note: "Write access pending" },
+      { label: "Billing dispute", value: 38.0, note: "Deliberately escalated" },
+    ]}
+  />
+</Figure>
+
+Note the bottom row. Billing disputes escalate on purpose — that is a policy
+decision, not a failure. Teams that separate "could not" from "should not" stop
+chasing a number that was never supposed to reach a hundred.
+
+## The uncomfortable part
+
+Most of this work is not AI work. It is deciding what the agent is allowed to
+do, wiring the systems that let it do that, and reading calls. The model is the
+easy part, and it has been the easy part for about a year.

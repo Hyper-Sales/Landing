@@ -1,0 +1,34 @@
+{
+  "quoted": "“{text}”",
+  "breadcrumb": "Breadcrumb",
+  "customerStories": "Customer stories",
+  "rollout": {
+    "step": "Step {n}",
+    "useCases": "Use cases",
+    "channels": "Channels",
+    "phone": "Phone",
+    "widget": "Website widget"
+  },
+  "timeToContact": {
+    "title": "Time from a new lead to the first call",
+    "subtitle": "Order of magnitude reported by Matenix, on a log scale from 1 second to 1 week",
+    "ticks": ["1 sec", "1 min", "1 hour", "1 day", "1 week"],
+    "rows": [
+      {
+        "label": "Before Hyper",
+        "value": "Days",
+        "range": "1 day to 1 week"
+      },
+      {
+        "label": "With Hyper",
+        "value": "Seconds",
+        "range": "1 second to 1 minute"
+      }
+    ],
+    "barTitle": "{label}: {range}",
+    "tableCaption": "Time from a new lead to the first call at Matenix",
+    "period": "Period",
+    "timeToFirstCall": "Time to first call",
+    "cell": "{value} ({range})"
+  }
+}

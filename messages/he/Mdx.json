@@ -1,0 +1,23 @@
+{
+  "callout": {
+    "note": "הערה",
+    "tip": "טיפ",
+    "warning": "אזהרה",
+    "caution": "זהירות"
+  },
+  "code": {
+    "copy": "העתקת הקוד",
+    "copied": "הועתק"
+  },
+  "figRef": "האיור שלמטה",
+  "lineChart": {
+    "label": "גרף קווי{of}{against}. סדרות: {series}.",
+    "of": " של {label}",
+    "against": " ביחס ל{label}"
+  },
+  "speakers": {
+    "caller": "מתקשר",
+    "agent": "סוכן",
+    "system": "מערכת"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "seo": {
+    "title": "Voice Agent Workflows",
+    "description": "Map out what your {name} agent says, asks and does on each call, on a visual canvas with no code. Branch on what the caller says and give each task its tools."
+  },
+  "hero": {
+    "pill": "Workflows",
+    "title": "Design every step of the call",
+    "body": "Map out what your agent says, asks and does on each call, on a visual canvas. Branch on what the caller says and connect your tools, with no code.",
+    "cta": "Build a workflow",
+    "demo": "Try the live demo"
+  },
+  "nodes": {
+    "eyebrow": "Nodes",
+    "title": "Four kinds of nodes, any workflow you want",
+    "body": "Every workflow is built from four nodes. Connect them with branches that follow what the caller says, and pick the agent that runs it.",
+    "items": {
+      "say": {
+        "title": "Say",
+        "body": "Tell the agent exactly what to say, word for word: a greeting, a disclaimer, a closing line."
+      },
+      "task": {
+        "title": "Task",
+        "body": "Give the agent a job to do, like qualifying a lead or booking a meeting, and pick the tools it can use for each task."
+      },
+      "transfer": {
+        "title": "Transfer",
+        "body": "Hand the call off to the right person on your team, with the full context of the call."
+      },
+      "end": {
+        "title": "End",
+        "body": "End the call once the job is done, with its outcome, like “Appointment booked”."
+      }
+    }
+  },
+  "tools": {
+    "eyebrow": "Tools",
+    "title": "Give each task its tools",
+    "body": "A Task node can use tools to book a meeting, update your CRM, send a message and more. Connect the apps you already use, then pick the tools each task needs."
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions",
+    "more": "Something else? <link>Contact us</link>.",
+    "items": {
+      "no-code": {
+        "question": "Do I need to write code?",
+        "answer": "No. Add nodes on the canvas, connect them and describe each one in plain words."
+      },
+      "agents": {
+        "question": "How do workflows and agents fit together?",
+        "answer": "The agent is who's talking: its persona, voice and language. The workflow is what it does on the call. Pick the agent that runs each workflow."
+      }
+    }
+  }
+}

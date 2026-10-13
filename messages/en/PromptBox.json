@@ -1,0 +1,13 @@
+{
+  "phrases": [
+    "Build your sales agent",
+    "Build your customer support agent",
+    "Build your receptionist agent"
+  ],
+  "focusedPlaceholder": "Describe the agent you want to build…",
+  "label": "Describe the agent you want to build",
+  "connect": "Connect",
+  "connectTitle": "Connect your tools",
+  "connected": "Connected: {names}",
+  "build": "Build"
+}

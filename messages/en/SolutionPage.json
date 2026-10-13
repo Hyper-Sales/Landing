@@ -1,0 +1,90 @@
+{
+  "breadcrumb": {
+    "label": "Breadcrumb",
+    "solutions": "Solutions"
+  },
+  "prompt": {
+    "eyebrow": "Start from this prompt",
+    "quoted": "“{text}”",
+    "connects": "Connects to",
+    "build": "Build this agent"
+  },
+  "steps": {
+    "eyebrow": "How it works",
+    "title": "Live in under an hour",
+    "step": "Step {n}",
+    "items": [
+      {
+        "title": "Describe your agent",
+        "body": "Start from the prompt above or write your own. No code needed."
+      },
+      {
+        "title": "Connect your tools",
+        "body": "Your calendar, CRM, WhatsApp and email, or your own system through the API."
+      },
+      {
+        "title": "Go live in under an hour",
+        "body": "Add your documents and FAQs, test a call, and switch it on."
+      },
+      {
+        "title": "Review every call",
+        "body": "Read the summary and transcript of each conversation, and improve the agent as you go."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions",
+    "more": "Something else? <link>Contact us</link>."
+  },
+  "related": {
+    "more": "More {kind}",
+    "all": "All {kind}"
+  },
+  "handles": {
+    "eyebrow": "What it handles",
+    "title": "What your agent takes off your plate"
+  },
+  "industry": {
+    "callEyebrow": "Example call",
+    "callTitle": "Hear how a call goes",
+    "callBody": "What the caller asked, what the agent said, and what it did while they were still on the line.",
+    "build": "Build this agent"
+  },
+  "useCase": {
+    "build": "Build this agent",
+    "demo": "Try the live demo",
+    "liveEyebrow": "Live demo",
+    "talkTo": "Talk to {name}",
+    "overview": "Overview"
+  },
+  "why": {
+    "eyebrow": "Why {name}",
+    "title": "More than a voice that answers",
+    "reasons": [
+      {
+        "title": "Answers like your best employee",
+        "body": "Feed it your docs, FAQs, pricing and website, and it answers from them."
+      },
+      {
+        "title": "Acts during the call",
+        "body": "Books meetings, updates your CRM and sends WhatsApp messages while the caller is still on the line."
+      },
+      {
+        "title": "150+ languages",
+        "body": "Talks to each caller in their own language, and switches mid-call when they do."
+      },
+      {
+        "title": "Hands over to your team",
+        "body": "Transfers callers who need a person instantly, with zero hold time and full context."
+      }
+    ],
+    "platformsTitle": "Built on platforms you already trust",
+    "platformsBody": "Calls run on Twilio, WhatsApp on Meta's official platform, and your data is hosted in the EU on Google Cloud.",
+    "trust": "Visit the Trust Center"
+  },
+  "industryHero": {
+    "start": "Start from this prompt",
+    "hear": "Or hear an agent on a real call first"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "moreAbout": "More about {name}",
+  "soundOn": "Turn sound on",
+  "soundOff": "Turn sound off",
+  "style": "{name}'s style",
+  "mode": "Mode",
+  "model": "Model",
+  "voiceModel": "Voice model",
+  "voice": "Voice",
+  "createLike": "Create an agent like {name}",
+  "meet": "Meet {name}",
+  "close": "Close"
+}

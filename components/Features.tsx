@@ -5,6 +5,7 @@ import {
   Link,
   ZapIcon,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { memo } from "react";
 
@@ -21,6 +22,8 @@ import { cn } from "@/lib/utils";
 import type React from "react";
 
 export function Features() {
+  const t = useTranslations("Home.features");
+  const br = () => <br />;
   return (
     <section className="relative my-30" id="features">
       {/* <DotPattern
@@ -30,26 +33,24 @@ export function Features() {
     /> */}
       <div className="page-width flex flex-col gap-24">
         <div className="flex flex-col items-center gap-8">
-          <h3 className="max-w-3xl text-center font-roboto text-[4.25rem] leading-[1.1] font-medium tracking-tighter">
-            Every role. Every strategy. Every{" "}
-            <span className="text-blue-700">hour.</span>
+          {/* Lines break only between the phrases: three lines on phones,
+              two on desktop. */}
+          <h3 className="max-w-3xl text-center font-roboto text-[2.25rem] leading-[1.1] font-medium tracking-tighter sm:text-[4.25rem]">
+            {t.rich("title", {
+              nowrap: (chunks) => (
+                <span className="whitespace-nowrap">{chunks}</span>
+              ),
+              blue: (chunks) => <span className="text-blue-700">{chunks}</span>,
+            })}
           </h3>
-          <SectionDescription>
-            Deploy as many AI voice agents as you need - each one built for a
-            different scenario, all running in parallel, around the clock.
-          </SectionDescription>
+          <SectionDescription>{t("description")}</SectionDescription>
         </div>
 
         <div className="relative grid h-[2800px] w-full grid-cols-1 gap-8 rounded-4xl md:h-[810px] md:grid-cols-6 md:grid-rows-3 lg:h-[1000px] xl:h-[1250px]">
           {/* Card 1 - Always on */}
           <FeatureCard
-            title={
-              <>
-                Always on.
-                <br /> Every channel.
-              </>
-            }
-            subtitle="Calls, messages, email, and directly on your website via an embeddable widget."
+            title={t.rich("alwaysOn.title", { br })}
+            subtitle={t("alwaysOn.subtitle")}
             icon={<ActivityIcon className="size-7" />}
             className="row-span-2 pb-5 md:col-start-1 md:col-end-3 md:row-start-1 md:row-end-3"
           >
@@ -71,13 +72,8 @@ export function Features() {
 
           {/* Card 2 - Knows Your Business */}
           <FeatureCard
-            title={
-              <>
-                An Agent That
-                <br /> Knows Your Business.
-              </>
-            }
-            subtitle="Feed it your docs, FAQs, pricing, and website. It answers like your best employee."
+            title={t.rich("knows.title", { br })}
+            subtitle={t("knows.subtitle")}
             icon={<BookOpenIcon className="size-7" />}
             className="col-span-full pb-5 md:col-start-3 md:col-end-5 md:row-start-1 md:row-end-2"
           >
@@ -86,13 +82,8 @@ export function Features() {
 
           {/* Card 3 - Built in Minutes */}
           <FeatureCard
-            title={
-              <>
-                Built in Minutes.
-                <br /> Not Weeks. No Code.
-              </>
-            }
-            subtitle="No engineers needed. Configure your AI phone agent in under an hour with our no-code builder."
+            title={t.rich("minutes.title", { br })}
+            subtitle={t("minutes.subtitle")}
             icon={<ZapIcon className="size-7" />}
             className="col-span-full md:col-start-5 md:col-end-7 md:row-start-1 md:row-end-2"
           >
@@ -107,17 +98,12 @@ export function Features() {
                 "mask-[linear-gradient(to_bottom,white_15%,transparent)]",
               )}
             />
-            <WorkflowSvg className="absolute top-0 left-0 w-[420px] -scale-95 rotate-180 pb-5 md:h-auto md:w-full" />
+            <WorkflowSvg className="absolute top-0 left-0 w-full -scale-95 rotate-180 pb-5 sm:w-[420px] md:h-auto md:w-full" />
           </FeatureCard>
 
-          {/* Card 4 - Sounds Human */}
+          {/* Card 4 - Hyper */}
           <FeatureCard
-            title={
-              <>
-                Sounds Human.
-                <br /> Thinks AI.
-              </>
-            }
+            title="Hyper"
             className="col-span-full row-start-4 row-end-6 justify-center rounded-xl p-0 text-center text-white md:col-start-3 md:col-end-5 md:row-start-2 md:row-end-3 md:h-auto"
             hClassName="absolute -translate-1/2 left-1/2 top-1/2 text-4xl md:text-2xl lg:text-3xl xl:text-4xl leading-[1.2] font-medium tracking-tighter w-full max-w-full h-fit"
           >
@@ -148,13 +134,8 @@ export function Features() {
 
           {/* Card 5 - Speak Every Language */}
           <FeatureCard
-            title={
-              <>
-                Speak Every Language.
-                <br /> Win Every Customer.
-              </>
-            }
-            subtitle="Supporting 150+ languages so no customer ever gets lost in translation."
+            title={t.rich("languages.title", { br })}
+            subtitle={t("languages.subtitle")}
             className={cn(
               "col-span-full pb-8 md:col-start-5 md:col-end-7 md:row-start-2 md:row-end-4",
             )}
@@ -183,13 +164,8 @@ export function Features() {
 
           {/* Card 6 - One Call */}
           <FeatureCard
-            title={
-              <>
-                Integrate With Your Existing Stack.
-                <br /> Act Automatically.
-              </>
-            }
-            subtitle="Your AI agents connect to the tools and systems you already use and then actually do things with them. Real-time actions during the call, automated workflows after it ends. Cutting down manual work."
+            title={t.rich("integrate.title", { br })}
+            subtitle={t("integrate.subtitle")}
             icon={<Link className="size-6" />}
             className="col-span-full pb-8 md:col-start-1 md:col-end-5 md:row-start-3 md:row-end-3"
             hClassName="mb-1 text-[1.75rem] leading-[1.2]"

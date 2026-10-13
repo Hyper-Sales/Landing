@@ -1,0 +1,132 @@
+---
+title: "Introducing Workflows: agents that follow your playbook"
+description: "Design a call flow once, hand it to every agent, and watch it run across thousands of conversations at the same time."
+date: 2026-09-02
+category: announcements
+featured: true
+cover: /covers/introducing-hyper-workflows.jpg
+coverAlt: "The Hyper workflow builder with a sales workflow: an opening line, a question about company size, a pitch for each plan, objection handling, a transfer, booking and a follow-up email"
+authors:
+  - name: Yam Kisluk
+    affiliation: Hyper
+---
+
+Every team we talk to has a playbook. It lives in a Notion page, a training
+deck, or the head of whoever has been answering the phone longest. It says what
+to ask, when to escalate, and what "qualified" actually means.
+
+Until today, Hyper agents could not read it. They could hold a conversation,
+but the shape of that conversation was ours, not yours. **Workflows** changes
+that.
+
+<StatCallout
+  stats={[
+    { value: "3,400", label: "Concurrent calls", sublabel: "Per workspace, no queue" },
+    { value: "150+", label: "Languages", sublabel: "Detected mid-call" },
+    { value: "9 min", label: "Median time to live", sublabel: "From template to first call" },
+  ]}
+/>
+
+## What a workflow is
+
+A workflow is a directed graph. Each node is something the agent does — ask a
+question, look something up, hand off to a human — and each edge is a condition
+for moving on. You build it by dragging nodes onto a canvas; the agent reads it
+at call time.
+
+<Figure
+  id="fig:workflow-shape"
+  wide
+  caption="A qualification workflow. Solid edges are the happy path; dashed edges fire when a condition fails, which is where most real calls end up at least once."
+>
+  <FlowDiagram
+    description="Flow diagram of a qualification workflow. An inbound call feeds an identify-caller stage, which passes to qualification. Qualification either books a meeting on success, or routes to a human handoff on a dashed failure edge. Both endpoints write to the CRM."
+    nodes={[
+      { id: "in", label: "Inbound call", sublabel: "SIP / widget", col: 0, row: 1 },
+      { id: "id", label: "Identify caller", sublabel: "CRM lookup", col: 1, row: 1 },
+      { id: "qual", label: "Qualify", sublabel: "Your script", col: 2, row: 1, accent: true },
+      { id: "book", label: "Book meeting", sublabel: "Calendar", col: 3, row: 0 },
+      { id: "human", label: "Human handoff", col: 3, row: 2, ghost: true },
+      { id: "crm", label: "Write to CRM", col: 4, row: 1 },
+    ]}
+    edges={[
+      { from: "in", to: "id" },
+      { from: "id", to: "qual" },
+      { from: "qual", to: "book", label: "qualified" },
+      { from: "qual", to: "human", dashed: true, label: "unclear" },
+      { from: "book", to: "crm" },
+      { from: "human", to: "crm", dashed: true },
+    ]}
+  />
+</Figure>
+
+The important part is the dashed edge. Scripted phone systems break because
+they assume the happy path. Workflows treats the failure branch as a first-class
+citizen — you decide what "unclear" means, and where it goes.
+
+## What changed in practice
+
+We ran the same 2,000 inbound calls through the old prompt-only agent and
+through a workflow built from the customer's existing playbook.
+
+<Figure caption="Resolution rate on 2,000 inbound qualification calls, same audio, same model. Workflow-guided agents resolve more calls without a human, largely by recovering from ambiguity instead of escalating on it.">
+  <BarChart
+    unit="%"
+    data={[
+      { label: "Workflow-guided", value: 84.2, highlight: true, note: "Hyper, Sept 2026" },
+      { label: "Prompt-only", value: 71.5 },
+      { label: "Scripted IVR", value: 43.8 },
+      { label: "Voicemail", value: 11.2, note: "Callback rate" },
+    ]}
+  />
+</Figure>
+
+<Callout type="note" title="On the comparison">
+  All four rows use the same audio and the same telephony stack. The only thing
+  that changes is what sits between the caller and the CRM. We are not claiming
+  the model got better — it did not.
+</Callout>
+
+## Where it holds up
+
+Concurrency is the part people do not believe until they see it. A workflow
+runs per-call, so adding calls adds compute, not latency.
+
+<Figure
+  wide
+  caption="Median time-to-first-token as concurrent call volume rises. The workflow layer adds a fixed ~40ms of routing overhead that does not grow with load.">
+  <LineChart
+    xLabel="Concurrent calls"
+    yLabel="Latency (ms)"
+    yUnit=""
+    logX
+    series={[
+      { name: "Workflow-guided", points: [[10, 310], [100, 318], [500, 331], [1000, 344], [3000, 372]] },
+      { name: "Prompt-only", points: [[10, 272], [100, 279], [500, 288], [1000, 301], [3000, 328]] },
+    ]}
+  />
+</Figure>
+
+## Getting started
+
+Workflows is live for every workspace today. Open the Workflows tab, start from
+a template, and publish.
+
+```ts
+import { Hyper } from "@hyper-sc/sdk";
+
+const hyper = new Hyper({ apiKey: process.env.HYPER_API_KEY });
+
+// Attach a published workflow to an agent, then place a call.
+await hyper.agents.update("agent_sales_01", {
+  workflowId: "wf_qualify_inbound",
+});
+
+await hyper.calls.create({
+  agentId: "agent_sales_01",
+  to: "+14155550123",
+});
+```
+
+If you would rather not build one from scratch, the six templates we ship cover
+qualification, booking, support triage, collections, renewals, and reception.

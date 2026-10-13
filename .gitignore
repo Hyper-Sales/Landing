@@ -43,3 +43,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# visual tests (Playwright): screenshots stay local
+/tests/visual/__screenshots__/
+/tests/visual/__results__/
+/playwright-report/

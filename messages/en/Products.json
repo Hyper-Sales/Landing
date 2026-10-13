@@ -1,0 +1,22 @@
+{
+  "agents": {
+    "title": "Agents",
+    "tagline": "Personas, voices and 150+ languages"
+  },
+  "workflows": {
+    "title": "Workflows",
+    "tagline": "Steps, tools and handoff"
+  },
+  "knowledgeBase": {
+    "title": "Knowledge base",
+    "tagline": "Products, files and your website"
+  },
+  "phoneCalls": {
+    "title": "Phone calls",
+    "tagline": "Inbound, outbound, SMS, WhatsApp"
+  },
+  "websiteWidget": {
+    "title": "Website widget",
+    "tagline": "Talk to visitors right on your site"
+  }
+}

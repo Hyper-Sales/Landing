@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "title": "Trust Center",
+    "description": "How {name} protects your calls, messages and customer data, and the platforms {name} is verified on."
+  },
+  "breadcrumb": {
+    "label": "Breadcrumb",
+    "company": "Company",
+    "current": "Trust Center"
+  },
+  "title": "Trust Center",
+  "intro": "How {name} protects your calls, messages and customer data, and the platforms that have verified us.",
+  "side": {
+    "onThisPage": "On this page",
+    "lastUpdated": "Last updated",
+    "lastUpdatedDate": "October 5, 2026",
+    "questions": "Security questions?"
+  },
+  "sections": {
+    "partners": "Platform partners",
+    "data-protection": "Data protection",
+    "subprocessors": "Subprocessors",
+    "documents": "Documents"
+  },
+  "partners": {
+    "title": "Built on platforms you already trust",
+    "intro": "{name} runs on the communication and cloud platforms that businesses around the world rely on. Here is what each relationship is, and what it means for your calls and data."
+  },
+  "meansForYou": "What this means for you",
+  "programs": {
+    "twilio": {
+      "status": "Registered Technology Partner (ISV)",
+      "summary": "{name} is a registered independent software vendor in Twilio's partner program. Every call your agent makes or answers runs on Twilio's voice network.",
+      "points": [
+        "Your phone numbers, inbound calls and outbound calls run on Twilio Programmable Voice, not on telephony we built ourselves.",
+        "Twilio's services are ISO/IEC 27001 certified and SOC 2 Type 2 audited, according to Twilio's Security Overview.",
+        "WhatsApp messages also go through Twilio, as our Meta Solution Partner."
+      ],
+      "source": "Twilio Security Overview"
+    },
+    "meta": {
+      "status": "Tech Provider · WhatsApp Business Platform",
+      "summary": "{name} is a Meta Tech Provider on the WhatsApp Business Platform, working with Twilio as our Meta Solution Partner.",
+      "points": [
+        "Your agent sends and receives WhatsApp messages through the official WhatsApp Business Platform, not unofficial workarounds that put numbers at risk of being banned.",
+        "To become a Tech Provider, {name} had to be verified by Meta as a business and have its use of WhatsApp reviewed.",
+        "WhatsApp's own rules apply to every conversation, including Meta-approved message templates and customer opt-in."
+      ]
+    },
+    "google": {
+      "status": "Verified app · Google for Startups Cloud Program",
+      "summary": "Google has verified {name}'s app, {name} is a member of the Google for Startups Cloud Program, and the platform runs on Google Cloud.",
+      "points": [
+        "When you connect your Google account, you see {name} as a verified app instead of Google's \"unverified app\" warning. Google reviewed the access we ask for and how we use it.",
+        "Our use of Google user data follows Google's API Services User Data Policy, including its Limited Use requirements.",
+        "{name} runs on Google Cloud in the europe-west1 region (Belgium, EU), and our Gemini models run on Google Vertex AI in the EU.",
+        "Through the Google for Startups Cloud Program we receive Google Cloud credits and access to Google's startup resources."
+      ]
+    },
+    "aws": {
+      "status": "AWS Activate · Founders",
+      "summary": "{name} is a member of AWS Activate, Amazon Web Services' program for startups.",
+      "points": [
+        "AWS Activate gives us AWS credits and access to AWS technical resources and training as we grow."
+      ]
+    }
+  },
+  "protection": {
+    "title": "How we protect your data",
+    "intro": "Our commitments are in writing in our <link>Data Processing Addendum</link>. Each item links to the section that covers it.",
+    "items": [
+      {
+        "title": "Encrypted in transit and at rest",
+        "body": "Data is encrypted with TLS in transit and encrypted at rest."
+      },
+      {
+        "title": "Access only for those who need it",
+        "body": "Least-privilege access, multi-factor authentication and logged access to production systems."
+      },
+      {
+        "title": "Hosted in the EU",
+        "body": "Our systems store and process personal data in Google Cloud's europe-west1 region, in Belgium."
+      },
+      {
+        "title": "Breach notice within 72 hours",
+        "body": "If a breach affects your data, we notify you without undue delay, and within 72 hours at most."
+      },
+      {
+        "title": "30 days' notice on subprocessors",
+        "body": "We email you at least 30 days before adding or replacing a subprocessor, and you can object."
+      },
+      {
+        "title": "Retention you control",
+        "body": "Data is kept only as long as needed or as you configure, and you can delete it at any time."
+      }
+    ],
+    "readInDpa": "Read in the DPA",
+    "certifications": "We are working toward formal security certifications. Need more detail for a security review? Email <link>{email}</link>."
+  },
+  "subprocessors": {
+    "title": "Subprocessors",
+    "intro": "The third parties that process customer personal data for {name}. This is the same list as Schedule A of our DPA."
+  },
+  "documents": {
+    "title": "Documents",
+    "items": [
+      {
+        "label": "Data Processing Addendum",
+        "body": "How we process personal data for you"
+      },
+      {
+        "label": "Privacy Policy",
+        "body": "What we collect and why"
+      },
+      {
+        "label": "Terms of Service",
+        "body": "The terms for using our services"
+      }
+    ]
+  }
+}

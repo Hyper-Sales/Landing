@@ -1,0 +1,140 @@
+---
+title: "Write prompts for voice, not for chat"
+description: "The habits that make a good chat prompt make a bad phone agent. Six rewrites, with the transcripts that motivated each one."
+date: 2026-07-09
+category: tutorials
+authors:
+  - name: Yam Kisluk
+    affiliation: Hyper
+---
+
+Most people writing their first voice prompt have written a hundred chat
+prompts, and it shows. Chat readers skim, scroll back, and tolerate
+structure. Phone callers do none of those things — they hear one linear
+stream at roughly 150 words per minute and cannot re-read a word of it.
+
+Six rewrites, in the order they usually matter.
+
+## 1. Cap the length in sentences, not tokens
+
+"Be concise" does nothing. A sentence count does.
+
+<ComparisonPanels
+  panels={[
+    { label: "Chat habit", tone: "bad", body: "Be helpful and concise. Provide thorough answers.", footnote: "Produces 60-word replies." },
+    { label: "Voice", tone: "good", body: "Answer in at most two sentences. If the answer needs more, give the headline and ask if they want the detail.", footnote: "Produces 18-word replies." },
+  ]}
+  note="The second clause matters as much as the first — without an escape hatch, the agent truncates instead of offering."
+/>
+
+## 2. Ban formatting outright
+
+Markdown does not survive text-to-speech. It is either read aloud as
+punctuation noise or silently dropped, taking the structure with it.
+
+<Figure caption="A prompt with no formatting ban. The model produced a bulleted list, and the caller heard an undifferentiated run-on with no pauses where the structure was.">
+  <Transcript
+    turns={[
+      { t: "0:31", speaker: "caller", text: "What do I need to bring?" },
+      { t: "0:34", speaker: "agent", text: "You'll need to bring the following: dash, your insurance card, dash, a photo ID, dash, a list of current medications, and dash, your referral if you have one.", flag: true, note: "Hyphens from a markdown list read aloud." },
+      { t: "0:44", speaker: "caller", text: "…Sorry, what?" },
+    ]}
+  />
+</Figure>
+
+Add the ban explicitly. "Never use lists, bullets, markdown, headings, or
+emoji. Speak in plain sentences."
+
+## 3. Spell out how to say things
+
+Numbers, dates and identifiers are where synthesis goes wrong, and the
+model will not guess your convention.
+
+<ComparisonPanels
+  mono
+  panels={[
+    { label: "Unspecified", tone: "bad", body: 'Confirm the appointment time.', footnote: 'Says "fourteen hundred hours".' },
+    { label: "Specified", tone: "good", body: 'Say times conversationally:\n"two in the afternoon",\nnot "14:00" or "1400 hours".\nRead account numbers in\ngroups of three, slowly.', footnote: "Predictable every time." },
+  ]}
+/>
+
+## 4. Give it one job and a hard boundary
+
+Chat agents can sprawl because the reader can steer. Phone callers cannot
+easily interrupt a wandering agent, so scope has to be enforced in the
+prompt.
+
+<Callout type="tip" title="The pattern that works">
+  One sentence of identity, one of scope, one hard boundary, one fallback.
+  Four lines. Everything past that is usually a workflow node, not prompt
+  text.
+</Callout>
+
+```text
+You are Ada, the receptionist for Northwind Dental in Portland.
+You book, move and cancel appointments, and answer questions about
+hours, location and insurance.
+Never give medical advice or discuss test results — take a message
+and say a clinician will call back.
+If you cannot help, offer to transfer to the front desk.
+```
+
+## 5. Write the failure branch
+
+The single highest-leverage line in most voice prompts is the one telling
+the agent what to do when it does not know.
+
+<Figure caption="Without an explicit failure branch, the agent apologises in a loop rather than escalating. Callers hang up during the second apology far more often than they wait for a third.">
+  <Transcript
+    turns={[
+      { t: "1:02", speaker: "caller", text: "I need to talk to someone about a bill from March." },
+      { t: "1:06", speaker: "agent", text: "I'm sorry, I can't help with billing questions." },
+      { t: "1:09", speaker: "caller", text: "Okay, so who can?" },
+      { t: "1:11", speaker: "agent", text: "I apologise, I'm not able to assist with billing.", flag: true, note: "No transfer instruction in the prompt. The agent has nowhere to send the call." },
+      { t: "1:15", speaker: "caller", text: "[hangs up]" },
+    ]}
+  />
+</Figure>
+
+## 6. Read it aloud before you ship it
+
+Literally. Set a timer and read the agent's likely response out loud. If
+you run out of breath, or you would not say it to a stranger on the
+phone, the caller will not enjoy hearing it either.
+
+<Figure
+  wide
+  caption="Median caller-perceived wait before the agent's first substantive word, by prompt length. The relationship is not linear: past about 120 words of instruction, the model spends longer composing a preamble it was never asked for."
+>
+  <BarChart
+    unit="s"
+    precision={2}
+    labelWidth="12rem"
+    data={[
+      { label: "Under 60 words", value: 0.81, highlight: true },
+      { label: "60–120 words", value: 0.94 },
+      { label: "120–250 words", value: 1.38 },
+      { label: "Over 250 words", value: 2.06, note: "Preamble, not latency" },
+    ]}
+  />
+</Figure>
+
+## The whole checklist
+
+<CompareTable
+  columns={[
+    { key: "rule", label: "Rule" },
+    { key: "why", label: "Why it is different from chat" },
+  ]}
+  rows={[
+    { rule: "Cap at two sentences", why: "No skimming, no scrollback", _highlight: true },
+    { rule: "Ban all formatting", why: "Markdown is read aloud or lost" },
+    { rule: "Specify number and date reading", why: "Synthesis has no default you want" },
+    { rule: "One job, one hard boundary", why: "Callers cannot easily steer a wandering agent" },
+    { rule: "Write the failure branch", why: "Apology loops are the top hang-up cause" },
+    { rule: "Keep it under 120 words", why: "Longer prompts buy preamble, not quality" },
+  ]}
+/>
+
+None of this is about the model. All six survive a model upgrade, which
+is more than can be said for most prompt engineering.

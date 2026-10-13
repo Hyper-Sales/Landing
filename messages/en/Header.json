@@ -1,0 +1,16 @@
+{
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu",
+  "logoAlt": "{name} Logo",
+  "login": "Login",
+  "signUp": "Sign Up",
+  "integrations": "Integrations",
+  "fromTheBlog": "From the blog",
+  "readThePost": "Read the post",
+  "mobile": {
+    "logIn": "Log in",
+    "signUp": "Sign up",
+    "social": "Social",
+    "legal": "Legal"
+  }
+}

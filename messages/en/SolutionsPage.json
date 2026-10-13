@@ -1,0 +1,48 @@
+{
+  "seo": {
+    "title": "Voice AI Solutions",
+    "description": "{name} voice agents answer calls, call your leads and act during the conversation, for sales, support, reception and scheduling, in 150+ languages."
+  },
+  "hero": {
+    "eyebrow": "Solutions",
+    "title": "Voice agents for every team and industry",
+    "body": "Agents that answer calls, call your leads and act during the conversation: booking meetings, updating your CRM and handing over to your team when it matters.",
+    "cta": "Build your agent",
+    "sales": "Talk to sales"
+  },
+  "industries": {
+    "eyebrow": "Industries",
+    "title": "Built for your industry"
+  },
+  "channels": {
+    "eyebrow": "Channels",
+    "title": "One agent, on every channel",
+    "items": {
+      "phone": {
+        "title": "Phone calls",
+        "body": "Answer every call, and make them too: callbacks, reminders and follow-ups.",
+        "cta": "Learn more"
+      },
+      "widget": {
+        "title": "Website widget",
+        "body": "Talk to visitors right on your site.",
+        "cta": "Learn more"
+      },
+      "api": {
+        "title": "API",
+        "body": "Create and manage your agents from your own systems.",
+        "cta": "Read the API docs"
+      }
+    }
+  },
+  "integrations": {
+    "title": "Works with the tools you already use",
+    "body": "Your agents book meetings, update your CRM and send messages while the caller is still on the line."
+  },
+  "story": {
+    "eyebrow": "Customer story",
+    "quoted": "“{text}”",
+    "byline": "<b>{name}</b>, {role}",
+    "read": "Read the {company} story"
+  }
+}

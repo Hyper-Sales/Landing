@@ -1,0 +1,84 @@
+{
+  "menus": {
+    "product": "מוצר",
+    "solutions": "פתרונות",
+    "developers": "מפתחים",
+    "resources": "משאבים",
+    "pricing": "מחירים"
+  },
+  "columns": {
+    "build": "בנייה",
+    "deploy": "הפעלה",
+    "useCases": "שימושים",
+    "industries": "תעשיות",
+    "company": "החברה",
+    "partners": "שותפים"
+  },
+  "liveDemoStrip": {
+    "title": "שמעו את הייפר בשיחה אמיתית",
+    "cta": "נסו את הדמו החי"
+  },
+  "storiesCard": {
+    "title": "סיפורי לקוחות",
+    "description": "איך Matenix מגיעה לכל ליד תוך שניות ומוכרת בלי מעורבות אנושית.",
+    "cta": "לכל הסיפורים"
+  },
+  "apiCard": {
+    "title": "תיעוד ה-API",
+    "description": "נקודות קצה, אימות ודוגמאות ל-API של הייפר.",
+    "cta": "לתיעוד"
+  },
+  "pages": {
+    "blog": {
+      "title": "בלוג",
+      "description": "מדריכים, הכרזות ותובנות מהשטח"
+    },
+    "careers": {
+      "title": "קריירה",
+      "description": "הצטרפו לצוות"
+    },
+    "press": {
+      "title": "עיתונות ומדיה",
+      "description": "לוגואים, תמונות ואיש קשר לעיתונות"
+    },
+    "trust": {
+      "title": "מרכז האמון",
+      "description": "אבטחה, פרטיות ושותפי הפלטפורמה שלנו"
+    },
+    "contact": {
+      "title": "צרו קשר",
+      "description": "דברו עם הצוות שלנו"
+    },
+    "affiliates": {
+      "title": "תוכנית הפניות",
+      "description": "הרוויחו מכל לקוח שתפנו"
+    },
+    "partners": {
+      "title": "שותפים עסקיים",
+      "description": "הקימו סוכנים קוליים ללקוחות שלכם"
+    },
+    "tutorials": {
+      "title": "מדריכים",
+      "description": "מדריכים צעד אחר צעד"
+    },
+    "announcements": {
+      "title": "הכרזות",
+      "description": "מה חדש בהייפר"
+    }
+  },
+  "footerColumns": {
+    "product": "מוצר",
+    "industries": "תעשיות",
+    "useCases": "שימושים",
+    "resources": "משאבים",
+    "company": "החברה"
+  },
+  "footerLinks": {
+    "features": "יכולות",
+    "liveDemo": "דמו חי",
+    "solutions": "פתרונות",
+    "pricing": "מחירים",
+    "apiDocs": "תיעוד API",
+    "customerStories": "סיפורי לקוחות"
+  }
+}

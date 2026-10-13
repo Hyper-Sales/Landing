@@ -1,0 +1,26 @@
+{
+  "ai-voice-demo": {
+    "question": "Can I hear the AI voice before signing up?",
+    "answer": "Yes — try it right now. Call our live demo agent directly from this page and experience exactly what your customers will hear. No sign up, no credit card, no sales call."
+  },
+  "inbound-outbound": {
+    "question": "Can the agent handle both inbound and outbound calls?",
+    "answer": "Yes. Your agent can answer incoming calls from leads and customers, and proactively call leads on your behalf — qualifying them, answering questions, and booking meetings automatically."
+  },
+  "human-handoff": {
+    "question": "What happens when a caller needs a real human?",
+    "answer": "The agent detects when a caller needs to speak with a human and transfers them instantly to the right person or department — with zero hold time and full context passed along."
+  },
+  "business-knowledge": {
+    "question": "How does the agent know about my business?",
+    "answer": "You connect your own knowledge base — docs, FAQs, pricing sheets, your website and prompt instructions. The agent learns from your materials and answers questions the way your best employee would."
+  },
+  "integrations": {
+    "question": "Which tools does it integrate with?",
+    "answer": "Your agent connects directly to Google Calendar for booking, Gmail for follow-ups, WhatsApp for messaging, and CRMs like HubSpot and Salesforce — triggering actions automatically mid-call, without any manual work."
+  },
+  "setup-time": {
+    "question": "How long does it take to set up?",
+    "answer": "Less than an hour. Our no-code builder lets you configure your agent, connect your tools, and go live without writing a single line of code or involving your engineering team."
+  }
+}

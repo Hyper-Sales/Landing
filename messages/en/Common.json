@@ -1,0 +1,17 @@
+{
+  "social": {
+    "linkedin": "LinkedIn",
+    "x": "X (Twitter)",
+    "facebook": "Facebook"
+  },
+  "legal": {
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "dpa": "DPA"
+  },
+  "tags": {
+    "soon": "Soon",
+    "comingSoon": "Coming soon",
+    "hiring": "We're hiring"
+  }
+}

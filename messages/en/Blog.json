@@ -1,0 +1,34 @@
+{
+  "seo": {
+    "title": "Blog",
+    "description": "Tutorials, announcements, and field notes from the team building AI voice agents at Hyper."
+  },
+  "categories": {
+    "tutorials": "Tutorials",
+    "announcements": "Announcements",
+    "general": "General"
+  },
+  "index": {
+    "heading": "All Posts",
+    "subheading": "Tutorials, announcements, and product updates.",
+    "empty": "Nothing here yet — check back soon."
+  },
+  "category": {
+    "description": "{label} from the {name} team.",
+    "count": "{count, plural, one {# post} other {# posts}}"
+  },
+  "filter": {
+    "label": "Filter posts by category",
+    "all": "All"
+  },
+  "readMore": "Read more",
+  "post": {
+    "home": "Home",
+    "blog": "Blog",
+    "minRead": "{minutes} min read",
+    "morePosts": "More posts",
+    "previous": "Previous",
+    "next": "Next",
+    "keepReading": "Keep reading"
+  }
+}

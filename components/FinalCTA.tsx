@@ -2,6 +2,7 @@
 
 import gsap from "gsap";
 import { Phone } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 
@@ -20,7 +21,7 @@ function MarqueeItemBlue() {
         +972 53-7190123
       </span>
 
-      <Phone className="ml-10 size-12 shrink-0 text-blue-700 sm:size-24 md:size-28 lg:size-32" />
+      <Phone className="ms-10 size-12 shrink-0 text-blue-700 sm:size-24 md:size-28 lg:size-32" />
     </span>
   );
 }
@@ -86,6 +87,7 @@ function setupCursor(container: HTMLDivElement, cursor: HTMLDivElement) {
 }
 
 export function FinalCTADot() {
+  const t = useTranslations("Home.finalCta");
   const isMobile = useIsMobile();
   const containerRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -107,7 +109,7 @@ export function FinalCTADot() {
       window.open("tel:+972537190123", "_self");
     }
     await navigator.clipboard.writeText("+972537190123");
-    toast.success("Phone number copied to clipboard!");
+    toast.success(t("copied"));
   }
 
   return (
@@ -118,14 +120,15 @@ export function FinalCTADot() {
     >
       <div className="mb-12 flex w-full flex-col items-center">
         <SectionHeading className="mb-6">
-          The <span className="text-blue-700">future</span> is here, call it.
+          {t.rich("title", {
+            blue: (chunks) => <span className="text-blue-700">{chunks}</span>,
+          })}
         </SectionHeading>
         <SectionDescription className="mb-12 max-w-2xl leading-relaxed">
-          Experience our AI voice agent in action. Call the number below and see
-          how it handles customer conversations like a real person.
+          {t("description")}
         </SectionDescription>
         <PrimaryButton
-          text="Call Me"
+          text={t("callMe")}
           onClick={makeCall}
           className="px-5 py-3 text-lg shadow-none"
         />
@@ -135,6 +138,8 @@ export function FinalCTADot() {
         ref={containerRef}
         className="group relative flex h-[200px] w-full cursor-pointer items-center overflow-hidden rounded-3xl bg-neutral-100 sm:h-[350px] md:h-[400px] lg:h-[500px]"
         onClick={makeCall}
+        // The number strip runs the same way in every language.
+        dir="ltr"
       >
         <DotPattern
           width={28}
@@ -161,7 +166,7 @@ export function FinalCTADot() {
             )}
           >
             <span className="font-sans text-sm leading-tight font-semibold whitespace-nowrap text-white uppercase">
-              {isMobile ? "Call Me" : "Go to a quick demo"}
+              {isMobile ? t("callMe") : t("quickDemo")}
             </span>
           </div>
         </div>

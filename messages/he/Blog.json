@@ -1,0 +1,34 @@
+{
+  "seo": {
+    "title": "בלוג על סוכנים קוליים ו-AI",
+    "description": "מדריכים, הכרזות ותובנות מהשטח מהצוות שבונה את הסוכנים הקוליים מבוססי ה-AI של הייפר."
+  },
+  "categories": {
+    "tutorials": "מדריכים",
+    "announcements": "הכרזות",
+    "general": "כללי"
+  },
+  "index": {
+    "heading": "כל הפוסטים",
+    "subheading": "מדריכים, הכרזות ועדכוני מוצר.",
+    "empty": "עוד אין כאן כלום. חזרו בקרוב."
+  },
+  "category": {
+    "description": "{label} מהצוות של הייפר.",
+    "count": "{count, plural, one {פוסט אחד} other {# פוסטים}}"
+  },
+  "filter": {
+    "label": "סינון פוסטים לפי קטגוריה",
+    "all": "הכול"
+  },
+  "readMore": "להמשך קריאה",
+  "post": {
+    "home": "דף הבית",
+    "blog": "בלוג",
+    "minRead": "{minutes} דק׳ קריאה",
+    "morePosts": "עוד פוסטים",
+    "previous": "הקודם",
+    "next": "הבא",
+    "keepReading": "להמשיך לקרוא"
+  }
+}

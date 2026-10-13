@@ -7,6 +7,7 @@ import {
 } from "@livekit/components-react";
 import { type VariantProps, cva } from "class-variance-authority";
 import { LocalAudioTrack, LocalVideoTrack } from "livekit-client";
+import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 
 import { AgentAudioVisualizerBar } from "@/components/agents-ui/agent-audio-visualizer-bar";
@@ -23,7 +24,7 @@ import { cn } from "@/lib/utils";
 
 const selectVariants = cva(
   [
-    "rounded-l-none shadow-none pl-2 ",
+    "rounded-s-none shadow-none ps-2 ",
     "text-foreground hover:text-muted-foreground",
     "peer-data-[state=on]/track:bg-muted peer-data-[state=on]/track:hover:bg-foreground/10",
     "peer-data-[state=off]/track:text-destructive",
@@ -45,7 +46,7 @@ const selectVariants = cva(
           "dark:peer-data-[state=off]/track:hover:bg-destructive/15",
         ],
         outline: [
-          "border border-l-0",
+          "border border-s-0",
           "peer-data-[state=off]/track:border-destructive/20",
           "peer-data-[state=off]/track:bg-destructive/10",
           "peer-data-[state=off]/track:hover:bg-destructive/15",
@@ -138,6 +139,7 @@ function TrackDeviceSelect({
   ...props
 }: TrackDeviceSelectProps) {
   const room = useMaybeRoomContext();
+  const t = useTranslations("LiveDemo.controls");
   const [open, setOpen] = useState(false);
   const [requestPermissionsState, setRequestPermissionsState] =
     useState(requestPermissions);
@@ -189,7 +191,7 @@ function TrackDeviceSelect({
         {size !== "sm" && (
           <SelectValue
             className="font-mono text-sm"
-            placeholder={`Select a ${kind}`}
+            placeholder={t("select", { kind })}
           />
         )}
       </SelectTrigger>
@@ -299,7 +301,7 @@ export function AgentTrackControl({
         pending={pending}
         disabled={disabled}
         onPressedChange={onPressedChange}
-        className="peer/track group/track focus:z-10 has-[.audiovisualizer]:w-auto has-[.audiovisualizer]:px-3 has-[~_button]:rounded-r-none has-[~_button]:border-r-0 has-[~_button]:pr-2 has-[~_button]:pl-3"
+        className="peer/track group/track focus:z-10 has-[.audiovisualizer]:w-auto has-[.audiovisualizer]:px-3 has-[~_button]:rounded-e-none has-[~_button]:border-e-0 has-[~_button]:ps-3 has-[~_button]:pe-2"
       >
         {audioTrack && (
           <AgentAudioVisualizerBar
@@ -329,7 +331,7 @@ export function AgentTrackControl({
           onActiveDeviceChange={onActiveDeviceChange}
           className={cn([
             "relative",
-            'before:absolute before:inset-y-0 before:left-0 before:my-2.5 before:w-px before:bg-border has-[~_button]:before:content-[""]',
+            'before:absolute before:inset-y-0 before:start-0 before:my-2.5 before:w-px before:bg-border has-[~_button]:before:content-[""]',
             !pressed && "before:bg-destructive/20",
           ])}
         />

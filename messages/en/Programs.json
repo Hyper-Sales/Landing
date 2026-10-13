@@ -1,0 +1,297 @@
+{
+  "compare": {
+    "affiliates": {
+      "name": "Affiliate program",
+      "summary": "You recommend Hyper to your audience or network. We handle the sale and the setup.",
+      "bestFor": "Creators, consultants and communities"
+    },
+    "partners": {
+      "name": "Partner program",
+      "summary": "You sell Hyper to your clients and set it up for them.",
+      "bestFor": "Agencies, call centers and resellers"
+    },
+    "youAreHere": "You're here",
+    "bestForLabel": "Best for: {who}",
+    "see": "See the {program}"
+  },
+  "affiliates": {
+    "seo": {
+      "title": "Affiliate Program",
+      "description": "Refer businesses to Hyper and earn a share of every customer you bring."
+    },
+    "hero": {
+      "eyebrow": "Affiliate program",
+      "title": "Share Hyper. Earn from every customer you bring.",
+      "description": "For creators, consultants and communities who talk to businesses about AI. Recommend Hyper, and earn a share of what the customers you refer pay.",
+      "cta": "Apply now",
+      "secondary": "Run an agency? See the partner program"
+    },
+    "howItWorks": "How it works",
+    "steps": [
+      {
+        "title": "Apply",
+        "body": "Tell us about you and where you'll share Hyper. It takes about a minute."
+      },
+      {
+        "title": "We call you",
+        "body": "We review every application by hand and call you to walk through the program."
+      },
+      {
+        "title": "Get your link",
+        "body": "Once you're approved, you get a personal referral link to share."
+      },
+      {
+        "title": "Earn",
+        "body": "Every paying customer who signs up through your link earns you commission."
+      }
+    ],
+    "whatYouGet": "What you get",
+    "benefits": {
+      "share": {
+        "title": "A share of every payment",
+        "body": "Commission on the customers you refer. We go through the rates on your call."
+      },
+      "link": {
+        "title": "Your own referral link",
+        "body": "Tracks everyone who signs up through you, so every referral is credited to you."
+      },
+      "assets": {
+        "title": "Ready to use brand assets",
+        "body": "Logos and banners from our <link>press kit</link>, free to use when you talk about Hyper."
+      },
+      "person": {
+        "title": "A real person to talk to",
+        "body": "Someone on our team you can reach directly with questions."
+      }
+    },
+    "whichProgram": "Which program is right for you?",
+    "questions": "Questions",
+    "faq": {
+      "cost": {
+        "q": "Does it cost anything to join?",
+        "a": "No. The affiliate program is free to join."
+      },
+      "customer": {
+        "q": "Do I need to be a Hyper customer?",
+        "a": "No, though it helps to have tried it. It's easier to recommend something you've used yourself."
+      },
+      "earn": {
+        "q": "How much can I earn?",
+        "a": "You earn a share of every payment from the customers you refer. We go through the exact rates and how payouts work on your call."
+      },
+      "call": {
+        "q": "Why is there a call before I get my link?",
+        "a": "We'd rather talk than send a form letter. The call is where we get to know your audience, answer your questions and set you up properly."
+      },
+      "clients": {
+        "q": "I set up AI tools for my clients. Is this right for me?",
+        "a": "The <link>partner program</link> is likely a better fit. It's built for companies that sell Hyper and set it up for their clients."
+      }
+    },
+    "cta": {
+      "title": "Ready to start earning?",
+      "body": "Apply in about a minute. We review every application and call you to get set up.",
+      "label": "Apply now"
+    }
+  },
+  "partners": {
+    "seo": {
+      "title": "Partner Program",
+      "description": "For agencies, consultancies, call centers and resellers who set up AI voice agents for their clients."
+    },
+    "hero": {
+      "eyebrow": "Partner program",
+      "title": "Build a voice AI practice on Hyper.",
+      "description": "For agencies, consultancies, call centers and resellers who set up AI voice agents for their clients. We bring the platform. You bring the client relationships.",
+      "cta": "Become a partner",
+      "secondary": "Just want to refer people? See the affiliate program"
+    },
+    "whoFor": "Who it's for",
+    "audiences": {
+      "agencies": {
+        "title": "Agencies",
+        "body": "Build voice agents for your clients as part of your service."
+      },
+      "consultancies": {
+        "title": "Consultancies",
+        "body": "Add AI voice to your customer experience and operations work."
+      },
+      "callCenters": {
+        "title": "Call centers",
+        "body": "Let agents handle routine calls while your team handles the rest."
+      },
+      "resellers": {
+        "title": "Resellers and integrators",
+        "body": "Offer Hyper alongside the phone systems and CRMs you already sell."
+      }
+    },
+    "whatPartnersGet": "What partners get",
+    "benefits": {
+      "revenue": {
+        "title": "Revenue share",
+        "body": "A share of revenue for as long as your clients stay on Hyper. We agree the terms together."
+      },
+      "demo": {
+        "title": "A free demo account",
+        "body": "A workspace to build demos and test ideas before you pitch a client."
+      },
+      "training": {
+        "title": "Onboarding and training",
+        "body": "We get your team building production ready agents quickly."
+      },
+      "support": {
+        "title": "Priority support",
+        "body": "Direct access to our team when a client needs something."
+      },
+      "leads": {
+        "title": "Lead protection",
+        "body": "Tell us about a lead first, and we won't sell to that client directly."
+      }
+    },
+    "howItWorks": "How it works",
+    "steps": [
+      {
+        "title": "Apply",
+        "body": "Tell us about your company and the clients you serve."
+      },
+      {
+        "title": "Intro call",
+        "body": "We learn how you work and whether we're a good fit."
+      },
+      {
+        "title": "Agreement",
+        "body": "We agree the commercial terms and sign a partner agreement."
+      },
+      {
+        "title": "Onboarding",
+        "body": "Your team gets a demo account and training."
+      },
+      {
+        "title": "First client",
+        "body": "We support you through your first deployment."
+      }
+    ],
+    "whichProgram": "Which program is right for you?",
+    "questions": "Questions",
+    "faq": {
+      "difference": {
+        "q": "What's the difference between affiliates and partners?",
+        "a": "Affiliates recommend Hyper and they're done. Partners sell Hyper and set it up for their clients, so they get more support and a larger share."
+      },
+      "commissions": {
+        "q": "How are commissions structured?",
+        "a": "Partners earn a share of revenue from the clients they bring, for as long as those clients stay. We agree the exact terms on the intro call."
+      },
+      "minimum": {
+        "q": "Is there a minimum number of clients?",
+        "a": "There's no minimum to apply. We'll talk about what makes sense for your business on the intro call."
+      },
+      "protection": {
+        "q": "How does lead protection work?",
+        "a": "Register a lead with us before we're in touch with them, and we won't sell to that client directly."
+      },
+      "occasional": {
+        "q": "We only want to refer the occasional client.",
+        "a": "Then the <link>affiliate program</link> is the simpler option. You share a link and we handle the rest."
+      }
+    },
+    "cta": {
+      "title": "Ready to build with Hyper?",
+      "body": "Tell us about your company. We'll review your application and set up an intro call.",
+      "label": "Become a partner"
+    }
+  },
+  "affiliateApply": {
+    "seo": {
+      "title": "Become an Affiliate",
+      "description": "Apply to the Hyper affiliate program."
+    },
+    "eyebrow": "Affiliate program",
+    "title": "Become a Hyper affiliate",
+    "lead": "Recommend Hyper to your audience and earn from every customer you bring.",
+    "bullets": [
+      "Commission on every paying customer you refer",
+      "Your own referral link once you're approved",
+      "Logos and banners ready to use",
+      "Free to join"
+    ],
+    "next": "What happens next: we review every application by hand, then call you to walk through the program and send your link.",
+    "back": "About the affiliate program"
+  },
+  "partnerApply": {
+    "seo": {
+      "title": "Become a Partner",
+      "description": "Apply to the Hyper partner program."
+    },
+    "eyebrow": "Partner program",
+    "title": "Become a Hyper partner",
+    "lead": "Sell Hyper to your clients and set up voice agents for them, with our team behind you.",
+    "bullets": [
+      "Revenue share for as long as your clients stay",
+      "A free demo account for your team",
+      "Onboarding, training and priority support",
+      "Lead protection on the deals you bring"
+    ],
+    "next": "What happens next: we review your application and reach out to set up an intro call.",
+    "back": "About the partner program"
+  },
+  "form": {
+    "fullName": "Full name",
+    "email": "Email",
+    "workEmail": "Work email",
+    "phone": "Phone number",
+    "affiliatePhoneHint": "We'll call you on this number. Include the country code.",
+    "partnerPhoneHint": "Include the country code.",
+    "phonePlaceholder": "+1 415 555 0123",
+    "company": "Company",
+    "affiliateWebsite": "Website or main profile",
+    "affiliateWebsiteHint": "Your site, YouTube channel, LinkedIn or wherever people follow you.",
+    "affiliateWebsitePlaceholder": "yoursite.com",
+    "partnerWebsite": "Company website",
+    "partnerWebsitePlaceholder": "yourcompany.com",
+    "channelsLabel": "Where will you share Hyper?",
+    "channels": {
+      "youtube": "YouTube",
+      "blog": "Blog or website",
+      "newsletter": "Newsletter",
+      "social": "Social media",
+      "podcast": "Podcast",
+      "community": "Online community",
+      "network": "My clients or network"
+    },
+    "partnerTypeLabel": "Type of company",
+    "partnerTypes": {
+      "agency": "Agency",
+      "consultancy": "Consultancy",
+      "call-center": "Call center (BPO)",
+      "reseller": "Reseller",
+      "integrator": "System integrator",
+      "other": "Other"
+    },
+    "notes": "Tell us briefly about your clients",
+    "notesPlaceholder": "Who you work with and what you set up for them",
+    "submit": "Submit application",
+    "consent": "By applying, you agree that Hyper may contact you by phone and email about your application.",
+    "successTitle": "Application received",
+    "affiliateSuccess": "Thank you. We review every application by hand. If it's a good fit, we'll call you to get you set up with your affiliate link.",
+    "affiliateSuccessPhone": "Thank you. We review every application by hand. If it's a good fit, we'll call you on {phone} to get you set up with your affiliate link.",
+    "partnerSuccess": "Thank you. We'll review your application and get in touch to set up an intro call."
+  },
+  "fields": {
+    "optional": "Optional",
+    "chooseOne": "Choose one",
+    "sending": "Sending...",
+    "honeypot": "Leave this field empty"
+  },
+  "errors": {
+    "required": "This field is required.",
+    "tooLong": "Please keep this under {max} characters.",
+    "phone": "Please enter a phone number we can call, including the country code.",
+    "website": "Please enter a website or profile link, like yoursite.com.",
+    "email": "Please enter a valid email address.",
+    "choice": "Please choose an option.",
+    "atLeastOne": "Please choose at least one.",
+    "invalid": "Please check the highlighted fields.",
+    "sendFailed": "Something went wrong sending your application. Please email us at {email} instead and we'll take it from there."
+  }
+}

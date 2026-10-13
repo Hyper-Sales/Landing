@@ -1,0 +1,84 @@
+{
+  "seoTitle": "{company} customer story",
+  "intro": "Matenix designs smart EV charging stations and the platform that manages them, for homes, apartment buildings and businesses across Israel. This is how one voice agent grew into the way the company talks to its customers.",
+  "badge": "Every lead called within seconds",
+  "quotes": {
+    "challenge": "Demand was growing faster than we could hire. Leads came in all day, and some waited days before anyone called them. For someone who just bought an electric car and wants to charge at home, that's a long time to wait for an answer.",
+    "leads": "We started with one job: call every new lead and qualify them. A customer leaves their details, and seconds later they're talking to the agent. My salespeople now spend their day with people who are ready to buy.",
+    "website": "Once we saw how it handled customers on the phone, we put it on our website. Customers ask which charger fits their home or their building and how installation works, and they can complete the order right there, without anyone from our team.",
+    "company": "Hyper isn't a project we're trying anymore. It's how we talk to our customers, from sales to support, on the phone and on our website.",
+    "closing": "If your leads are waiting, you're losing them. With Hyper, ours never wait."
+  },
+  "stats": [
+    { "value": "Seconds", "label": "to reach a new lead, down from days" },
+    { "value": "Every lead", "label": "gets a call, however many come in" },
+    { "value": "Zero", "label": "people needed to complete a website sale" }
+  ],
+  "facts": [
+    { "label": "Company", "value": "Matenix, smart EV charging stations" },
+    { "label": "Headquarters", "value": "Israel" },
+    {
+      "label": "Uses Hyper for",
+      "value": "Lead qualification, sales and customer support"
+    },
+    { "label": "Channels", "value": "Phone and website widget" }
+  ],
+  "chat": {
+    "lines": [
+      "We have a shared parking lot in our building. Which charger do we need?",
+      "For a building, our smart chargers balance power between residents' cars, and each resident pays only for what they use.",
+      "Who takes care of installation?",
+      "Our team installs across Israel. I can place the order now and book the site visit.",
+      "Let's do it."
+    ],
+    "actions": [
+      "Questions answered from Matenix's product information",
+      "Order placed on the website",
+      "No one from the team needed"
+    ]
+  },
+  "chapters": [
+    {
+      "title": "More leads than the team could call",
+      "body": "Demand for Matenix's chargers was growing faster than its sales team. Leads from homeowners, building committees and businesses outpaced a team of 15 salespeople, and new leads could wait days for a first call."
+    },
+    {
+      "title": "A call in seconds, not days",
+      "body": "Matenix started with lead qualification. A Hyper agent calls each new lead seconds after they leave their details, qualifies them and passes the ready buyers to sales."
+    },
+    {
+      "title": "An agent that closes the sale",
+      "body": "With the phone working, Matenix moved the agent onto its website as an embedded widget, where it answers buyers' questions and helps them order. A customer can go from first question to completed order with no human in the loop."
+    },
+    {
+      "title": "One platform for the whole company",
+      "body": "Today Matenix runs virtually every customer conversation on Hyper, across use cases and channels."
+    }
+  ],
+  "rollout": [
+    {
+      "title": "Qualify every lead",
+      "body": "An agent calls each new lead seconds after they leave their details, and passes qualified buyers to sales.",
+      "useCases": ["Lead qualification"]
+    },
+    {
+      "title": "Sell on the website",
+      "body": "The agent moves into the website, answers buyers' questions and helps them order directly.",
+      "useCases": ["Sales"]
+    },
+    {
+      "title": "Run across the company",
+      "body": "Hyper handles customer conversations from sales to support, on the phone and on the website.",
+      "useCases": ["Sales", "Customer support"]
+    }
+  ],
+  "grew": {
+    "eyebrow": "How it grew",
+    "title": "From one agent to the whole company"
+  },
+  "build": "Build an agent like Matenix's",
+  "cta": {
+    "title": "Start where Matenix did",
+    "body": "An agent that calls every new lead within seconds and qualifies them. Live in under an hour."
+  }
+}

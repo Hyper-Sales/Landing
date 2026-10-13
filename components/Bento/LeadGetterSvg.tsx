@@ -8,6 +8,7 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 
@@ -144,6 +145,7 @@ const OutputCard = ({
 );
 
 export const LeadGetterSvg = (props: React.SVGProps<SVGSVGElement>) => {
+  const t = useTranslations("Home.features.diagrams");
   const [ref, isIntersecting] = useIntersectionObserver({
     threshold: 0.2,
     rootMargin: "0px",
@@ -151,6 +153,9 @@ export const LeadGetterSvg = (props: React.SVGProps<SVGSVGElement>) => {
 
   return (
     <svg
+      // A drawing: the same layout, and labels anchored the same way, in
+      // every language.
+      direction="ltr"
       ref={ref as React.RefObject<SVGSVGElement>}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 1000 1650"
@@ -159,7 +164,7 @@ export const LeadGetterSvg = (props: React.SVGProps<SVGSVGElement>) => {
       role="img"
       {...props}
     >
-      <title>Lead Getter Workflow Visualization</title>
+      <title>{t("leadGetter")}</title>
       {/* ── Reusable definitions ── */}
       <defs>
         <filter id="box-shadow" x="-10%" y="-10%" width="120%" height="120%">
@@ -355,7 +360,7 @@ export const LeadGetterSvg = (props: React.SVGProps<SVGSVGElement>) => {
       <OutputCard
         x={60}
         y={1300}
-        title="Support"
+        title={t("support")}
         icon={
           <foreignObject x={-15} y={-14} width={28} height={28}>
             <MessageCircle size={28} color="#3b82f6" strokeWidth={2} />
@@ -366,7 +371,7 @@ export const LeadGetterSvg = (props: React.SVGProps<SVGSVGElement>) => {
       <OutputCard
         x={650}
         y={1300}
-        title="Book Meeting"
+        title={t("bookMeeting")}
         icon={
           <foreignObject x={-15} y={-14} width={28} height={28}>
             <CalendarDays size={28} color="#22c55e" strokeWidth={2} />
@@ -377,7 +382,7 @@ export const LeadGetterSvg = (props: React.SVGProps<SVGSVGElement>) => {
       <OutputCard
         x={360}
         y={1460}
-        title="Sales"
+        title={t("sales")}
         icon={
           <foreignObject x={-15} y={-14} width={28} height={28}>
             <HandshakeIcon size={28} color="#f59e0b" strokeWidth={2} />

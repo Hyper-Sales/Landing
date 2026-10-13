@@ -1,4 +1,5 @@
 import { REGEXP_ONLY_DIGITS } from "input-otp";
+import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import z from "zod";
@@ -25,6 +26,7 @@ export function useVerification({
   onSuccess: () => void | Promise<void>;
   codeLength?: number;
 }) {
+  const t = useTranslations("LiveDemo.verification");
   const [verificationCode, setVerificationCode] = useState<string>();
   const [verificationStatus, setVerificationStatus] =
     useState<z.infer<typeof VerificationStatus>>();
@@ -49,11 +51,11 @@ export function useVerification({
 
   const onSendVerification = useCallback(async () => {
     if (!phoneNumber) {
-      toast.error("Please enter a phone number");
+      toast.error(t("noPhone"));
       return;
     }
     if (resendCooldown > 0) {
-      toast.error(`Please wait ${resendCooldown} seconds before resending`);
+      toast.error(t("wait", { seconds: resendCooldown }));
       return;
     }
     try {
@@ -62,17 +64,17 @@ export function useVerification({
         setVerificationStatus(status);
         setResendCooldown(RESEND_COOLDOWN_SECONDS);
       } else if (status !== "approved") {
-        toast.error("Failed to send verification code");
+        toast.error(t("sendFailed"));
       }
     } catch (error) {
-      toast.error("Failed to send verification code");
+      toast.error(t("sendFailed"));
       console.error(error);
     }
-  }, [phoneNumber, resendCooldown]);
+  }, [phoneNumber, resendCooldown, t]);
 
   const onCheckVerification = useCallback(async () => {
     if (!phoneNumber || !verificationCode) {
-      toast.error("Please enter a phone number and verification code");
+      toast.error(t("noCode"));
       return;
     }
     try {
@@ -88,45 +90,35 @@ export function useVerification({
           await onSuccess();
         } catch (error) {
           console.error("Error in onSuccess callback:", error);
-          toast.error("An error occurred after verification.");
+          toast.error(t("afterError"));
         }
       }
     } catch (error) {
       console.error(error);
       setVerificationStatus("failed");
     }
-  }, [phoneNumber, verificationCode, onSuccess]);
+  }, [phoneNumber, verificationCode, onSuccess, t]);
 
   const verificationStatusText = useMemo(() => {
     switch (verificationStatus) {
       case "pending":
-        return <p>Verify your phone number.</p>;
+        return <p>{t("pending")}</p>;
       case "failed":
-        return (
-          <p className="text-red-700">Verification failed. Please try again.</p>
-        );
+        return <p className="text-red-700">{t("failed")}</p>;
       case "max_attempts_reached":
-        return (
-          <p className="text-red-700">
-            Maximum attempts reached. Please try again later.
-          </p>
-        );
+        return <p className="text-red-700">{t("maxAttempts")}</p>;
       case "expired":
-        return (
-          <p className="text-red-700">
-            Verification expired. Please try again.
-          </p>
-        );
+        return <p className="text-red-700">{t("expired")}</p>;
       case "deleted":
-        return <p className="text-red-700">Verification deleted.</p>;
+        return <p className="text-red-700">{t("deleted")}</p>;
       case "canceled":
-        return <p className="text-red-700">Verification cancelled.</p>;
+        return <p className="text-red-700">{t("canceled")}</p>;
       case "approved":
-        return <p className="text-green-700">Verification successful.</p>;
+        return <p className="text-green-700">{t("approved")}</p>;
       default:
         return "";
     }
-  }, [verificationStatus]);
+  }, [verificationStatus, t]);
 
   const verificationCodeComponent = useMemo(
     () => (
@@ -136,7 +128,9 @@ export function useVerification({
           className={`text-sm opacity-75 ${resendCooldown > 0 ? "cursor-not-allowed" : "cursor-pointer"}`}
           disabled={resendCooldown > 0}
         >
-          {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : "Resend code"}
+          {resendCooldown > 0
+            ? t("resendIn", { seconds: resendCooldown })
+            : t("resend")}
         </button>
         <InputOTP
           className="w-full"
@@ -153,7 +147,7 @@ export function useVerification({
         <div className="text-center text-sm">{verificationStatusText}</div>
       </div>
     ),
-    [verificationStatusText, codeLength, resendCooldown, onSendVerification],
+    [verificationStatusText, codeLength, resendCooldown, onSendVerification, t],
   );
 
   return {

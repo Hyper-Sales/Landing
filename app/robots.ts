@@ -1,4 +1,4 @@
-import { clientEnv } from "@/lib/env";
+import { SITE_URL } from "@/lib/seo";
 
 import type { MetadataRoute } from "next";
 
@@ -7,7 +7,10 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      // The API and the development-only pages have nothing to rank.
+      disallow: ["/api/", "/dev/"],
     },
-    sitemap: `${clientEnv.NEXT_PUBLIC_URL}/sitemap.xml`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

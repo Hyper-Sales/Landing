@@ -15,6 +15,18 @@
   --font-untitled-serif: var(--font-untitled-serif);
   --font-raleway: var(--font-raleway);
   --font-roboto: "Roboto", sans-serif;
+  /* Brand and editorial tokens, defined in the editorial section below */
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-panel: var(--brand-panel);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-sky: var(--brand-sky);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-prose-body: var(--prose-body);
+  --color-prose-muted: var(--prose-muted);
+  --color-prose-rule: var(--prose-rule);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -148,9 +160,44 @@ body {
   }
 }
 
+/* The live demo's agent name, when a /solutions tab switches agents. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes shimmer {
   100% {
     transform: translateX(100%);
+  }
+}
+
+/* The website widget's "How it works" layers (WidgetLayers), after
+   livekit.com: outlines drift from the lit layer to the next one in (back
+   to the front on the last step), the agent's voice bars move, and the
+   active step's text rises in. */
+@keyframes layer-echo {
+  to {
+    transform: translateX(45px) translateY(-60px);
+    opacity: 0;
+  }
+}
+@keyframes layer-echo-back {
+  to {
+    transform: translateX(-45px) translateY(60px);
+    opacity: 0;
+  }
+}
+@keyframes layer-voice {
+  50% {
+    transform: scaleY(0.35);
+  }
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
   }
 }
 
@@ -230,4 +277,547 @@ body {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Editorial pages: blog, careers, press, affiliates, partners
+   (app/(editorial)). Ported from the standalone blog.
+
+   The landing site hardcodes its brand colors as hex literals; these
+   are the same colors as tokens. Use them, not raw hex, on editorial
+   pages.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* Brand */
+  --brand-navy: #262262; /* logo chip */
+  --brand-deep: #0d3897; /* footer / dark sections */
+  --brand-panel: #1937a0; /* mid panel */
+  --brand-blue: #1447e6; /* primary CTA (= tailwind blue-700) */
+  --brand-blue-hover: #155dfc; /* blue-600 */
+  --brand-sky: #40a9ff; /* light accent */
+
+  /* Ground */
+  --surface: #fafafa;
+  --surface-alt: #f5f5f5;
+  --surface-sunken: #f8f8f8;
+
+  /* Prose */
+  --prose-body: #282828;
+  --prose-muted: #6b6b73;
+  --prose-rule: #e6e6ea;
+
+  /* Editorial measure: 660px of text */
+  --measure: 43.5rem; /* 696px incl. padding */
+  --measure-wide: 54rem; /* figures that break out of the column */
+}
+
+/* The shared tokens take the values the editorial pages were designed
+   with, inside those pages only. Landing pages keep the shadcn values. */
+.editorial {
+  --background: #ffffff;
+  --foreground: #101014;
+  --border: #e8e8ec;
+  --ring: var(--brand-blue);
+}
+
+.editorial ::selection {
+  background: color-mix(in srgb, var(--brand-blue) 18%, transparent);
+}
+
+@layer utilities {
+  /* The article column. */
+  .measure {
+    max-width: var(--measure);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  .measure-wide {
+    max-width: var(--measure-wide);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  .shadow-card {
+    box-shadow: rgba(89, 89, 89, 0.04) 0px 4.8vw 8.533vw 0px;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Scroll reveal
+
+   Server HTML renders data-reveal="" — which matches nothing here, so
+   content is visible by default. The hook opts an element into the
+   hidden state only once scripts are running, and only for elements
+   still below the fold. Nothing a reader needs is ever gated on an
+   animation completing.
+   ───────────────────────────────────────────────────────────── */
+
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s cubic-bezier(0.5, 1, 0.89, 1),
+    transform 0.5s cubic-bezier(0.5, 1, 0.89, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
+  [data-reveal="shown"] {
+    transition: none;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Article prose
+   Sans chrome, serif body — 660px column, 17px/1.6.
+   ───────────────────────────────────────────────────────────── */
+
+.prose {
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.65;
+  color: var(--prose-body);
+}
+
+.prose > * + * {
+  margin-top: 1.35em;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--font-google-sans), system-ui, sans-serif;
+  color: var(--foreground);
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  scroll-margin-top: 7rem;
+}
+
+.prose h2 {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin-top: 2.75em;
+}
+
+.prose h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  margin-top: 2.2em;
+}
+
+.prose h4 {
+  font-size: 1.0625rem;
+  margin-top: 2em;
+}
+
+/* Heading anchors, revealed on hover — rehype-autolink-headings
+   wraps the heading text in this link. */
+.prose .heading-anchor {
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+}
+
+.prose .heading-anchor::before {
+  content: "#";
+  position: absolute;
+  inset-inline-start: -1.1em;
+  color: var(--brand-blue);
+  opacity: 0;
+  transition: opacity 0.15s;
+  font-family: var(--font-google-sans), sans-serif;
+}
+
+.prose .heading-anchor:hover::before {
+  opacity: 0.6;
+}
+
+.prose a:not(.heading-anchor) {
+  color: var(--brand-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--brand-blue) 35%, transparent);
+}
+
+.prose a:not(.heading-anchor):hover {
+  text-decoration-color: var(--brand-blue);
+}
+
+.prose strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.prose ul,
+.prose ol {
+  padding-inline-start: 1.4em;
+}
+
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li + li {
+  margin-top: 0.45em;
+}
+
+.prose li::marker {
+  color: var(--prose-muted);
+}
+
+.prose blockquote {
+  border-inline-start: 2px solid var(--brand-blue);
+  padding-inline-start: 1.2em;
+  color: var(--prose-muted);
+  font-style: italic;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--prose-rule);
+  margin-block: 2.75em;
+}
+
+.prose code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.875em;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.1em 0.34em;
+}
+
+.prose pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+.prose img {
+  border-radius: 0.75rem;
+}
+
+/* Figures break the measure slightly wider than the text. */
+.prose figure {
+  margin-top: 2.5em;
+  margin-bottom: 2.5em;
+}
+
+/* Shiki: rehype-pretty-code emits both themes; we only ship light. */
+.prose pre {
+  background: var(--surface-sunken) !important;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.prose pre [data-line] {
+  padding-inline: 0;
+}
+
+.prose [data-highlighted-line] {
+  background: color-mix(in srgb, var(--brand-blue) 8%, transparent);
+  box-shadow: inset 2px 0 0 var(--brand-blue);
+}
+
+/* Figure auto-numbering — insert a figure anywhere and the rest renumber. */
+.prose {
+  counter-reset: figure;
+}
+
+.figure-caption::before {
+  counter-increment: figure;
+  content: "Figure " counter(figure) ". ";
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.prose .not-prose {
+  font-family: var(--font-google-sans), system-ui, sans-serif;
+}
+
+/* A figure that breaks out past the text column, centred on it.
+   Used for diagrams and charts that need the extra width to stay
+   legible; never wider than the viewport. */
+.figure-wide {
+  width: min(var(--measure-wide), 100vw - 2.5rem);
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+/* A dropdown still showing its "Choose one" prompt reads as empty, like
+   the grey example text in the other fields, rather than as an answer. */
+.editorial select:has(option[value=""]:checked) {
+  color: var(--prose-muted);
+}
+
+.editorial select option {
+  color: var(--foreground);
+}
+
+/* Heebo for Hebrew (/he), the files Google Fonts serves (OFL, see
+   public/fonts/heebo/OFL.txt), self-hosted so site-document.tsx can
+   preload the Hebrew and Latin ones on Hebrew pages only. English pages
+   never use the family, so they never download it. The fallback metrics
+   are the ones next/font computed for it. A new file needs a new name:
+   they are cached for a year (next.config.ts). */
+@font-face {
+  font-family: "Heebo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/heebo/heebo-hebrew-86c8c589.woff2") format("woff2");
+  unicode-range: U+307-308, U+590-5FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
+@font-face {
+  font-family: "Heebo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/heebo/heebo-math-26f1faa7.woff2") format("woff2");
+  unicode-range:
+    U+302-303, U+305, U+307-308, U+310, U+312, U+315, U+31A, U+326-327, U+32C,
+    U+32F-330, U+332-333, U+338, U+33A, U+346, U+34D, U+391-3A1, U+3A3-3A9,
+    U+3B1-3C9, U+3D1, U+3D5-3D6, U+3F0-3F1, U+3F4-3F5, U+2016-2017, U+2034-2038,
+    U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071,
+    U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115,
+    U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5,
+    U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310,
+    U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0,
+    U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA,
+    U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11,
+    U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE??;
+}
+
+@font-face {
+  font-family: "Heebo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/heebo/heebo-symbols-12a3b720.woff2") format("woff2");
+  unicode-range:
+    U+1-C, U+E-1F, U+7F-9F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190,
+    U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299,
+    U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+28??,
+    U+2921-2922, U+2981, U+29BF, U+29EB, U+2B??, U+4DC0-4DFF, U+FFF9-FFFB,
+    U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB,
+    U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F0??, U+1F100-1F1AE,
+    U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C,
+    U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8,
+    U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0,
+    U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426,
+    U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453,
+    U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF,
+    U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED,
+    U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D,
+    U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F,
+    U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2,
+    U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA,
+    U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859,
+    U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8,
+    U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F,
+    U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB,
+    U+1FAEF-1FAFA, U+1FB??;
+}
+
+@font-face {
+  font-family: "Heebo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/heebo/heebo-latin-ext-3d5a5663.woff2") format("woff2");
+  unicode-range:
+    U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Heebo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/heebo/heebo-latin-1c9ef42b.woff2") format("woff2");
+  unicode-range:
+    U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Heebo Fallback";
+  src: local("Arial");
+  ascent-override: 104.9%;
+  descent-override: 42.14%;
+  line-gap-override: 0%;
+  size-adjust: 99.89%;
+}
+
+/* Until Heebo arrives, Hebrew letters are drawn in Arial (Arial Hebrew on
+   Apple devices) scaled to Heebo's width at each weight, so lines and
+   buttons wrap the same before and after: Heebo's Hebrew is 3-9% wider.
+   Measured over every Hebrew message; vertical metrics match the Latin
+   stand-in's. */
+@font-face {
+  font-family: "Heebo Fallback Hebrew";
+  font-weight: 100 449;
+  src: local("Arial Hebrew"), local("ArialHebrew"), local("Arial");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+  ascent-override: 99.53%;
+  descent-override: 39.98%;
+  line-gap-override: 0%;
+  size-adjust: 105.28%;
+}
+
+@font-face {
+  font-family: "Heebo Fallback Hebrew";
+  font-weight: 450 549;
+  src: local("Arial Hebrew"), local("ArialHebrew"), local("Arial");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+  ascent-override: 98.02%;
+  descent-override: 39.38%;
+  line-gap-override: 0%;
+  size-adjust: 106.9%;
+}
+
+@font-face {
+  font-family: "Heebo Fallback Hebrew";
+  font-weight: 550 649;
+  src:
+    local("Arial Hebrew Bold"), local("ArialHebrew-Bold"), local("Arial Bold"),
+    local("Arial-BoldMT");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+  ascent-override: 100.96%;
+  descent-override: 40.56%;
+  line-gap-override: 0%;
+  size-adjust: 103.79%;
+}
+
+@font-face {
+  font-family: "Heebo Fallback Hebrew";
+  font-weight: 650 749;
+  src:
+    local("Arial Hebrew Bold"), local("ArialHebrew-Bold"), local("Arial Bold"),
+    local("Arial-BoldMT");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+  ascent-override: 99.35%;
+  descent-override: 39.91%;
+  line-gap-override: 0%;
+  size-adjust: 105.47%;
+}
+
+@font-face {
+  font-family: "Heebo Fallback Hebrew";
+  font-weight: 750 900;
+  src:
+    local("Arial Hebrew Bold"), local("ArialHebrew-Bold"), local("Arial Bold"),
+    local("Arial-BoldMT");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+  ascent-override: 97.76%;
+  descent-override: 39.27%;
+  line-gap-override: 0%;
+  size-adjust: 107.19%;
+}
+
+html[lang="he"] {
+  --font-heebo: "Heebo", "Heebo Fallback Hebrew", "Heebo Fallback";
+}
+
+/* Hebrew (/he): every typeface becomes Heebo. Code keeps the mono font. */
+html[lang="he"] body {
+  --font-google-sans: var(--font-heebo);
+  --font-roboto: var(--font-heebo);
+  --font-inter: var(--font-heebo);
+  --font-untitled-sans: var(--font-heebo);
+  --font-untitled-serif: var(--font-heebo);
+  --font-denton: var(--font-heebo);
+  font-family: var(--font-heebo), sans-serif;
+}
+
+html[lang="he"] .editorial {
+  --font-source-serif: var(--font-heebo);
+}
+
+/* `font-roboto` names the family itself rather than its variable. */
+html[lang="he"] .font-roboto {
+  font-family: var(--font-heebo), sans-serif;
+}
+
+html[lang="he"] .figure-caption::before {
+  content: "איור " counter(figure) ". ";
+}
+
+/* Centred past the text column from the other side. */
+html[dir="rtl"] .figure-wide {
+  margin-left: 0;
+  margin-right: 50%;
+  transform: translateX(50%);
+}
+
+/* Right to left, arrows and chevrons point the way the text reads (logos,
+   media controls and other icons keep their drawing). The mirror goes
+   before any hover nudge, so the nudge moves the same way. Rotated ones
+   point up or down, which stays the same. */
+[dir="rtl"]
+  :is(
+    .lucide-arrow-right,
+    .lucide-arrow-left,
+    .lucide-arrow-up-right,
+    .lucide-chevron-right,
+    .lucide-chevron-left,
+    .lucide-move-right
+  ):not([class*="rotate-"]) {
+  translate: none;
+  transform: scaleX(-1)
+    translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0));
+}
+
+/* Hebrew text avoids a lone last word everywhere (it inherits), and
+   headings and buttons, such as FAQ questions, split into even lines.
+   Only the wrap style is set, never the mode, so nowrap text stays on one
+   line (headings with hand-set nowrap groups keep their own breaks). */
+html[lang="he"] body {
+  text-wrap-style: pretty;
+}
+
+html[lang="he"] :is(h1, h2, h3):not(:has(.whitespace-nowrap)) {
+  text-wrap: balance;
+}
+
+html[lang="he"] button {
+  text-wrap-style: balance;
+}
+
+/* Small all-caps labels are letter-spaced in English; Hebrew has no
+   capitals and reads badly spaced out. */
+html[lang="he"] .uppercase {
+  letter-spacing: normal;
+}
+
+/* Code reads left to right in every language. */
+html[dir="rtl"] :is(pre, code, kbd, samp) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] pre {
+  text-align: left;
 }

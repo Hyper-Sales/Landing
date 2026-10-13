@@ -1,0 +1,170 @@
+---
+title: "מחברים יומן כדי שהסוכן יוכל לקבוע פגישות"
+description: "החצי השני של המדריך של עשר הדקות: איך נותנים לסוכן הרשאת כתיבה, ושלושת הכשלים שמופיעים ברגע שיש לו אותה."
+date: 2026-08-26
+category: tutorials
+authors:
+  - name: Yam Kisluk
+    affiliation: Hyper
+---
+
+[המדריך הראשון](/he/blog/build-your-first-voice-agent) הסתיים בסוכן שיודע לענות על
+שאלות. המדריך הזה נותן לו הרשאת כתיבה, ושם נמצאים רוב הערך וכל הכשלים המעניינים.
+
+<Callout type="note" title="דרישה מוקדמת">
+  סוכן שכבר עונה לשיחות. אם עוד לא בניתם כזה, התחילו מהמדריך הראשון. המדריך הזה
+  ממשיך מסוכן שכבר באוויר.
+</Callout>
+
+## איך נראית קביעת פגישה
+
+[קביעת פגישה](/he/use-cases/appointment-booking) היא לא פעולה אחת. היא קריאה, החלטה וכתיבה, וכל אחת מהן יכולה להיכשל
+בדרך אחרת.
+
+<Figure
+  id="fig:booking-path"
+  wide
+  caption="המסלול של קביעת פגישה. הקריאה והכתיבה הן שתי קריאות נפרדות לאינטגרציה; שלב האישור ביניהן קיים כדי שהמתקשר ישמע את המועד לפני שהוא נתפס, ולא אחרי."
+>
+  <FlowDiagram
+    description="תרשים זרימה של קביעת פגישה. הסוכן מברר מה המתקשר רוצה, קורא את הזמינות מהיומן, מציע מועדים, מחכה לאישור, ואז כותב את האירוע ושולח אישור. ענף מקווקו חוזר מהאישור להצעת מועדים כשהמתקשר מסרב."
+    nodes={[
+      { id: "intent", label: "בירור הבקשה", sublabel: "שירות, דחיפות", col: 0, row: 1 },
+      { id: "read", label: "קריאת זמינות", sublabel: "Calendar API", col: 1, row: 1 },
+      { id: "offer", label: "הצעת מועדים", col: 2, row: 1, accent: true },
+      { id: "write", label: "כתיבת אירוע", sublabel: "Calendar API", col: 3, row: 0 },
+      { id: "retry", label: "הצעה חוזרת", col: 3, row: 2, ghost: true },
+      { id: "confirm", label: "שליחת אישור", sublabel: "SMS", col: 4, row: 0 },
+    ]}
+    edges={[
+      { from: "intent", to: "read" },
+      { from: "read", to: "offer" },
+      { from: "offer", to: "write", label: "אושר" },
+      { from: "offer", to: "retry", dashed: true, label: "נדחה" },
+      { from: "retry", to: "offer", dashed: true },
+      { from: "write", to: "confirm" },
+    ]}
+  />
+</Figure>
+
+## 1. מחברים את היומן
+
+תחת **Integrations**, חברו את Google Calendar או Outlook ותנו הרשאת כתיבה. חיבור עם
+הרשאת קריאה בלבד יתחבר בלי בעיה ואז ייכשל בשקט בשלב האחרון. זו טעות ההגדרה הנפוצה
+ביותר.
+
+<Callout type="warning" title="תנו הרשאת כתיבה, לא קריאה">
+  חיבור לקריאה בלבד יוצר סוכן שאומר למתקשרים בביטחון מלא שהתור שלהם נקבע, ולא קובע
+  כלום. בדקו את ההרשאה בכרטיס האינטגרציה לפני שיחת הבדיקה הראשונה.
+</Callout>
+
+## 2. נותנים לסוכן את הכלי
+
+כלים מוגדרים לכל סוכן בנפרד. התיאור חשוב יותר מהסכמה, כי זה מה שהמודל קורא כשהוא מחליט
+אם להפעיל את הכלי.
+
+```ts
+await hyper.agents.update("agent_ada_01", {
+  tools: [
+    {
+      name: "book_appointment",
+      // Written for the model, not for a developer. State when NOT to
+      // call it; that is what stops speculative bookings.
+      description:
+        "Book a confirmed appointment. Only call after the caller has " +
+        "explicitly agreed to a specific date and time you offered. " +
+        "Never call this to check availability.",
+      parameters: {
+        type: "object",
+        required: ["startsAt", "service", "callerName"],
+        properties: {
+          startsAt: { type: "string", description: "ISO 8601, with timezone" },
+          service: { type: "string", enum: ["cleaning", "consult", "followup"] },
+          callerName: { type: "string" },
+        },
+      },
+    },
+  ],
+});
+```
+
+ה-`enum` על `service` עושה עבודה אמיתית. בלעדיו המודל ממציא שמות שירות שהיומן שלכם לא
+מכיר, והכתיבה נכשלת אחרי שכבר אמרו למתקשר שהיא הצליחה.
+
+## 3. מה משתבש
+
+שלושה כשלים אחראים כמעט לכל קביעה שגויה שאנחנו רואים. שלושתם נראים בתצוגת התמלול כבר
+בחמישים השיחות הראשונות.
+
+### קביעה לפני הסכמה
+
+<Figure caption="הסוכן מתייחס לשאלה על זמינות כאל הסכמה. המתקשר לא הסכים לשום דבר, ועכשיו יש לו תור שהוא לא ביקש.">
+  <Transcript
+    turns={[
+      { t: "0:22", speaker: "caller", text: "יש לכם משהו ביום שלישי אחר הצהריים?" },
+      { t: "0:25", speaker: "agent", text: "כן, יש לי 14:00 ו-16:30 ביום שלישי." },
+      { t: "0:29", speaker: "caller", text: "הממ. ומה עם רביעי?" },
+      { t: "0:32", speaker: "system", text: "book_appointment(startsAt: 2026-09-08T14:00)", flag: true, note: "הכלי הופעל על המועד הקודם. המתקשר עוד השווה בין אפשרויות." },
+      { t: "0:34", speaker: "agent", text: "קבעתי לך ליום שלישי ב-14:00." },
+    ]}
+  />
+</Figure>
+
+התיקון הוא בתיאור הכלי, לא בפרומפט: המשפט "only call after the caller has explicitly
+agreed" הוא מה שמונע את זה.
+
+### סטיית אזור זמן
+
+המודל ישמח להוציא שעה מקומית בלי היסט, והיומן יפרש אותה לפי אזור הזמן של השרת.
+
+<ComparisonPanels
+  mono
+  panels={[
+    {
+      label: "סוטה",
+      tone: "bad",
+      body: '"startsAt": "2026-09-08T14:00"',
+      footnote: "מתפרש כ-UTC. מתקשר מפורטלנד מקבל 7 בבוקר.",
+    },
+    {
+      label: "נכון",
+      tone: "good",
+      body: '"startsAt": "2026-09-08T14:00:00-07:00"',
+      footnote: "ההיסט מצוין במפורש.",
+    },
+  ]}
+  note="כתבו את הפורמט הנדרש בתיאור הפרמטר, והגדירו את אזור הזמן של סביבת העבודה תחת Settings. אחד מהשניים לבד לא מספיק."
+/>
+
+### קביעה כפולה
+
+שני מתקשרים שהוצע להם אותו מועד בהפרש של שניות מסכימים שניהם. הקריאה הייתה נכונה לכל
+אחד מהם, אבל כבר לא עדכנית כשמישהו מהם כתב.
+
+<Callout type="tip" title="תיקון זול">
+  הפעילו את **hold on offer** בהגדרות האינטגרציה. הוא שומר את המועד זמנית ברגע שהוא
+  נאמר בקול, ומשחרר אותו אחרי תשעים שניות אם המתקשר לא אישר. זה עולה מעט זמינות
+  ומעלים את כל סוג הבאגים הזה.
+</Callout>
+
+## 4. בודקים מקצה לקצה
+
+התקשרו לסוכן, קבעו משהו, ואז בדקו שלושה מקומות: האירוע קיים ביומן, ה-SMS עם האישור
+הגיע, ותמלול השיחה מראה את תוצאת הכלי ולא שגיאה.
+
+<CompareTable
+  columns={[
+    { key: "check", label: "בדיקה" },
+    { key: "where", label: "איפה" },
+    { key: "fail", label: "אם נכשל" },
+  ]}
+  rows={[
+    { check: "האירוע קיים", where: "היומן שלכם", fail: "ההרשאה היא לקריאה בלבד", _highlight: true },
+    { check: "השעה נכונה", where: "פרטי האירוע", fail: "חסר היסט של אזור זמן" },
+    { check: "האישור נשלח", where: "Call center → Messages", fail: "לסוכן אין מספר SMS" },
+    { check: "הכלי הצליח", where: "Transcript → Tool calls", fail: "אי-התאמה בסכמה, בדרך כלל ב-enum של השירות" },
+  ]}
+/>
+
+כשכל הארבע עוברות, הפעילו את **hold on offer** ועלו לאוויר. המדריך הבא מסביר איך
+מעבירים שיחה לבן אדם בלי לאבד את ההקשר.

@@ -1,0 +1,55 @@
+{
+  "agents": {
+    "avi": {
+      "name": "Avi",
+      "bio": "Avi follows up with new leads, learns what they need, and books a meeting with your sales team when it's a fit.",
+      "style": ["Confident", "Curious", "Persuasive"]
+    },
+    "mika": {
+      "name": "Mika",
+      "bio": "Mika asks each lead a few short questions about need, budget and timing, and passes the qualified ones straight to your team.",
+      "style": ["Friendly", "Focused", "Clear"]
+    },
+    "jasmin": {
+      "name": "Jasmin",
+      "bio": "Jasmin answers every call, finds out what the caller needs, and puts them through to the right person.",
+      "style": ["Warm", "Calm", "Organized"]
+    },
+    "yoni": {
+      "name": "Yoni",
+      "bio": "Yoni helps customers with orders and common questions, and hands the call to a person when it needs a human.",
+      "style": ["Patient", "Reassuring", "Precise"]
+    },
+    "robert": {
+      "name": "Robert",
+      "bio": "Robert books, moves and cancels appointments, and reads the details back so nothing is missed.",
+      "style": ["Efficient", "Polite", "Reliable"]
+    }
+  },
+  "languages": {
+    "english": "English",
+    "spanish": "Spanish",
+    "hebrew": "Hebrew",
+    "arabic": "Arabic",
+    "french": "French",
+    "german": "German",
+    "portuguese": "Portuguese",
+    "italian": "Italian",
+    "russian": "Russian",
+    "dutch": "Dutch",
+    "polish": "Polish",
+    "turkish": "Turkish",
+    "hindi": "Hindi",
+    "japanese": "Japanese",
+    "korean": "Korean",
+    "mandarin": "Mandarin"
+  },
+  "voices": {
+    "female": "Female",
+    "male": "Male"
+  },
+  "modes": {
+    "realtime": "Realtime",
+    "pipeline": "Pipeline"
+  }
+}

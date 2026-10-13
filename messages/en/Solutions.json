@@ -1,0 +1,86 @@
+{
+  "kinds": {
+    "industries": {
+      "label": "Industries",
+      "singular": "Industry"
+    },
+    "use-cases": {
+      "label": "Use cases",
+      "singular": "Use case"
+    }
+  },
+  "entries": {
+    "healthcare": {
+      "title": "Healthcare",
+      "tagline": "Book patients and answer calls",
+      "summary": "Answer every patient call, book and confirm appointments, and route urgent calls to your staff.",
+      "prompt": "Build a receptionist agent for our clinic that answers patient calls 24/7, books and reschedules appointments on Google Calendar, sends a WhatsApp reminder the day before and transfers urgent calls to the front desk."
+    },
+    "financial-services": {
+      "title": "Financial Services",
+      "tagline": "Call back every inquiry fast",
+      "summary": "Call every inquiry back within a minute, pre-qualify applicants and book time with your advisors.",
+      "prompt": "Build an agent that calls new loan inquiries within a minute, answers questions about our products from our documents, asks our qualification questions and books a call with an advisor on Google Calendar."
+    },
+    "insurance": {
+      "title": "Insurance",
+      "tagline": "Claims and policy questions",
+      "summary": "Take first notice of loss, answer policy questions and follow up on quotes and renewals, around the clock.",
+      "prompt": "Build an agent for our insurance agency that answers calls 24/7, takes first notice of loss details, answers common policy questions from our documents and transfers anything complex to an agent."
+    },
+    "logistics": {
+      "title": "Logistics",
+      "tagline": "Delivery updates and changes",
+      "summary": "Handle delivery calls, reschedule missed drops and keep drivers and customers updated in their language.",
+      "prompt": "Build an agent that answers delivery calls, gives order status from our system, reschedules missed deliveries and sends the new delivery window by WhatsApp."
+    },
+    "retail": {
+      "title": "Retail & Consumer Goods",
+      "tagline": "Orders, returns and product help",
+      "summary": "Answer order, return and product questions on the first ring, even on your busiest days.",
+      "prompt": "Build a customer service agent for our store that answers order status and return questions, recommends products from our catalog and sends links by WhatsApp."
+    },
+    "travel-hospitality": {
+      "title": "Travel & Hospitality",
+      "tagline": "Bookings and guest questions",
+      "summary": "Handle booking requests, changes and guest questions in 150+ languages, 24 hours a day.",
+      "prompt": "Build an agent for our hotel that answers calls 24/7 in the guest's language, takes booking changes, answers questions about the hotel and transfers group requests to the front desk."
+    },
+    "sales-agent": {
+      "title": "Sales agent",
+      "tagline": "Call, qualify and book every lead",
+      "summary": "Call every new lead within a minute, qualify them and book meetings on your calendar.",
+      "prompt": "Build a sales agent that calls every new lead within a minute, qualifies them and books a meeting on my Google Calendar."
+    },
+    "customer-support": {
+      "title": "Customer support",
+      "tagline": "Answer questions 24/7",
+      "summary": "Answer support calls 24/7 from your knowledge base and hand complex calls to your team.",
+      "prompt": "Build a customer support agent that answers calls 24/7, handles common questions about our products and hands complex calls to my team."
+    },
+    "receptionist": {
+      "title": "Receptionist",
+      "tagline": "Answer and route every call",
+      "summary": "Answer every call to your business, take messages and transfer urgent calls to the right person.",
+      "prompt": "Build a receptionist agent that answers every call to my business, takes messages and transfers urgent calls to the right person."
+    },
+    "appointment-booking": {
+      "title": "Appointment booking",
+      "tagline": "Book and confirm by phone",
+      "summary": "Book, reschedule and confirm appointments by phone, with a WhatsApp reminder the day before.",
+      "prompt": "Build an agent that books, reschedules and confirms appointments by phone, and sends a WhatsApp reminder the day before."
+    },
+    "lead-qualification": {
+      "title": "Lead qualification",
+      "tagline": "Turn more leads into meetings",
+      "summary": "Call inbound leads, ask your qualification questions and log the answers in your CRM.",
+      "prompt": "Build an agent that calls inbound leads, asks our qualification questions and logs the answers in HubSpot."
+    },
+    "survey": {
+      "title": "Survey",
+      "tagline": "Phone surveys at scale",
+      "summary": "Call your customers, ask your survey questions and get every answer structured in your sheet or CRM.",
+      "prompt": "Build an agent that calls customers a week after their purchase, asks how likely they are to recommend us from 0 to 10 and why, and adds each answer to a Google Sheet."
+    }
+  }
+}

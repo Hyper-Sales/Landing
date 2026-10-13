@@ -1,141 +1,168 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { useState } from "react";
-import { toast } from "sonner";
+import { ArrowUpRight } from "lucide-react";
+import { useMessages, useTranslations } from "next-intl";
+import NextLink from "next/link";
+import { FaFacebookF, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 
-import { legalLinks, navigationLinks, socialLinks } from "@/lib/constants";
+import type { IconType } from "react-icons";
+
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { jsxText } from "@/i18n/jsx-text";
+import { Link } from "@/i18n/navigation";
+import { legalLinks, socialLinks, type SocialNetwork } from "@/lib/constants";
 import { clientEnv } from "@/lib/env";
-import { addToNewsletter } from "@/services/newsletter.service";
+import { footerNav, isExternalHref } from "@/lib/navigation";
 
+// The DPA is linked from the footer only, not from the header's mobile menu.
+// Legal pages are English only, so they are linked without a language prefix.
+const footerLegalLinks = [...legalLinks, { id: "dpa", href: "/dpa" } as const];
+
+const SOCIAL_ICONS: Record<SocialNetwork, IconType> = {
+  linkedin: FaLinkedinIn,
+  x: FaXTwitter,
+  facebook: FaFacebookF,
+};
+
+function FooterLink({ href, children }: { href: string; children: string }) {
+  const className =
+    "inline-flex items-center gap-1 py-1.5 text-[15px] tracking-tight text-white/75 no-underline transition-colors hover:text-white";
+  if (isExternalHref(href)) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+      >
+        {children}
+        <ArrowUpRight aria-hidden className="size-3.5" />
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
+}
+
+/**
+ * Site footer, after PolyAI's: link columns that match the header's menus
+ * (lib/navigation.ts), then a bar with social links and the legal pages.
+ */
 export default function Footer() {
-  const [email, setEmail] = useState("");
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    await addToNewsletter(email);
-    toast.success("Thank you for subscribing to our newsletter!");
-    setEmail("");
-  };
-  const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setEmail(e.target.value);
-  };
+  const t = useTranslations("Footer");
+  const common = useTranslations("Common");
+  const messages = useMessages();
+  const name = clientEnv.NEXT_PUBLIC_PROJECT_NAME;
+  const contactMail = clientEnv.NEXT_PUBLIC_CONTACT_MAIL;
 
   return (
-    <section className="dark w-full bg-[#0D3897] py-32 text-foreground lg:pt-42 lg:pb-0">
-      <div className="w-full">
-        <div className="page-width">
-          {/* Top Section */}
-          <div className="flex flex-col justify-between gap-15 lg:flex-row">
-            <div className="flex flex-col gap-10">
-              <p className="relative text-4xl font-medium tracking-tighter lg:text-5xl">
-                Deploy Your AI Call Center
-              </p>
-              <div className="space-y-1 text-sm font-light lg:text-base">
-                <p className="text-base font-normal tracking-tight lg:text-xl">
-                  Get Support:{" "}
-                </p>
-                <a href="#" className="hover:underline">
-                  {clientEnv.NEXT_PUBLIC_CONTACT_MAIL}
-                </a>
-              </div>
-            </div>
-
-            <div className="grid w-full max-w-xs grid-cols-2 gap-10 text-sm font-light lg:text-base">
-              {/* Navigation Links */}
-              <ul className="space-y-1">
-                {navigationLinks.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="tracking-tight text-foreground hover:underline"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Social Links */}
-              <ul className="space-y-1">
-                {socialLinks.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="group flex items-center gap-1 tracking-tight text-foreground hover:underline"
-                    >
-                      {link.label}{" "}
-                      <ArrowUpRight
-                        className="size-3.5 text-foreground"
-                        aria-hidden="true"
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Bottom Section */}
-          <div className="mt-20 flex flex-col justify-between gap-15 lg:flex-row">
-            <div className="flex w-full max-w-md flex-col gap-10">
-              <div className="space-y-1 text-base font-normal tracking-tight lg:text-xl">
-                <p>Join our newsletter: </p>
-                <form
-                  className="flex w-full items-end border-b border-b-foreground/20"
-                  onSubmit={handleSubmit}
-                >
-                  <input
-                    suppressHydrationWarning
-                    data-slot="input"
-                    className="mt-8 h-9 w-full border-0 bg-transparent p-0 text-base uppercase outline-none placeholder:text-foreground/35 focus-visible:ring-0 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 lg:text-base"
-                    placeholder="email*"
-                    type="text"
-                    value={email}
-                    onChange={handleEmailChange}
-                  />
-                  <button
-                    suppressHydrationWarning
-                    data-slot="button"
-                    data-variant="ghost"
-                    data-size="default"
-                    className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-transparent px-2.5 text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:bg-foreground/10 hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
-                    type="submit"
-                  >
-                    <ArrowRight aria-hidden="true" />
-                  </button>
-                </form>
-              </div>
-            </div>
-
-            <div className="grid w-full max-w-xs grid-cols-2 gap-10 text-sm font-light lg:text-base">
-              <div className="space-y-1">
-                <div className="w-32">Tel Aviv,</div>
-                <div className="w-32">Israel</div>
-              </div>
-
-              {/* Legal Links */}
-              <ul className="space-y-1">
-                {legalLinks.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="group flex items-center gap-1 tracking-tight text-foreground hover:underline"
-                    >
-                      {link.label}{" "}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+    <footer className="dark w-full overflow-hidden bg-[#0D3897] pt-24 text-white lg:pt-32">
+      <div className="page-width">
+        <div>
+          <p className="text-4xl font-medium tracking-tighter lg:text-5xl">
+            {t("headline")}
+          </p>
+          <p className="mt-5 text-base tracking-tight lg:text-lg">
+            <span className="text-white/70">{t("support")}</span>
+            <a
+              href={`mailto:${contactMail}`}
+              className="break-all text-white underline-offset-4 hover:underline"
+            >
+              {contactMail}
+            </a>
+          </p>
         </div>
 
-        {/* Large HYPER Text */}
-        <div className="relative mt-20 hidden w-full items-start overflow-hidden lg:flex">
-          <h5 className="pointer-events-none h-[0.8em] w-full text-center font-sans leading-none font-extrabold tracking-tight whitespace-nowrap text-white uppercase xl:text-[32cqi]">
-            hyper
-          </h5>
+        <nav
+          aria-label={t("navLabel")}
+          className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/15 pt-12 md:grid-cols-3 lg:mt-20 lg:grid-cols-5"
+        >
+          {footerNav(messages).map((column) => (
+            <div key={column.heading}>
+              <h2 className="text-base font-medium tracking-tight text-white">
+                {column.headingHref ? (
+                  <Link
+                    href={column.headingHref}
+                    // -my-1.5 py-1.5 grows the tap area without moving the heading.
+                    className="-my-1.5 inline-block py-1.5 text-white no-underline hover:underline hover:underline-offset-4"
+                  >
+                    {column.heading}
+                  </Link>
+                ) : (
+                  column.heading
+                )}
+              </h2>
+              <ul className="mt-3">
+                {column.links.map(
+                  (link) =>
+                    link.href && (
+                      <li key={link.title}>
+                        <FooterLink href={link.href}>{link.title}</FooterLink>
+                      </li>
+                    ),
+                )}
+              </ul>
+            </div>
+          ))}
+        </nav>
+
+        <div className="mt-14 flex flex-col gap-5 border-t border-white/15 py-8 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-4">
+            <ul className="-ms-2.5 flex items-center gap-1">
+              {socialLinks.map((link) => {
+                const Icon = SOCIAL_ICONS[link.network];
+                return (
+                  <li key={link.network}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={t("onNetwork", {
+                        name,
+                        network: common(`social.${link.network}`),
+                      })}
+                      className="flex size-10 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                    >
+                      <Icon aria-hidden className="size-[18px]" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+            <LanguageSwitcher />
+          </div>
+
+          <div className="flex flex-col gap-2 text-sm text-white/70 md:flex-row md:items-center md:gap-6">
+            {/* The build's year can differ from the visitor's at New Year. */}
+            <p suppressHydrationWarning>
+              {jsxText((v) => t.rich("copyright", v), {
+                year: String(new Date().getFullYear()),
+                name,
+              })}
+            </p>
+            <ul className="flex flex-wrap gap-x-5">
+              {footerLegalLinks.map((link) => (
+                <li key={link.href}>
+                  <NextLink
+                    href={link.href}
+                    className="inline-block py-1.5 text-white/70 no-underline transition-colors hover:text-white"
+                  >
+                    {common(`legal.${link.id}`)}
+                  </NextLink>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
-    </section>
+
+      {/* Sized to the footer's width, so the word spans it on every screen. */}
+      <div aria-hidden className="@container mt-4 w-full overflow-hidden">
+        <p className="pointer-events-none h-[0.8em] w-full text-center font-sans text-[32cqi] leading-none font-extrabold tracking-tight whitespace-nowrap text-white uppercase select-none">
+          hyper
+        </p>
+      </div>
+    </footer>
   );
 }

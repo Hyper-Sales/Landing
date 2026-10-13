@@ -1,0 +1,14 @@
+{
+  "directions": {
+    "inbound": "Inbound call",
+    "outbound": "Outbound call",
+    "website-chat": "Website chat",
+    "website-call": "Website call"
+  },
+  "example": "Example",
+  "noteSuffix": " · {note}",
+  "agent": "Agent: ",
+  "customer": "Customer: ",
+  "actions": "What the agent did",
+  "inEnglish": "In English: "
+}

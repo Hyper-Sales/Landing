@@ -1,0 +1,13 @@
+{
+  "moreAbout": "עוד על {name}",
+  "soundOn": "הפעלת הקול",
+  "soundOff": "השתקת הקול",
+  "style": "הסגנון של {name}",
+  "mode": "מצב",
+  "model": "מודל",
+  "voiceModel": "מודל קול",
+  "voice": "קול",
+  "createLike": "צרו סוכן כמו {name}",
+  "meet": "הכירו את {name}",
+  "close": "סגירה"
+}

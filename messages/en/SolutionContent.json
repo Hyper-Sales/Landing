@@ -1,0 +1,752 @@
+{
+  "healthcare": {
+    "headline": "Voice agents for healthcare",
+    "seo": {
+      "title": "Voice AI for Healthcare",
+      "description": "An AI voice agent for clinics and practices: it answers every patient call, books and confirms appointments, and routes urgent calls to your staff."
+    },
+    "intro": "A healthcare voice agent answers the calls your front desk can't get to: booking and moving appointments, confirming tomorrow's schedule and answering practical questions. Your staff keep the calls that need a person, and everything else is handled on the first ring, at any hour.",
+    "faqs": [
+      {
+        "question": "Can the agent book into our scheduling system?",
+        "answer": "It books directly into Google Calendar, Outlook, Calendly and Cal.com. Other systems can be connected through the Hyper API."
+      },
+      {
+        "question": "What happens with urgent or clinical questions?",
+        "answer": "You decide which calls go to a person. The agent recognizes those calls and transfers them to your staff with the context passed along, instead of trying to answer them itself."
+      }
+    ],
+    "tasks": [
+      {
+        "title": "Appointment scheduling",
+        "body": "Book, reschedule and cancel visits on your calendar while the patient is still on the line."
+      },
+      {
+        "title": "Reminders and confirmations",
+        "body": "Confirm tomorrow's appointments by phone or WhatsApp, and reopen slots when patients cancel."
+      },
+      {
+        "title": "Practice questions",
+        "body": "Opening hours, directions, preparation instructions and more, answered from your own documents."
+      },
+      {
+        "title": "Urgent call routing",
+        "body": "Recognize when a caller needs a person and transfer them to your staff with the context."
+      }
+    ],
+    "call": {
+      "lines": [
+        {
+          "text": "Hi, I need to move my appointment on Thursday."
+        },
+        {
+          "text": "Of course. What name is the appointment under?"
+        },
+        {
+          "text": "Dana Levi."
+        },
+        {
+          "text": "Thanks, Dana. You're booked Thursday at 10:00. Would Friday at 9:30 or 14:00 work instead?"
+        },
+        {
+          "text": "Friday at 9:30, please."
+        },
+        {
+          "text": "Done. You're booked for Friday at 9:30, and I'm sending you a WhatsApp confirmation now."
+        }
+      ],
+      "actions": [
+        "Appointment moved in Google Calendar",
+        "WhatsApp confirmation sent",
+        "Call summary saved"
+      ]
+    },
+    "note": {
+      "text": "Handling patient health information? Talk to us about your requirements before you go live.",
+      "cta": "Contact us"
+    }
+  },
+  "financial-services": {
+    "headline": "Voice agents for financial services",
+    "seo": {
+      "title": "Voice AI for Finance",
+      "description": "An AI voice agent for banks, lenders and advisors: it calls every inquiry back within a minute, pre-qualifies applicants and books time with your advisors."
+    },
+    "intro": "In financial services, the first firm to call back is often the one that wins the customer. A Hyper agent calls every inquiry within a minute, answers product questions from your own documents and hands your advisors only the applicants who are ready to talk.",
+    "faqs": [
+      {
+        "question": "How fast does the agent call new inquiries?",
+        "answer": "As soon as the inquiry arrives, so the callback happens within a minute instead of hours later."
+      },
+      {
+        "question": "Can it answer questions about our products?",
+        "answer": "Yes. It answers from the documents, FAQs and pricing you give it, and transfers anything it can't answer to an advisor."
+      }
+    ],
+    "tasks": [
+      {
+        "title": "Instant inquiry callback",
+        "body": "Call new inquiries within a minute of the form being submitted, while they're still interested."
+      },
+      {
+        "title": "Applicant pre-qualification",
+        "body": "Ask your eligibility questions and log every answer in your CRM before an advisor gets involved."
+      },
+      {
+        "title": "Advisor scheduling",
+        "body": "Book qualified applicants straight into your advisors' calendars."
+      },
+      {
+        "title": "Product questions",
+        "body": "Answer questions about your products, fees and requirements from the documents you provide."
+      }
+    ],
+    "call": {
+      "lines": [
+        {
+          "text": "Hi, I'm calling about the mortgage inquiry you just sent us. Is now a good time?"
+        },
+        {
+          "text": "Yes, go ahead."
+        },
+        {
+          "text": "Are you looking to buy a new home, or refinance an existing loan?"
+        },
+        {
+          "text": "Refinance."
+        },
+        {
+          "text": "Got it. An advisor can walk you through the options. Does tomorrow at 11:00 work?"
+        },
+        {
+          "text": "Perfect."
+        }
+      ],
+      "actions": [
+        "Answers logged in HubSpot",
+        "Meeting booked with an advisor",
+        "Confirmation sent from Gmail"
+      ]
+    }
+  },
+  "insurance": {
+    "headline": "Voice agents for insurance",
+    "seo": {
+      "title": "Voice AI for Insurance",
+      "description": "An AI voice agent for insurers and agencies: it takes first notice of loss, answers policy questions and follows up on quotes and renewals, around the clock."
+    },
+    "intro": "Policyholders call when something has gone wrong, often outside office hours. A Hyper agent answers right away, takes the first notice of loss in a structured way, answers common policy questions and passes anything that needs judgment to your agents.",
+    "faqs": [
+      {
+        "question": "Can the agent take claims outside office hours?",
+        "answer": "Yes. It answers 24/7, takes the first notice of loss and logs it for your claims team to pick up."
+      },
+      {
+        "question": "Where do the claim details go?",
+        "answer": "Into your CRM, such as Salesforce, HubSpot or Zoho, or to your own system through the Hyper API, together with a summary of the call."
+      }
+    ],
+    "tasks": [
+      {
+        "title": "Claims intake",
+        "body": "Collect first notice of loss details in a structured way and pass them to your claims team."
+      },
+      {
+        "title": "Policy questions",
+        "body": "Coverage, deductibles and the documents a customer needs, answered from your own policy material."
+      },
+      {
+        "title": "Quote and renewal follow-up",
+        "body": "Call back open quotes and upcoming renewals, and book a call with one of your agents."
+      },
+      {
+        "title": "Handoff to your agents",
+        "body": "Transfer callers who need advice to your team, with the conversation summarized."
+      }
+    ],
+    "call": {
+      "lines": [
+        {
+          "text": "I was in a minor accident this morning and need to report it."
+        },
+        {
+          "text": "I'm sorry to hear that. Is everyone okay?"
+        },
+        {
+          "text": "Yes, it's just damage to the car."
+        },
+        {
+          "text": "Good. I'll take a few details. What's your policy number, and where did it happen?"
+        },
+        {
+          "text": "It's HX-20418, at the Main Street junction."
+        },
+        {
+          "text": "Thanks. Your claim is logged, and I'm sending the reference to your WhatsApp."
+        }
+      ],
+      "actions": [
+        "Claim details logged in Salesforce",
+        "Claims team notified by email",
+        "Reference sent by WhatsApp"
+      ]
+    }
+  },
+  "logistics": {
+    "headline": "Voice agents for logistics",
+    "seo": {
+      "title": "Voice AI for Logistics",
+      "description": "An AI voice agent for logistics: it handles delivery calls, reschedules missed drops and keeps drivers and customers updated in their own language."
+    },
+    "intro": "Most delivery calls ask the same few things: where is it, when will it arrive, can it come another day. A Hyper agent answers them with data from your own systems, reschedules on the spot and keeps customers and drivers updated in their own language.",
+    "faqs": [
+      {
+        "question": "Can it read order status from our system?",
+        "answer": "Yes. Through the Hyper API, the agent works with live data from your own systems during the call."
+      },
+      {
+        "question": "Which languages can it speak?",
+        "answer": "More than 150, and it switches mid-call when the caller does."
+      }
+    ],
+    "tasks": [
+      {
+        "title": "Delivery status",
+        "body": "Tell customers where their order is, using data from your own system through the API."
+      },
+      {
+        "title": "Missed-delivery rescheduling",
+        "body": "Offer new delivery windows and confirm the chosen one by WhatsApp."
+      },
+      {
+        "title": "Driver coordination",
+        "body": "Call drivers to confirm pickups, collect updates and log them in a Google Sheet."
+      },
+      {
+        "title": "Every language",
+        "body": "Talk to drivers and customers in their own language, and switch mid-call when they do."
+      }
+    ],
+    "call": {
+      "lines": [
+        {
+          "text": "My package was supposed to arrive yesterday and it didn't."
+        },
+        {
+          "text": "Sorry about that. Can you give me the tracking number?"
+        },
+        {
+          "text": "It's 48213."
+        },
+        {
+          "text": "Thanks. The driver couldn't reach you yesterday. I can redeliver tomorrow between 9 and 12, or Thursday between 14 and 17."
+        },
+        {
+          "text": "Tomorrow morning."
+        },
+        {
+          "text": "Done. I'll send the new window to your WhatsApp."
+        }
+      ],
+      "actions": [
+        "Delivery rescheduled through the API",
+        "New window sent by WhatsApp",
+        "Call logged in Google Sheets"
+      ]
+    }
+  },
+  "retail": {
+    "headline": "Voice agents for retail and consumer goods",
+    "seo": {
+      "title": "Voice AI for Retail",
+      "description": "An AI voice agent for stores and e-commerce: it answers order, return and product questions on the first ring, even on your busiest days."
+    },
+    "intro": "Retail calls peak exactly when you're busiest. A Hyper agent answers order, return and product questions on the first ring, sends the right links by WhatsApp, and turns support calls into sales instead of hold time.",
+    "faqs": [
+      {
+        "question": "Can it send links during the call?",
+        "answer": "Yes. It sends product pages and return instructions to the customer's WhatsApp while the call is still going."
+      },
+      {
+        "question": "What happens on our busiest days?",
+        "answer": "The agent answers many calls at the same time, so customers don't wait in a queue."
+      }
+    ],
+    "tasks": [
+      {
+        "title": "Order and return questions",
+        "body": "Order status, return policy and exchanges, answered on the first ring."
+      },
+      {
+        "title": "Product recommendations",
+        "body": "Answer product questions from your catalog and website, and suggest what fits."
+      },
+      {
+        "title": "Links by WhatsApp",
+        "body": "Send product pages and return instructions to the customer's WhatsApp while you talk."
+      },
+      {
+        "title": "Busy seasons",
+        "body": "Answer many calls at once on your busiest days, without hiring for the season."
+      }
+    ],
+    "call": {
+      "lines": [
+        {
+          "text": "Hi, I'd like to return a jacket I bought last week."
+        },
+        {
+          "text": "No problem. Returns are free within 30 days. Was it bought online or in store?"
+        },
+        {
+          "text": "Online."
+        },
+        {
+          "text": "Then I'll send the return instructions to your WhatsApp. Would you like a different size instead?"
+        },
+        {
+          "text": "Actually, yes, a medium."
+        },
+        {
+          "text": "The medium is in stock. I've added the link to the same message."
+        }
+      ],
+      "actions": [
+        "Return instructions sent by WhatsApp",
+        "Request logged in Zoho",
+        "Summary emailed to the store team"
+      ]
+    }
+  },
+  "travel-hospitality": {
+    "headline": "Voice agents for travel and hospitality",
+    "seo": {
+      "title": "Voice AI for Hotels & Travel",
+      "description": "An AI voice agent for hotels and travel: it handles booking requests, changes and guest questions in 150+ languages, 24 hours a day."
+    },
+    "intro": "Guests call from every time zone and in every language. A Hyper agent answers 24/7 in 150+ languages, takes booking requests and changes, and answers questions about your property from your own guide.",
+    "faqs": [
+      {
+        "question": "Can it change bookings in our reservation system?",
+        "answer": "It captures the change and sends it to your booking system through the Hyper API, or to your team to confirm."
+      },
+      {
+        "question": "Which languages can it speak?",
+        "answer": "More than 150. It answers in the guest's language and switches mid-call if they do."
+      }
+    ],
+    "tasks": [
+      {
+        "title": "Booking requests and changes",
+        "body": "Capture dates, room types and guests, and pass them to your booking system through the API or to your team."
+      },
+      {
+        "title": "Every guest's language",
+        "body": "Speak 150+ languages, and switch mid-call when a guest does."
+      },
+      {
+        "title": "Guest questions",
+        "body": "Check-in times, parking, breakfast and local tips, answered from your own guide."
+      },
+      {
+        "title": "Front-desk handoff",
+        "body": "Pass group bookings and special requests to your team, with every detail captured."
+      }
+    ],
+    "call": {
+      "note": "In Spanish, shown in English",
+      "lines": [
+        {
+          "text": "Hello, I'd like to change my reservation for next week."
+        },
+        {
+          "text": "Of course. Which dates would you like instead?"
+        },
+        {
+          "text": "Arriving Friday instead of Thursday."
+        },
+        {
+          "text": "I've noted arrival on Friday for the same three nights. Should I keep the sea-view room?"
+        },
+        {
+          "text": "Yes, please."
+        },
+        {
+          "text": "Done. You'll get the confirmation by email in a moment."
+        }
+      ],
+      "actions": [
+        "Change sent to the booking system through the API",
+        "Confirmation emailed from Gmail",
+        "Call handled in Spanish"
+      ]
+    }
+  },
+  "survey": {
+    "headline": "AI phone surveys, with every answer in your sheet",
+    "seo": {
+      "title": "AI Phone Surveys",
+      "description": "An AI voice agent that calls your customers, asks your survey questions and puts every answer, structured, in your sheet or CRM."
+    },
+    "intro": "An AI survey agent calls your customers and asks your questions in a natural conversation. Hyper's agent asks for a moment of their time first, offers to call back when it's a bad time, asks a different follow-up for low and high scores and turns every answer into structured data in your sheet or CRM.",
+    "faqs": [
+      {
+        "question": "Where do the survey answers go?",
+        "answer": "Each answer is extracted into its own field and added to Google Sheets or your CRM, together with a summary and transcript of the call."
+      },
+      {
+        "question": "Can we use our own questions?",
+        "answer": "Yes. You write the questions, and the agent asks them in your order, in a natural conversation."
+      },
+      {
+        "question": "What if the customer is busy?",
+        "answer": "The agent asks when suits them better and books a callback. If they'd rather not take part, it thanks them and ends the call."
+      }
+    ],
+    "tasks": [
+      {
+        "title": "Outbound survey calls",
+        "body": "Call your list and ask your questions in a natural conversation instead of a form."
+      },
+      {
+        "title": "Follow-up by score",
+        "body": "Ask what went wrong after a low score and what worked after a high one."
+      },
+      {
+        "title": "Structured answers",
+        "body": "Every answer is extracted into fields and added to Google Sheets or your CRM."
+      },
+      {
+        "title": "Callbacks when busy",
+        "body": "Book a better time with busy customers, and thank the ones who say no."
+      }
+    ],
+    "call": {
+      "lines": [
+        {
+          "text": "Hi, I'm calling about your order last week. Do you have two minutes for three quick questions?"
+        },
+        {
+          "text": "Sure."
+        },
+        {
+          "text": "From 0 to 10, how likely are you to recommend us to a friend?"
+        },
+        {
+          "text": "I'd say 9."
+        },
+        {
+          "text": "Great to hear. What did you like most?"
+        },
+        {
+          "text": "The delivery was really fast."
+        }
+      ],
+      "actions": [
+        "Score and answers added to Google Sheets",
+        "Feedback logged in HubSpot",
+        "Summary and transcript saved"
+      ]
+    }
+  },
+  "sales-agent": {
+    "headline": "An AI sales agent that calls every lead",
+    "seo": {
+      "title": "AI Sales Agent",
+      "description": "An AI voice sales agent that calls every new lead within a minute, qualifies them and books meetings on your calendar. No code, live in under an hour."
+    },
+    "intro": "An AI sales agent is a voice agent that calls your leads for you. Hyper's agent reaches every new lead within a minute, has a real conversation, qualifies them with your questions and books the qualified ones straight into your calendar.",
+    "faqs": [
+      {
+        "question": "How fast does it call new leads?",
+        "answer": "Within a minute of the lead coming in, while you're still on their mind."
+      },
+      {
+        "question": "Can it handle inbound calls too?",
+        "answer": "Yes. Your agent can answer incoming calls from leads and customers, and proactively call leads on your behalf."
+      }
+    ],
+    "tasks": [
+      {
+        "title": "Speed to lead",
+        "body": "Call new leads within a minute of signing up, while you're still on their mind."
+      },
+      {
+        "title": "Qualification",
+        "body": "Ask your questions and note budget, timing and needs on the lead."
+      },
+      {
+        "title": "Meeting booking",
+        "body": "Book qualified leads straight into your reps' calendars."
+      },
+      {
+        "title": "Follow-up",
+        "body": "Send a recap by email or WhatsApp as soon as the call ends."
+      }
+    ],
+    "call": {
+      "lines": [
+        {
+          "text": "Hi Maya, you just asked for a demo on our website. Is now a good time?"
+        },
+        {
+          "text": "Sure, I have a few minutes."
+        },
+        {
+          "text": "How many people on your team would use it?"
+        },
+        {
+          "text": "About 20 in sales."
+        },
+        {
+          "text": "Got it. Our team can show you how that would work. Does Tuesday at 15:00 suit you?"
+        },
+        {
+          "text": "Tuesday works."
+        }
+      ],
+      "actions": [
+        "Lead qualified in HubSpot",
+        "Meeting booked on Google Calendar",
+        "Recap sent from Gmail"
+      ]
+    }
+  },
+  "customer-support": {
+    "headline": "An AI support agent that answers every call",
+    "seo": {
+      "title": "AI Support Agent",
+      "description": "An AI voice agent for customer support: it answers support calls 24/7 from your knowledge base and hands complex calls to your team."
+    },
+    "intro": "An AI support agent answers your support line like a trained member of your team. It answers from your knowledge base, resolves the common questions itself and transfers the rest to your team with the context already captured.",
+    "faqs": [
+      {
+        "question": "What does it do when it can't answer?",
+        "answer": "It transfers the caller to the right person or department instantly, with zero hold time and the context passed along."
+      },
+      {
+        "question": "Is every call logged?",
+        "answer": "Yes. Each call gets a summary and transcript, and can be logged in your CRM."
+      }
+    ],
+    "tasks": [
+      {
+        "title": "Answers around the clock",
+        "body": "No hold music and no voicemail: every call is answered, day or night."
+      },
+      {
+        "title": "Answers from your knowledge base",
+        "body": "Feed it your docs, FAQs and website, and it answers like your best employee."
+      },
+      {
+        "title": "Instant handoff",
+        "body": "Transfers complex calls to the right person with full context and zero hold time."
+      },
+      {
+        "title": "Every call logged",
+        "body": "A summary of each call is saved and logged in your CRM."
+      }
+    ],
+    "call": {
+      "lines": [
+        {
+          "text": "Hi, I can't log in to my account since this morning."
+        },
+        {
+          "text": "Sorry about that. Have you tried resetting your password from the login page?"
+        },
+        {
+          "text": "Yes, but the email never arrives."
+        },
+        {
+          "text": "Then I'll connect you to our support team now and pass along what we've tried."
+        },
+        {
+          "text": "Thanks."
+        }
+      ],
+      "actions": [
+        "First steps answered from the help center",
+        "Transferred to support with the context",
+        "Ticket logged in Zoho"
+      ]
+    }
+  },
+  "receptionist": {
+    "headline": "An AI receptionist for every call",
+    "seo": {
+      "title": "AI Receptionist",
+      "description": "An AI receptionist for your business: it answers every call, takes messages and transfers urgent calls to the right person, in 150+ languages."
+    },
+    "intro": "An AI receptionist answers every call to your business, so no caller ends up in voicemail. It routes calls to the right person, takes messages, books appointments and answers common questions, around the clock.",
+    "faqs": [
+      {
+        "question": "Can it transfer calls to specific people?",
+        "answer": "Yes. You decide who handles what, and the agent transfers each call to the right person or department."
+      },
+      {
+        "question": "What happens if nobody is available?",
+        "answer": "The agent takes a message and emails it to the right person straight away."
+      }
+    ],
+    "tasks": [
+      {
+        "title": "Answer and route",
+        "body": "Answer every call and transfer it to the right person or department."
+      },
+      {
+        "title": "Take messages",
+        "body": "Take a clear message and email it to the right person straight away."
+      },
+      {
+        "title": "Book appointments",
+        "body": "Check your calendar and book callers in while they're on the line."
+      },
+      {
+        "title": "Answer common questions",
+        "body": "Hours, location, pricing and services, answered from your own information."
+      }
+    ],
+    "call": {
+      "lines": [
+        {
+          "text": "Hi, is Daniel available? It's about the contract."
+        },
+        {
+          "text": "Daniel is in a meeting until 14:00. Can I take a message, or is it urgent?"
+        },
+        {
+          "text": "It's urgent, we need to sign today."
+        },
+        {
+          "text": "Understood. I'm putting you through to his assistant now."
+        }
+      ],
+      "actions": [
+        "Urgent call transferred",
+        "Message emailed to Daniel",
+        "Call summary saved"
+      ]
+    }
+  },
+  "appointment-booking": {
+    "headline": "AI appointment booking by phone",
+    "seo": {
+      "title": "AI Appointment Booking",
+      "description": "An AI voice agent that books, reschedules and confirms appointments by phone, with a WhatsApp reminder the day before."
+    },
+    "intro": "An AI booking agent fills your calendar by phone. It checks your real availability, books, moves and cancels appointments, and reminds people the day before so fewer appointments are missed.",
+    "faqs": [
+      {
+        "question": "Which calendars does it work with?",
+        "answer": "Google Calendar, Outlook, Calendly and Cal.com."
+      },
+      {
+        "question": "Can it send reminders?",
+        "answer": "Yes. It can send a WhatsApp reminder the day before, and confirm appointments by phone."
+      }
+    ],
+    "tasks": [
+      {
+        "title": "Book on your calendar",
+        "body": "Works with Google Calendar, Outlook, Calendly and Cal.com."
+      },
+      {
+        "title": "Reschedules and cancellations",
+        "body": "Move or cancel appointments and offer the freed slot to others."
+      },
+      {
+        "title": "Reminders",
+        "body": "Send a WhatsApp reminder the day before and confirm by phone."
+      },
+      {
+        "title": "Many calls at once",
+        "body": "Book as many callers at the same time as your calendar allows."
+      }
+    ],
+    "call": {
+      "lines": [
+        {
+          "text": "Hi, I'd like to book a haircut this week."
+        },
+        {
+          "text": "Sure. I have Wednesday at 17:00 or Thursday at 12:30. Which works for you?"
+        },
+        {
+          "text": "Wednesday at 17:00."
+        },
+        {
+          "text": "Booked. I'll send you a WhatsApp reminder the day before."
+        }
+      ],
+      "actions": [
+        "Appointment booked in Cal.com",
+        "Reminder scheduled on WhatsApp",
+        "Call summary saved"
+      ]
+    }
+  },
+  "lead-qualification": {
+    "headline": "AI lead qualification on every inbound lead",
+    "seo": {
+      "title": "AI Lead Qualification",
+      "description": "An AI voice agent that calls your inbound leads, asks your qualification questions and logs the answers in your CRM."
+    },
+    "intro": "AI lead qualification means every inbound lead gets a call and the same questions, as soon as they come in. Hyper's agent asks your qualification questions, logs the answers in your CRM and sends the qualified leads straight to sales.",
+    "faqs": [
+      {
+        "question": "Can we use our own qualification questions?",
+        "answer": "Yes. The agent asks exactly the questions you give it and logs each answer in your CRM."
+      },
+      {
+        "question": "What happens to qualified leads?",
+        "answer": "The agent can transfer them to your sales team on the spot, or book a meeting on their calendar."
+      }
+    ],
+    "tasks": [
+      {
+        "title": "Instant callback",
+        "body": "Call every inbound lead as soon as they come in."
+      },
+      {
+        "title": "Your qualification questions",
+        "body": "Ask exactly the questions your team uses, in your order."
+      },
+      {
+        "title": "Answers in your CRM",
+        "body": "Log every answer in HubSpot, Salesforce or Zoho."
+      },
+      {
+        "title": "Hot leads to sales",
+        "body": "Transfer or book qualified leads with your sales team straight away."
+      }
+    ],
+    "call": {
+      "lines": [
+        {
+          "text": "Hi Tom, thanks for signing up. Can I ask three quick questions so we can help you best?"
+        },
+        {
+          "text": "Go ahead."
+        },
+        {
+          "text": "When are you looking to get started?"
+        },
+        {
+          "text": "Within the next month."
+        },
+        {
+          "text": "And roughly how many calls does your team handle a week?"
+        },
+        {
+          "text": "Around 500."
+        }
+      ],
+      "actions": [
+        "Answers logged in HubSpot",
+        "Lead marked as qualified",
+        "Sales team notified by email"
+      ]
+    }
+  }
+}

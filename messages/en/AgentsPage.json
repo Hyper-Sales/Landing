@@ -1,0 +1,89 @@
+{
+  "seo": {
+    "title": "AI Voice Agents",
+    "description": "Give each {name} agent a persona, a voice and a strategy, run it on a real-time or pipeline model, and talk to every caller in 150+ languages."
+  },
+  "hero": {
+    "eyebrow": "Agents",
+    "title": "Agents that speak your customers' language",
+    "body": "Give each agent a persona, a voice and a strategy. Pick a real-time or pipeline model, and it talks to every caller in their own language.",
+    "cta": "Create your agent",
+    "demo": "Try the live demo"
+  },
+  "examples": {
+    "title": "Example agents",
+    "caption": "Example setups. You choose each agent's persona, language, model and voice."
+  },
+  "models": {
+    "eyebrow": "Model-agnostic",
+    "title": "Realtime or Pipeline",
+    "body": "{name} isn't tied to one AI company. It supports both the traditional approach, Pipeline, and the more advanced one, Realtime, with models from {makers}. Choose for each agent, and change it anytime.",
+    "makers": "{list} and {last}",
+    "realtime": {
+      "title": "Realtime",
+      "tag": "Advanced",
+      "body": "One model listens and speaks, so replies come fast and the conversation flows naturally."
+    },
+    "pipeline": {
+      "title": "Pipeline",
+      "tag": "Traditional",
+      "body": "The caller's speech becomes text, the AI model you pick writes the reply, and the voice model you pick speaks it."
+    },
+    "lists": {
+      "models": "Models",
+      "aiModels": "AI models",
+      "voiceModels": "Voice models"
+    },
+    "beta": "Beta",
+    "byom": {
+      "title": "Bring your own model",
+      "tag": "BYOM",
+      "body": "Need a model that isn't listed? Tell us which one and we'll add it for you. It can even run on dedicated hardware.",
+      "cta": "Ask for a model"
+    },
+    "plans": "Some models depend on your plan.",
+    "seePlans": "See plans"
+  },
+  "personality": {
+    "eyebrow": "Personality",
+    "title": "Tell it how to sound and how to handle each call",
+    "body": "Describe your agent's voice style and strategy in plain words. Change them anytime, and the next call follows.",
+    "voiceStyle": {
+      "label": "Voice style",
+      "text": "Warm and upbeat, like someone who enjoys helping. Speaks at an easy pace and keeps sentences short."
+    },
+    "strategy": {
+      "label": "Strategy",
+      "text": "Build rapport first. Ask open questions to learn what the caller needs before suggesting anything, then offer to book a call."
+    }
+  },
+  "languages": {
+    "eyebrow": "Languages",
+    "title": "150+ languages",
+    "body": "Set your agent's language, and it talks to every caller in theirs.",
+    "points": [
+      "Regional dialects included",
+      "Switches language mid-call when the caller does"
+    ],
+    "more": "and many more"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions",
+    "more": "Something else? <link>Contact us</link>.",
+    "items": {
+      "modes": {
+        "question": "What's the difference between Realtime and Pipeline?",
+        "answer": "Realtime uses one model that listens and speaks, so replies come fast and the conversation flows naturally. Pipeline turns the caller's speech into text, writes the reply with the AI model you pick and speaks it with the voice model you pick, so you control each part."
+      },
+      "languages": {
+        "question": "Which languages can my agent speak?",
+        "answer": "More than 150, including regional dialects. Set your agent's language, and it switches mid-call when a caller speaks another one."
+      },
+      "plans": {
+        "question": "Is every model on every plan?",
+        "answer": "Not always: some models depend on your plan. If you need a specific one, contact us."
+      }
+    }
+  }
+}

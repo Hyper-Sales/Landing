@@ -7,3 +7,6 @@ public/
 package-lock.json
 next-env.d.ts
 *.tsbuildinfo
+
+# MDX posts and roles: prettier parses MDX 1 and can break MDX 3 JSX props
+content/
