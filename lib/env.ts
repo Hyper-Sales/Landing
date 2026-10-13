@@ -10,6 +10,9 @@ const serverSchema = z.object({
   LIVEKIT_API_SECRET: z.string().min(1),
   LIVEKIT_AGENT_NAME: z.string().min(1),
   SUPABASE_SECRET_KEY: z.string().min(1),
+
+  APPLICATIONS_TO: z.string().optional(),
+  APPLICATIONS_FROM: z.string().optional(),
 });
 
 // Public vars (exposed to browser)
@@ -25,6 +28,10 @@ const clientSchema = z.object({
 
   NEXT_PUBLIC_SUPABASE_URL: z.url(),
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(1),
+
+  NEXT_PUBLIC_CAREERS_MAIL: z.string().min(1),
+  NEXT_PUBLIC_PRESS_MAIL: z.string().min(1),
+  NEXT_PUBLIC_PARTNERS_MAIL: z.string().min(1),
 });
 
 type ServerEnv = z.infer<typeof serverSchema>;
@@ -57,4 +64,7 @@ export const clientEnv = clientSchema.parse({
   NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  NEXT_PUBLIC_CAREERS_MAIL: process.env.NEXT_PUBLIC_CAREERS_MAIL,
+  NEXT_PUBLIC_PRESS_MAIL: process.env.NEXT_PUBLIC_PRESS_MAIL,
+  NEXT_PUBLIC_PARTNERS_MAIL: process.env.NEXT_PUBLIC_PARTNERS_MAIL,
 });

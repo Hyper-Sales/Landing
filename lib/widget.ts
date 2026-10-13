@@ -1,7 +1,8 @@
 "use server";
+import { clientEnv } from "@/lib/env";
 import { createServiceRoleClient } from "@/lib/supabase/server";
 
-const version = process.env.NEXT_PUBLIC_VERSION!;
+const version = clientEnv.NEXT_PUBLIC_VERSION;
 
 /**
  * Gets selected Widget instance for the user.

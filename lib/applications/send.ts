@@ -1,6 +1,7 @@
 import { Resend } from "resend";
 
 import { PARTNERS_EMAIL } from "@/lib/constants";
+import { serverEnv } from "@/lib/env";
 
 export type Row = { label: string; value: string | undefined };
 
@@ -59,7 +60,7 @@ export async function sendApplication({
   replyTo: string;
   rows: Row[];
 }): Promise<{ ok: boolean }> {
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = serverEnv.RESEND_API_KEY;
 
   if (!apiKey) {
     if (process.env.NODE_ENV !== "production") {
@@ -77,8 +78,8 @@ export async function sendApplication({
   try {
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
-      from: process.env.APPLICATIONS_FROM || "Hyper <contact@hyper.sc>",
-      to: [process.env.APPLICATIONS_TO || PARTNERS_EMAIL],
+      from: serverEnv.APPLICATIONS_FROM || "Hyper <contact@hyper.sc>",
+      to: [serverEnv.APPLICATIONS_TO || PARTNERS_EMAIL],
       replyTo,
       subject,
       html: renderHtml(title, rows),

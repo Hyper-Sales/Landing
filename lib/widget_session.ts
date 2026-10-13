@@ -2,10 +2,11 @@
 import { headers } from "next/headers";
 
 import { getWidget } from "./widget";
+import { clientEnv } from "@/lib/env";
 import { ensureSessionId } from "@/lib/session";
 import { createServiceRoleClient } from "@/lib/supabase/server";
 
-const version = process.env.NEXT_PUBLIC_VERSION!;
+const version = clientEnv.NEXT_PUBLIC_VERSION;
 
 /**
  * Creates a new WidgetSession.

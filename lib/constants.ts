@@ -47,12 +47,10 @@ export const SITE = {
  * Where affiliate and partner applications are sent, and the address
  * shown to applicants if sending fails.
  */
-export const PARTNERS_EMAIL =
-  process.env.NEXT_PUBLIC_PARTNERS_MAIL || "partners@hyper.sc";
+export const PARTNERS_EMAIL = clientEnv.NEXT_PUBLIC_PARTNERS_MAIL;
 
 /** Where job applications are sent. */
-export const CAREERS_EMAIL =
-  process.env.NEXT_PUBLIC_CAREERS_MAIL || "careers@hyper.sc";
+export const CAREERS_EMAIL = clientEnv.NEXT_PUBLIC_CAREERS_MAIL;
 
 /** Labels in messages/<locale>/Blog.json (`categories`). */
 export const CATEGORIES = [

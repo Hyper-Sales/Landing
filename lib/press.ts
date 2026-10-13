@@ -1,9 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { clientEnv } from "./env";
+
 /** Where press enquiries go. */
-export const PRESS_EMAIL =
-  process.env.NEXT_PUBLIC_PRESS_MAIL || "contact@hyper.sc";
+export const PRESS_EMAIL = clientEnv.NEXT_PUBLIC_PRESS_MAIL;
 
 /** Labels in messages/<locale>/Press.json (`files`). */
 export type FileKind = "png" | "svg" | "squarePng" | "squareSvg";
