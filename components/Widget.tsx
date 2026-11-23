@@ -24,6 +24,6 @@ export default function Widget() {
   if (!loaded) return null;
   return (
     // @ts-expect-error Custom element type
-    <hyper-sales-widget widget-id={WIDGET_ID} />
+    <hyper-widget widget-id={WIDGET_ID} />
   );
 }

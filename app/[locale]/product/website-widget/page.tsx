@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // The script tag from the app's integration guide, with a placeholder ID.
 const SNIPPET = [
   '<script src="https://widgets.hyper-sales.com/widget.js" async></script>',
-  '<hyper-sales-widget widget-id="your-widget-id"></hyper-sales-widget>',
+  '<hyper-widget widget-id="your-widget-id"></hyper-widget>',
 ];
 
 const EXAMPLES = [
