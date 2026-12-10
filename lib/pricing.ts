@@ -1,9 +1,8 @@
-// The plans' numbers, set by the owner (2026-11-12; Starter and the free
-// week added 2026-12-04). Everything /pricing
-// shows is worked out from here: the cards, the FAQ's answers and the
-// search description. The words are in messages/<locale>/Pricing.json.
-// Plans are billed monthly only: the annual option and its discount were
-// removed on 2026-12-09 (owner's ask).
+// The plans /pricing shows: the cards, the FAQ's answers and the search
+// description are all worked out from here. The numbers mirror the App's
+// `public.subscription_plans` rows field for field (by slug); keep them in
+// sync with the database. The words are in messages/<locale>/Pricing.json
+// under plans.<slug>.
 
 /**
  * Unused minutes move to the next month until the
@@ -11,71 +10,90 @@
  */
 export const ROLLOVER_CAP = 2;
 
-/** Basic and Advanced start free for this many days (a card is needed).
- *  Starter has no free week (owner's call, 2026-12-09). */
-export const TRIAL_DAYS = 7;
-
-type PricedPlan = {
-  id: "starter" | "basic" | "advanced";
-  /** Dollars a month when paid month by month. */
-  monthly: number;
-  /** Call minutes that come with each month. */
-  minutes: number;
-  /** Dollars for each minute past the plan's; null: the plan has no
-   *  extra minutes, so it stops at its own (upgrade for more). */
-  extraMinute: number | null;
-  /** Starts with TRIAL_DAYS free. */
-  trial: boolean;
+export type PricedPlan = {
+  slug: "starter" | "basic" | "advanced";
+  price_cents: number;
+  currency: string;
+  billing_period: "month";
+  included_minutes: number;
+  overage_rate_cents: number;
+  trial_days: number | null;
+  /** Slug of the plan whose features this one builds on. */
+  includes: PricedPlan["slug"] | null;
   popular?: boolean;
 };
 
-/** Priced on a call with sales. */
-type QuotedPlan = { id: "custom" };
+/** Priced on a call with sales; not in the database. */
+type QuotedPlan = { slug: "custom"; includes: PricedPlan["slug"] };
 
 export type Plan = PricedPlan | QuotedPlan;
 
 export const PLANS: Plan[] = [
   {
-    id: "starter",
-    monthly: 100,
-    minutes: 100,
-    extraMinute: null,
-    trial: false,
+    slug: "starter",
+    price_cents: 9900,
+    currency: "USD",
+    billing_period: "month",
+    included_minutes: 250,
+    overage_rate_cents: 50,
+    trial_days: null,
+    includes: null,
   },
-  { id: "basic", monthly: 999, minutes: 5_000, extraMinute: 0.2, trial: true },
   {
-    id: "advanced",
-    monthly: 3000,
-    minutes: 30_000,
-    extraMinute: 0.1,
-    trial: true,
+    slug: "basic",
+    price_cents: 99900,
+    currency: "USD",
+    billing_period: "month",
+    included_minutes: 5000,
+    overage_rate_cents: 25,
+    trial_days: 7,
+    includes: "starter",
+  },
+  {
+    slug: "advanced",
+    price_cents: 299900,
+    currency: "USD",
+    billing_period: "month",
+    included_minutes: 60000,
+    overage_rate_cents: 20,
+    trial_days: 7,
+    includes: "basic",
     popular: true,
   },
-  { id: "custom" },
+  { slug: "custom", includes: "advanced" },
 ];
 
-export const isPriced = (plan: Plan): plan is PricedPlan => "monthly" in plan;
+export const isPriced = (plan: Plan): plan is PricedPlan =>
+  "price_cents" in plan;
 
-// Prices and counts read the same in every language: "$3,000", "10,000".
+// Prices and counts read the same in every language: "$2,999", "10,000".
 export const count = (value: number) => value.toLocaleString("en-US");
-export const dollars = (value: number) => `$${count(value)}`;
-export const cents = (value: number) => `$${value.toFixed(2)}`;
+export const money = (
+  cents: number,
+  currency = "USD",
+  fractionDigits?: number,
+) =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency,
+    minimumFractionDigits: fractionDigits,
+  }).format(cents / 100);
 
 /**
  * The numbers the page's sentences quote, by name: `basicExtra`,
  * `advancedMinutes`… A message takes the ones it needs.
  */
 export function pricingFigures(): Record<string, string> {
-  const figures: Record<string, string> = {
-    rollover: String(ROLLOVER_CAP),
-    trialDays: String(TRIAL_DAYS),
-  };
+  const figures: Record<string, string> = { rollover: String(ROLLOVER_CAP) };
   for (const plan of PLANS) {
     if (!isPriced(plan)) continue;
-    figures[`${plan.id}Monthly`] = dollars(plan.monthly);
-    figures[`${plan.id}Minutes`] = count(plan.minutes);
-    if (plan.extraMinute !== null)
-      figures[`${plan.id}Extra`] = cents(plan.extraMinute);
+    figures[`${plan.slug}Monthly`] = money(plan.price_cents, plan.currency, 0);
+    figures[`${plan.slug}Minutes`] = count(plan.included_minutes);
+    figures[`${plan.slug}Extra`] = money(
+      plan.overage_rate_cents,
+      plan.currency,
+    );
+    if (plan.trial_days) figures.trialDays = String(plan.trial_days);
   }
   return figures;
 }

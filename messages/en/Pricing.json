@@ -8,9 +8,11 @@
     "body": "Plans that grow with your call volume. Every plan comes with unlimited seats."
   },
   "perMonth": "/mo",
-  "popular": "Most popular",
-  "minutesMonthly": "{minutes} minutes / month",
-  "extraMinute": "{price} per extra minute",
+  "minutes": "{minutes} min",
+  "overage": "then {price}/min",
+  "includesPlan": "Everything in {name}, plus:",
+  "choose": "Choose {name}",
+  "startFree": "Start for free",
   "discount": {
     "title": "Need a discount?",
     "body": "Talk to Mika and convince her to send you one.",
@@ -21,42 +23,33 @@
       "name": "Starter",
       "description": "Your first agent, for a few calls a day",
       "features": [
-        "Human-like voice models",
+        "Full Platform Access",
+        "Standard voice models",
         "Basic integrations",
-        "Email & chat support"
-      ],
-      "button": "Get Started"
+        "Unlimited Master agent",
+        "Webhooks and API Access",
+        "Call Analytics and Transcripts"
+      ]
     },
     "basic": {
       "name": "Basic",
       "description": "Perfect for small businesses getting started with AI",
-      "features": [
-        "Human-like voice models",
-        "Basic CRM integration",
-        "Basic integrations",
-        "Standard analytics",
-        "Email & chat support"
-      ],
-      "button": "Start for free"
+      "features": ["Human-like voice models", "Email & AI support"]
     },
     "advanced": {
       "name": "Advanced",
       "description": "Ideal for growing businesses with advanced needs",
-      "includes": "Everything in Basic and:",
       "features": [
-        "Full CRM integration & automation",
-        "Advanced real-time analytics",
         "Advanced integrations",
-        "Priority phone & chat support"
-      ],
-      "button": "Choose Advanced"
+        "Advanced human-like voices",
+        "Priority Email & video chat support"
+      ]
     },
     "custom": {
       "name": "Custom",
       "description": "Enterprise solution tailored to your business",
       "price": "Custom",
       "note": "Built around your call volume",
-      "includes": "Everything in Advanced and:",
       "features": [
         "Custom AI model training",
         "Dedicated account manager",
@@ -116,6 +109,5 @@
       }
     }
   },
-  "trial": "{days} days free, then billed. Cancel any time.",
-  "noExtra": "No extra minutes: upgrade for more"
+  "trial": "{days} days free, then billed. Cancel any time."
 }
