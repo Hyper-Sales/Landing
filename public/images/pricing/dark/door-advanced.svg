@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6b9bff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" overflow="visible">
+  <defs>
+    <linearGradient id="door-light-advanced-dark" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="36">
+      <stop offset="0" stop-color="#2f4f9a"/>
+      <stop offset="1" stop-color="#dbe8ff"/>
+    </linearGradient>
+    <linearGradient id="door-spill-advanced-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9cc3ff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#9cc3ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M11 36V15A9 9 0 0 1 29 15V36Z" fill="url(#door-light-advanced-dark)" stroke="none"/>
+  <path d="M17 36H29L33.5 39.5H14.5Z" fill="url(#door-spill-advanced-dark)" stroke="none"/>
+  <path d="M3 36H37" stroke-opacity="0.5"/>
+  <path d="M11 36V15A9 9 0 0 1 29 15V36M11 15H29"/>
+  <path d="M17.5 15A2.5 2.5 0 0 1 22.5 15M20 12.5V6M18.2 13.2L13.64 8.64M21.8 13.2L26.36 8.64" stroke-opacity="0.7"/>
+  <path d="M11 15L17 16.8V34.2L11 36Z" fill="#232b3a"/>
+  <circle cx="15.6" cy="25.5" r="0.9" fill="#6b9bff" stroke="none"/>
+</svg>

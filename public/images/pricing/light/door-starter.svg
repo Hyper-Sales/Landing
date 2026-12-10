@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1447e6" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" overflow="visible">
+  <defs>
+    <linearGradient id="door-light-starter" gradientUnits="userSpaceOnUse" x1="0" y1="16" x2="0" y2="36">
+      <stop offset="0" stop-color="#dbe8ff"/>
+      <stop offset="1" stop-color="#9cc3ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="13" y="16" width="14" height="20" fill="url(#door-light-starter)" fill-opacity="0.6" stroke="none"/>
+  <path d="M13 36H27L28.5 38.5H11.5Z" fill="#9cc3ff" fill-opacity="0.45" stroke="none"/>
+  <path d="M3 36H37" stroke-opacity="0.35"/>
+  <path d="M13 36V16M27 36V16"/>
+  <path d="M13 20Q17 20 19.3 22.5V32H13Z" fill="#ffffff" fill-opacity="0.9"/>
+  <path d="M27 20Q23 20 20.7 22.5V32H27Z" fill="#ffffff" fill-opacity="0.9"/>
+  <path d="M14.4 25H18M14.4 27.5H18M14.4 30H18M22 25H25.6M22 27.5H25.6M22 30H25.6" stroke-opacity="0.55"/>
+</svg>

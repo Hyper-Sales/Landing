@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6b9bff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" overflow="visible">
+  <defs>
+    <linearGradient id="door-light-custom-dark" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="36">
+      <stop offset="0" stop-color="#2f4f9a"/>
+      <stop offset="1" stop-color="#dbe8ff"/>
+    </linearGradient>
+    <linearGradient id="door-spill-custom-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9cc3ff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#9cc3ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M8 36V17A12 12 0 0 1 32 17V36Z" fill="url(#door-light-custom-dark)" stroke="none"/>
+  <path d="M13.5 36H26.5L33 39.5H7Z" fill="url(#door-spill-custom-dark)" stroke="none"/>
+  <path d="M3 36H37" stroke-opacity="0.5"/>
+  <path d="M5 36V17A15 15 0 0 1 35 17V36"/>
+  <path d="M8 36V17A12 12 0 0 1 32 17V36"/>
+  <path d="M20 2V5M9.4 6.4L11.5 8.5M30.6 6.4L28.5 8.5M5 17H8M32 17H35" stroke-opacity="0.7"/>
+  <path d="M8 36V17Q9.5 11.5 13.5 11V34.6Z" fill="#232b3a"/>
+  <path d="M32 36V17Q30.5 11.5 26.5 11V34.6Z" fill="#232b3a"/>
+  <path d="M8.7 19.6L12.8 18.9M27.2 18.9L31.3 19.6M8.7 30L12.8 29.5M27.2 29.5L31.3 30" stroke-opacity="0.7"/>
+  <circle cx="11.8" cy="22" r="1"/>
+  <circle cx="28.2" cy="22" r="1"/>
+</svg>

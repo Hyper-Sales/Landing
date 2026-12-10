@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6b9bff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" overflow="visible">
+  <defs>
+    <linearGradient id="door-light-starter-dark" gradientUnits="userSpaceOnUse" x1="0" y1="16" x2="0" y2="36">
+      <stop offset="0" stop-color="#2f4f9a"/>
+      <stop offset="1" stop-color="#dbe8ff"/>
+    </linearGradient>
+    <linearGradient id="door-spill-starter-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9cc3ff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#9cc3ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="13" y="16" width="14" height="20" fill="url(#door-light-starter-dark)" stroke="none"/>
+  <path d="M13 36H27L28.5 38.5H11.5Z" fill="url(#door-spill-starter-dark)" stroke="none"/>
+  <path d="M3 36H37" stroke-opacity="0.5"/>
+  <path d="M13 36V16M27 36V16"/>
+  <path d="M13 20Q17 20 19.3 22.5V32H13Z" fill="#232b3a"/>
+  <path d="M27 20Q23 20 20.7 22.5V32H27Z" fill="#232b3a"/>
+  <path d="M14.4 25H18M14.4 27.5H18M14.4 30H18M22 25H25.6M22 27.5H25.6M22 30H25.6" stroke-opacity="0.7"/>
+</svg>
