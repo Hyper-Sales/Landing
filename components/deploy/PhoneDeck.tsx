@@ -242,7 +242,7 @@ export function PhoneDeck() {
             aria-label={t("ui.show", { label: item.label.toLowerCase() })}
             aria-current={i === front ? "true" : undefined}
             onClick={() => go(i)}
-            className="flex h-6 min-w-6 items-center justify-center"
+            className="-mx-1 -my-1 flex h-8 min-w-8 items-center justify-center"
           >
             <span
               className={cn(

@@ -217,7 +217,7 @@ export function KnowledgeBaseCanvas() {
       {/* The question and the answer. Each row keeps room for two lines on
           phones (one on wider screens) so nothing jumps as they change. */}
       <div className="space-y-1.5 border-b border-stone-200 bg-stone-50/60 px-4 py-3 text-sm sm:px-5">
-        <p className="flex min-h-[2lh] min-w-0 gap-2 sm:min-h-0">
+        <p className="flex min-h-10 min-w-0 gap-2 sm:min-h-0">
           <span className="shrink-0 font-medium text-stone-900">
             {t("caller")}
           </span>
@@ -225,7 +225,7 @@ export function KnowledgeBaseCanvas() {
             {jsxText((v) => t.rich("quoted", v), { text: current.question })}
           </span>
         </p>
-        <p className="flex min-h-[2lh] min-w-0 items-start gap-2 sm:min-h-0 sm:items-center">
+        <p className="flex min-h-10 min-w-0 items-start gap-2 sm:min-h-0 sm:items-center">
           <span className="shrink-0 font-medium text-stone-900">
             {t("agent")}
           </span>

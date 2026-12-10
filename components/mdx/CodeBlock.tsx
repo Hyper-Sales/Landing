@@ -27,11 +27,12 @@ export function CodeBlock(props: React.HTMLAttributes<HTMLPreElement>) {
 
   return (
     <div className="group relative my-6">
+      {/* Physical right: code is always LTR, so end-* would cover line 1 in Hebrew. */}
       <button
         type="button"
         onClick={copy}
         aria-label={copied ? t("copied") : t("copy")}
-        className="absolute end-2.5 top-2.5 z-10 flex size-7 items-center justify-center rounded-md border border-border bg-white text-prose-muted opacity-0 transition-all group-hover:opacity-100 hover:text-foreground focus-visible:opacity-100"
+        className="absolute top-2.5 right-2.5 z-10 flex size-7 items-center justify-center rounded-md border border-border bg-white text-prose-muted opacity-100 transition-all hover:text-foreground focus-visible:opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100"
       >
         {copied ? (
           <Check className="size-3.5 text-emerald-600" aria-hidden="true" />

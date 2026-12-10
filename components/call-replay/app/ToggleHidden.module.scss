@@ -1,0 +1,22 @@
+@use "../styles/app" as *;
+
+.toggle-hidden-button {
+  display: flex;
+  align-items: center;
+  gap: $small_margin;
+  background: none;
+  border: none;
+  cursor: pointer !important;
+  color: var(--text-color);
+}
+
+.toggle-icon {
+  @include icon();
+  transition:
+    opacity $transition_time,
+    visibility 0s linear $transition_time;
+  &.hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

@@ -1,0 +1,504 @@
+// Copied from the Hyper app (src/styles/_mixins.scss). One change, marked
+// "Site change" in glass().
+@use "sass:math";
+@use "variables" as *;
+@use "animations" as *;
+
+// Vendor prefixes for various properties
+@mixin vendor-prefix($property, $value) {
+  -webkit-#{$property}: $value;
+  -moz-#{$property}: $value;
+  -ms-#{$property}: $value;
+  -o-#{$property}: $value;
+  #{$property}: $value;
+}
+
+@mixin inner-radius($radius, $padding) {
+  border-radius: max(1px, calc($radius - $padding));
+}
+
+// Text
+@mixin ellipsis() {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  unicode-bidi: plaintext;
+}
+
+// Menus
+@mixin wide-menu() {
+  position: absolute;
+  width: 100%;
+  padding: $small_margin;
+  height: fit-content;
+  @include vendor-prefix(backdrop-filter, blur(5px));
+}
+@mixin floating-menu() {
+  @include glass($opacity: 0.5);
+  position: fixed;
+  width: fit-content;
+  height: fit-content;
+  z-index: 100;
+}
+
+// Button
+@mixin button(
+  $color: var(--text-color),
+  $background: var(--accent-color),
+  $size: $small_length,
+  $border-radius: calc($size / 2),
+  $scale: 0.35,
+  $responsive: true
+) {
+  cursor: pointer;
+  text-decoration: none;
+  height: $size;
+  font-size: calc($size * $scale);
+  padding: $smaller_margin;
+  border-radius: $border-radius;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  gap: $smaller_margin;
+  color: $color;
+  background-color: $background;
+  opacity: 1;
+  transition: all $transition_time;
+
+  * {
+    // font-size: calc($size * $scale);
+    color: $color;
+    transition: all $transition_time;
+  }
+
+  &:hover {
+    background-color: $color;
+    color: $background;
+    * {
+      color: $background;
+    }
+  }
+
+  @if $responsive {
+    &:active {
+      background-color: $background;
+      color: $color;
+      opacity: $faint_opacity;
+
+      * {
+        color: $color;
+      }
+    }
+  }
+}
+
+// Button menu
+@mixin button-menu(
+  $color: var(--text-color),
+  $background: transparent,
+  $secondary: var(--secondary-color),
+  $size: $small_length,
+  $border-radius: $border_radius,
+  $scale: 0.5,
+  $responsive: true
+) {
+  cursor: pointer;
+  height: $size;
+  font-size: calc($size * $scale);
+  border: 1px solid $secondary;
+  padding: calc($smaller_margin / 2) $smaller_margin;
+  background-color: $background;
+  color: $color;
+  border-radius: $border_radius;
+  opacity: $faint_opacity;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $smaller_margin;
+
+  * {
+    color: $color;
+  }
+
+  &.active,
+  &:active {
+    background-color: $secondary;
+  }
+
+  &:hover,
+  &.active {
+    opacity: 1;
+  }
+
+  &.active {
+    cursor: default;
+  }
+}
+
+// Icon
+@mixin icon(
+  $color: var(--text-color),
+  $background: transparent,
+  $size: $small_length,
+  $border-radius: 50%,
+  $scale: 0.8,
+  $fill-image: false
+) {
+  background-color: $background;
+  width: $size;
+  height: $size;
+  aspect-ratio: 1;
+  border-radius: $border-radius;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  overflow: hidden;
+  transition: all $transition_time;
+  color: $color;
+  font-size: calc($size * $scale);
+
+  svg,
+  img {
+    flex-grow: 0;
+    aspect-ratio: 1;
+    transition: all $transition_time;
+  }
+
+  $icon_size: calc(100% / math.sqrt(2) * $scale);
+  svg {
+    height: $icon_size;
+    width: $icon_size;
+  }
+
+  img {
+    @if $fill-image {
+      width: 100%;
+      height: 100%;
+    } @else {
+      width: $icon_size;
+      height: $icon_size;
+    }
+    object-fit: cover;
+    align-self: center;
+  }
+}
+// Icon button
+@mixin icon-button(
+  $color: var(--text-color),
+  $background: transparent,
+  $size: $small_length,
+  $border-radius: 50%,
+  $scale: 0.8,
+  $fill-image: false
+) {
+  cursor: pointer;
+  transition: opacity $transition_time;
+  @include icon(
+    $color,
+    $background,
+    $size,
+    $border-radius,
+    $scale,
+    $fill-image
+  );
+  &:active {
+    opacity: $faint_opacity;
+  }
+}
+
+// Modal
+@mixin modal(
+  $height: 85dvh,
+  $width: min(calc(100dvw - 2 * $large_margin), 900px),
+  $color: var(--accent-color),
+  $opacity: 0.05,
+  $blur: 8px
+) {
+  @include glass($color: $color, $opacity: $opacity, $blur: $blur);
+  border-radius: $border_radius;
+  width: $width;
+  max-height: $height;
+  position: relative;
+  overflow: hidden;
+  padding: $small_margin;
+  display: flex;
+  flex-direction: column;
+  z-index: 1001;
+  .modal-close-button {
+    position: absolute;
+    top: $small_margin;
+    right: $small_margin;
+    z-index: 1002;
+    @include icon-button($background: transparent, $color: var(--text-color));
+    @include vendor-prefix(backdrop-filter, blur(5px));
+  }
+}
+@mixin modal-overlay($color: var(--primary-color), $opacity: 0.5) {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: $color;
+    opacity: $opacity;
+    z-index: 1000;
+  }
+}
+
+// Glow effect
+@mixin glow($color) {
+  position: relative;
+  overflow: visible !important;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(circle, $color 0%, transparent 50%);
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(10px);
+  }
+}
+
+// Glass morphing
+@mixin glass(
+  $color: none,
+  $border-color: var(--border-color),
+  $opacity: 0.4,
+  $border-radius: $border_radius,
+  $blur: 8px
+) {
+  border-radius: $border-radius;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.1),
+    0 1.5px 3px rgba(0, 0, 0, 0.07);
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: calc($border-radius - 1px);
+    border: 1px solid color-mix(in srgb, #{$border-color} 40%, transparent);
+    // Site change: no frosted glass. The site never blurs near anything that
+    // repaints (Safari flickers), and the waveform and transcript repaint.
+    // The tints alone carry the look on the site's light background.
+    z-index: -1;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: $color;
+    opacity: $opacity;
+    border-radius: calc($border-radius - 1px);
+    z-index: -1;
+  }
+}
+
+// top/left use ::before and bottom/right use ::after,
+// so pair top + bottom (vertical scroll) or left + right (horizontal scroll)
+@mixin fade-box(
+  $position: "top",
+  $color: var(--background-color),
+  $length: $gradient-length
+) {
+  position: relative;
+  @if $position == "top" {
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: $length;
+      background-color: $color;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        black 0,
+        rgba(0, 0, 0, 0.75) 20%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        black 0,
+        rgba(0, 0, 0, 0.75) 20%,
+        transparent 100%
+      );
+      z-index: 10;
+      pointer-events: none;
+    }
+  } @else if $position == "bottom" {
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: $length;
+      background-color: $color;
+      -webkit-mask-image: linear-gradient(
+        to top,
+        black 0,
+        rgba(0, 0, 0, 0.9) 20%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to top,
+        black 0,
+        rgba(0, 0, 0, 0.9) 20%,
+        transparent 100%
+      );
+      z-index: 10;
+      pointer-events: none;
+    }
+  } @else if $position == "left" {
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: $length;
+      height: 100%;
+      background-color: $color;
+      -webkit-mask-image: linear-gradient(
+        to right,
+        black 0,
+        rgba(0, 0, 0, 0.75) 20%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        black 0,
+        rgba(0, 0, 0, 0.75) 20%,
+        transparent 100%
+      );
+      z-index: 10;
+      pointer-events: none;
+    }
+  } @else if $position == "right" {
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: $length;
+      height: 100%;
+      background-color: $color;
+      -webkit-mask-image: linear-gradient(
+        to left,
+        black 0,
+        rgba(0, 0, 0, 0.9) 20%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to left,
+        black 0,
+        rgba(0, 0, 0, 0.9) 20%,
+        transparent 100%
+      );
+      z-index: 10;
+      pointer-events: none;
+    }
+  }
+}
+
+// Loading text
+@mixin loading-text(
+  $size,
+  $color1: var(--text-color),
+  $color2: var(--title-color)
+) {
+  background: linear-gradient(90deg, $color1, $color2, $color1 75%);
+  height: $size;
+  border-radius: calc($size / 2);
+  opacity: calc($faint_opacity / 2);
+  @include gradient_animation(2s, linear, infinite);
+}
+// Loading image
+@mixin loading-image(
+  $length: auto,
+  $color1: var(--primary-color),
+  $color2: var(--secondary-color)
+) {
+  background: linear-gradient(90deg, $color1, $color2, $color1 75%);
+  height: $length;
+  width: $length;
+  aspect-ratio: 1 / 1;
+  border-radius: calc($length / 10);
+  opacity: calc($faint_opacity / 2);
+  @include gradient_animation(2s, linear, infinite);
+}
+
+//Gemini gradient
+@mixin gemini_gradient($surface: "background") {
+  $g-color1: #9168c0;
+  $g-color2: #5684d1;
+  $g-color3: #1ba1e3;
+  background: linear-gradient(
+    90deg,
+    $g-color1,
+    $g-color2,
+    $g-color3,
+    $g-color1 75%
+  );
+  @if $surface == text {
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+//Gradient animation
+@mixin gradient_animation($duration, $type: linear, $count: 1) {
+  background-size: 200% 100%;
+
+  @if $count == infinite {
+    animation: gradient-animation-infinite $duration $type $count;
+  } @else {
+    animation: gradient-animation $duration $type $count;
+  }
+
+  @keyframes gradient-animation {
+    0% {
+      background-position: 100% 0%;
+    }
+    100% {
+      background-position: 0% 0%;
+    }
+  }
+
+  @keyframes gradient-animation-infinite {
+    0% {
+      background-position: 100% 0%;
+    }
+    100% {
+      background-position: -100% 0%;
+    }
+  }
+}

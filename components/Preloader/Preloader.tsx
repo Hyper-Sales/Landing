@@ -72,7 +72,7 @@ export function Preloader() {
             animate="enter"
             className="absolute z-1 flex items-center text-[42px] text-white"
           >
-            <span className="mr-[10px] block h-[10px] w-[10px] rounded-full bg-white"></span>
+            <span className="me-[10px] block h-[10px] w-[10px] rounded-full bg-white"></span>
             {words[index]}
           </motion.p>
           <svg

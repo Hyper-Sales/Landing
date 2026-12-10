@@ -1,53 +1,121 @@
 {
   "seo": {
     "title": "Hyper Pricing",
-    "description": "Explore {name} pricing plans. Find the right plan for your business — from startups to enterprise. Start building AI voice agents today."
+    "description": "{name} pricing: Basic at {basicMonthly} a month with {basicMinutes} minutes, Advanced at {advancedMonthly} a month with {advancedMinutes} minutes, and a custom plan for enterprises. Seats are free."
   },
-  "title": "Choose a plan that is right for you",
-  "body": "Start with the minutes you need and scale as your call volume grows. Every plan includes human-like AI voice agents that handle inbound and outbound calls for your sales and support teams.",
-  "period": " / monthly",
-  "features": "Features",
+  "hero": {
+    "title": "Simple pricing.",
+    "body": "Plans that grow with your call volume. Every plan comes with unlimited seats."
+  },
+  "perMonth": "/mo",
+  "popular": "Most popular",
+  "minutesMonthly": "{minutes} minutes / month",
+  "extraMinute": "{price} per extra minute",
+  "discount": {
+    "title": "Need a discount?",
+    "body": "Talk to Mika and convince her to send you one.",
+    "button": "Talk to Mika"
+  },
   "plans": {
-    "basic": {
-      "name": "Basic",
-      "price": "$999",
-      "description": "Perfect for small businesses getting started with AI",
+    "starter": {
+      "name": "Starter",
+      "description": "Your first agent, for a few calls a day",
       "features": [
-        "5,000 min/month",
-        "$0.25 / extra minute",
         "Human-like voice models",
         "Basic integrations",
-        "Unlimited Master agent",
-        "Email & AI support"
+        "Email & chat support"
       ],
       "button": "Get Started"
+    },
+    "basic": {
+      "name": "Basic",
+      "description": "Perfect for small businesses getting started with AI",
+      "features": [
+        "Human-like voice models",
+        "Basic CRM integration",
+        "Basic integrations",
+        "Standard analytics",
+        "Email & chat support"
+      ],
+      "button": "Start for free"
     },
     "advanced": {
       "name": "Advanced",
-      "price": "$3,000",
       "description": "Ideal for growing businesses with advanced needs",
+      "includes": "Everything in Basic and:",
       "features": [
-        "60,000 min/month",
-        "$0.20 / extra minute",
+        "Full CRM integration & automation",
+        "Advanced real-time analytics",
         "Advanced integrations",
-        "Advanced human-like voices",
-        "Priority Email & video chat support"
+        "Priority phone & chat support"
       ],
-      "button": "Get Started"
+      "button": "Choose Advanced"
     },
     "custom": {
       "name": "Custom",
-      "price": "Contact Us",
       "description": "Enterprise solution tailored to your business",
+      "price": "Custom",
+      "note": "Built around your call volume",
+      "includes": "Everything in Advanced and:",
       "features": [
-        "Everything in Advanced plus:",
-        "Custom AI models",
+        "Custom AI model training",
+        "Dedicated account manager",
         "Enterprise-grade security",
-        "Custom telephony integration",
-        "Custom integrations",
-        "Dedicated support"
+        "Custom integrations"
       ],
       "button": "Contact Sales"
     }
-  }
+  },
+  "how": {
+    "title": "How pricing works.",
+    "body": "Minutes pay for the calls your agents handle. Seats for your team are free.",
+    "monthly": {
+      "label": "Monthly billing",
+      "title": "Unused minutes roll over, up to {rollover}× your plan",
+      "body": "What you don't use this month is waiting for you next month."
+    },
+    "trial": {
+      "label": "Free week",
+      "title": "Your first {trialDays} days are on us",
+      "body": "On Basic and Advanced. Add a card when you sign up, and billing starts after the week. Cancel any time."
+    },
+    "seats": {
+      "label": "Seats",
+      "title": "Bring the whole team. Seats are free",
+      "body": "We don't charge for extra seats, on any plan."
+    }
+  },
+  "faq": {
+    "title": "Questions?<br></br> Answered.",
+    "body": "Can't find what you need? Talk to a person on our team.",
+    "link": "Talk to the team",
+    "items": {
+      "trial": {
+        "question": "Is there a free trial?",
+        "answer": "Yes. Basic and Advanced start with {trialDays} days free. You add a card when you sign up, and billing starts after the {trialDays} days. Cancel any time. Starter has no free trial."
+      },
+      "minutes": {
+        "question": "How do minutes work?",
+        "answer": "Every plan comes with call minutes. Each minute your agents spend on a call, inbound or outbound, comes out of them. Starter includes {starterMinutes} minutes a month, Basic {basicMinutes} and Advanced {advancedMinutes}."
+      },
+      "extra": {
+        "question": "What happens if I run out of minutes?",
+        "answer": "On Basic and Advanced your agents keep working: each minute past your plan costs {basicExtra} on Basic and {advancedExtra} on Advanced. Starter has no extra minutes, so once its {starterMinutes} are used, upgrade to keep your agents answering."
+      },
+      "rollover": {
+        "question": "Do unused minutes roll over?",
+        "answer": "Yes. Minutes you don't use move to the next month, up to {rollover}× your plan's minutes."
+      },
+      "seats": {
+        "question": "Do you charge per seat?",
+        "answer": "No. Invite your whole team. We don't charge for extra seats on any plan."
+      },
+      "change": {
+        "question": "Can I change plans?",
+        "answer": "You can upgrade at any time. A downgrade starts at your next renewal."
+      }
+    }
+  },
+  "trial": "{days} days free, then billed. Cancel any time.",
+  "noExtra": "No extra minutes: upgrade for more"
 }

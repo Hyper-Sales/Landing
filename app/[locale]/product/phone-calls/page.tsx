@@ -165,7 +165,7 @@ function CardGrid({ cards }: { cards: Card[] }) {
           {link && (
             <a
               href={link.href}
-              className="mt-4 inline-flex items-center gap-1 self-start text-sm font-medium text-blue-700 no-underline hover:text-blue-900"
+              className="mt-1.5 -mb-2.5 inline-flex items-center gap-1 self-start py-2.5 text-sm font-medium text-blue-700 no-underline hover:text-blue-900"
             >
               {link.label}
               <ArrowRight aria-hidden className="size-4" />
@@ -224,7 +224,7 @@ export default async function PhoneCallsPage({ params }: Props) {
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-full border border-stone-200 px-3 py-1 text-stone-600 no-underline transition-colors hover:border-stone-300 hover:text-stone-900"
+                className="relative rounded-full border border-stone-200 px-3 py-1 text-stone-600 no-underline transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5 hover:border-stone-300 hover:text-stone-900"
               >
                 {item.label}
               </a>

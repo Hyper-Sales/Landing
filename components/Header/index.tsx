@@ -10,8 +10,8 @@ import {
 } from "motion/react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { LoginButton, SignupButton } from "../AuthActionButtons";
 import { DesktopNav } from "./DesktopNav";
@@ -20,6 +20,7 @@ import { useAnnouncementHeight } from "@/components/AnnouncementBar";
 import { useIsMobile } from "@/hooks/useMediaQuery";
 import { Link } from "@/i18n/navigation";
 import { clientEnv } from "@/lib/env";
+import { cn } from "@/lib/utils";
 
 import type { NavFeaturedPost } from "@/lib/navigation";
 
@@ -77,6 +78,36 @@ export function HeaderExperimental({
     mass: 1,
   });
 
+  // White text while the header is over a dark hero (a section marked
+  // `data-header-tone="dark"`, e.g. SolutionHero), black everywhere else.
+  const pathname = usePathname();
+  const [overDark, setOverDark] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const checkTone = useCallback(() => {
+    setScrolled(window.scrollY > 0);
+    const line = 40;
+    setOverDark(
+      Array.from(document.querySelectorAll('[data-header-tone="dark"]')).some(
+        (element) => {
+          const { top, bottom } = element.getBoundingClientRect();
+          return top <= line && bottom >= line;
+        },
+      ),
+    );
+  }, []);
+  useEffect(() => {
+    checkTone();
+    const frame = requestAnimationFrame(checkTone);
+    window.addEventListener("resize", checkTone);
+    window.addEventListener("scroll", checkTone, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", checkTone);
+      window.removeEventListener("scroll", checkTone);
+    };
+  }, [checkTone, pathname]);
+  const dark = overDark && !isMobileMenuOpen;
+
   useMotionValueEvent(scrollY, "change", (latest) => {
     const dy = latest - prevY.current;
     prevY.current = latest;
@@ -124,8 +155,19 @@ export function HeaderExperimental({
   return (
     <motion.header
       style={{ y: isMobile || isMenuOpen ? 0 : smoothY, top }}
-      className="page-width fixed top-0 right-0 left-0 z-50 flex items-center justify-between py-4"
+      data-tone={dark ? "dark" : "light"}
+      className="group/header page-width fixed top-0 right-0 left-0 z-50 flex items-center justify-between py-4"
     >
+      {/* Phones keep the header on screen, so once scrolled it gets a
+          backing (no blur filter) to keep the page from showing through. */}
+      <span
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 transition-[opacity,background-color] duration-200 md:hidden",
+          scrolled ? "opacity-100" : "opacity-0",
+          dark ? "bg-[#060a1c]/70" : "bg-white/90",
+        )}
+      />
       <Link
         href="/"
         className="z-20 flex cursor-pointer items-center gap-2 rounded-lg bg-[#262262] px-2 py-1.5 font-roboto text-2xl font-medium tracking-tighter no-underline"
@@ -148,7 +190,12 @@ export function HeaderExperimental({
           paint; nowrap keeps "Sign Up" on one line at 320px. */}
       <div className="flex items-center gap-2 sm:gap-4">
         <LoginButton
-          className="shrink-0 whitespace-nowrap max-md:px-3.5 max-md:py-2 max-md:text-[13px]"
+          className={cn(
+            "shrink-0 whitespace-nowrap max-md:px-3.5 max-md:py-2 max-md:text-[13px]",
+            // Over a dark hero, no backdrop blur: its photo keeps moving.
+            dark && "bg-[#060a1c]/35 backdrop-blur-none",
+          )}
+          colors={dark ? { text: "#ffffff", background: "#1447e6" } : undefined}
           text={t("login")}
           url={`${clientEnv.NEXT_PUBLIC_APP_URL}/login`}
         />

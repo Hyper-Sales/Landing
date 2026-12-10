@@ -13,7 +13,7 @@ import { Link, usePathname } from "@/i18n/navigation";
  *
  * To retire it, set SHOW_ANNOUNCEMENT to false.
  */
-export const SHOW_ANNOUNCEMENT = true;
+export const SHOW_ANNOUNCEMENT = false;
 
 /** Fixed height in px (h-10), so the header can offset itself exactly. */
 const BAR_HEIGHT = 40;

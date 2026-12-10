@@ -76,8 +76,8 @@ export function LoginButton({
   return (
     <motion.button
       suppressHydrationWarning
-      onMouseEnter={() => setisHovered(true)}
-      onMouseLeave={() => setisHovered(false)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setisHovered(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setisHovered(false)}
       onClick={routeToLogin}
       className={cn(
         "relative cursor-pointer overflow-hidden rounded-full border-[1.5px] px-5 py-2.5 font-untitled-sans text-[15px] font-medium tracking-tight no-underline backdrop-blur-md active:scale-97",

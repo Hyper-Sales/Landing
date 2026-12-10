@@ -1,0 +1,130 @@
+@use "../styles/app" as *;
+@use "sass:list";
+
+// Call Modal
+.call-content {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.call-modal {
+  max-height: calc(100dvh - (($medium_margin + $small_margin) * 2));
+  width: min(100dvw - ($small_margin * 2), 1000px);
+}
+
+.call-action-buttons {
+  opacity: 0;
+  transition: opacity $transition_time;
+}
+.call-modal:hover .call-action-buttons {
+  opacity: 1;
+}
+
+// Call header
+.call-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: $small_margin;
+  flex-shrink: 0;
+}
+
+.call-details {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+// Call footer
+.call-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-top: $small_margin;
+  flex-shrink: 0;
+}
+
+.call-status {
+  display: flex;
+  align-items: center;
+  gap: $small_margin;
+  > * {
+    white-space: nowrap;
+  }
+}
+
+.call-summary {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: $small_margin;
+  @include glass($color: var(--accent-color));
+  &,
+  &::before,
+  &::after {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+}
+.call-summary-toggle {
+  top: 0;
+  left: 0;
+  width: fit-content;
+  font-size: $comment;
+  padding: $smaller_margin $small_margin;
+  padding-top: 0;
+  border: none;
+  cursor: pointer;
+  color: var(--text-color);
+  background: none;
+  gap: $smaller_margin !important;
+
+  opacity: $faint_opacity;
+  transition: opacity $transition_time;
+  &:hover {
+    opacity: 1;
+  }
+  &:active {
+    opacity: $faint_opacity;
+  }
+}
+
+// Other elements
+.call-fragments {
+  display: flex;
+  flex-direction: column;
+  gap: $smaller_margin;
+
+  .call-fragments-comment {
+    font-size: $comment;
+    opacity: $faint_opacity;
+  }
+}
+
+.call-start {
+  font-size: $comment;
+  opacity: $faint_opacity;
+  margin-bottom: $small_margin;
+  white-space: nowrap;
+}
+
+.call-timespace {
+  width: min-content !important;
+  padding: $smaller_margin $small_margin;
+}
+
+.delete-button {
+  @include icon-button(
+    var(--text-color),
+    var(--background-color),
+    $small_length,
+    $border_radius
+  );
+}

@@ -13,13 +13,14 @@
   "side": {
     "onThisPage": "On this page",
     "lastUpdated": "Last updated",
-    "lastUpdatedDate": "October 5, 2026",
+    "lastUpdatedDate": "November 12, 2026",
     "questions": "Security questions?"
   },
   "sections": {
     "partners": "Platform partners",
     "data-protection": "Data protection",
     "subprocessors": "Subprocessors",
+    "compliance": "Compliance",
     "documents": "Documents"
   },
   "partners": {
@@ -100,6 +101,26 @@
   "subprocessors": {
     "title": "Subprocessors",
     "intro": "The third parties that process customer personal data for {name}. This is the same list as Schedule A of our DPA."
+  },
+  "compliance": {
+    "title": "Compliance",
+    "intro": "GDPR is live today: our commitments are in the <link>Data Processing Addendum</link>. The rest are marked Coming soon, and each one turns Live here only once it is complete.",
+    "live": "Live",
+    "soon": "Coming soon",
+    "about": {
+      "gdpr": "The EU's General Data Protection Regulation",
+      "soc1": "An audit of controls over financial reporting",
+      "soc2": "An audit of security, availability and privacy controls",
+      "iso27001": "The international standard for managing information security",
+      "cyberEssentials": "The UK government-backed cyber security scheme",
+      "hipaa": "The US law that protects health information",
+      "csaStar": "The Cloud Security Alliance's cloud security self-assessment",
+      "dpf": "The EU-U.S. Data Privacy Framework",
+      "ccpa": "The California Consumer Privacy Act",
+      "nist80053": "NIST's catalog of security and privacy controls",
+      "euAiAct": "The EU's law on artificial intelligence",
+      "nistAiRmf": "NIST's AI Risk Management Framework"
+    }
   },
   "documents": {
     "title": "Documents",

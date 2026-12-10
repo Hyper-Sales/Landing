@@ -2,8 +2,10 @@ import { ArrowRight } from "lucide-react";
 import { useLocale, useMessages, useTranslations } from "next-intl";
 import Image from "next/image";
 
+import { CallReplayCard } from "./CallReplayCard";
 import { ExampleCallCard } from "./ExampleCallCard";
 import { IndustryHero } from "./IndustryHero";
+import { SolutionHero } from "./SolutionHero";
 import { CustomAccordion } from "@/components/CustomAccordion";
 import Footer from "@/components/Footer";
 import { INTEGRATIONS, IntegrationIcon } from "@/components/Hero/integrations";
@@ -20,6 +22,7 @@ import {
 import { ClientMessages } from "@/i18n/client-messages";
 import { jsxText } from "@/i18n/jsx-text";
 import { Link } from "@/i18n/navigation";
+import { callReplay } from "@/lib/call-replays";
 import { demoAgent } from "@/lib/demo-agents";
 import { clientEnv } from "@/lib/env";
 import { homeFaqs } from "@/lib/faqs";
@@ -47,34 +50,41 @@ function Breadcrumb({
   entry,
   label,
   className,
+  dark = false,
 }: {
   entry: SolutionEntry;
   label: string;
   className?: string;
+  /** On a dark hero. */
+  dark?: boolean;
 }) {
   const t = useTranslations("SolutionPage.breadcrumb");
+  const link = cn(
+    "py-3 underline-offset-4 hover:underline",
+    dark ? "hover:text-white" : "hover:text-black",
+  );
   return (
-    <nav aria-label={t("label")} className="text-sm text-stone-500">
+    <nav
+      aria-label={t("label")}
+      className={cn("text-sm", dark ? "text-white/60" : "text-stone-500")}
+    >
       <ol className={cn("flex flex-wrap items-center gap-2", className)}>
         <li>
-          <Link
-            href="/solutions"
-            className="py-3 underline-offset-4 hover:text-black hover:underline"
-          >
+          <Link href="/solutions" className={link}>
             {t("solutions")}
           </Link>
         </li>
         <li aria-hidden="true">/</li>
         <li>
-          <Link
-            href={`/solutions#${entry.kind}`}
-            className="py-3 underline-offset-4 hover:text-black hover:underline"
-          >
+          <Link href={`/solutions#${entry.kind}`} className={link}>
             {label}
           </Link>
         </li>
         <li aria-hidden="true">/</li>
-        <li aria-current="page" className="text-stone-900">
+        <li
+          aria-current="page"
+          className={dark ? "text-white" : "text-stone-900"}
+        >
           {entry.title}
         </li>
       </ol>
@@ -98,6 +108,7 @@ export function SolutionPage({
     .map((id) => INTEGRATIONS.find((integration) => integration.id === id))
     .filter((integration) => integration !== undefined);
   const build = buildAgentHref(entry.prompt, content.integrations);
+  const replay = callReplay(entry.slug, locale);
   const faqs = [
     ...content.faqs.map((faq, index) => ({ id: `faq-${index}`, ...faq })),
     ...homeFaqs(messages.Faqs).filter((faq) => SHARED_FAQ_IDS.includes(faq.id)),
@@ -295,30 +306,61 @@ export function SolutionPage({
       <>
         <main className="bg-white font-sans text-[#1A1A1A]">
           {breadcrumbData}
-          <ClientMessages namespaces={["SolutionPage", "PromptBox"]}>
-            <IndustryHero
-              breadcrumb={
-                <Breadcrumb
-                  entry={entry}
-                  label={kind.label}
-                  className="justify-center"
+          {content.hero ? (
+            // The photo hero (pilot: insurance, 2026-12-04); the prompt
+            // that used to be the hero follows it.
+            <>
+              <SolutionHero
+                art={content.hero}
+                breadcrumb={
+                  <Breadcrumb entry={entry} label={kind.label} dark />
+                }
+                headline={content.headline}
+                summary={entry.summary}
+                buildHref={build}
+              />
+              <ClientMessages namespaces={["SolutionPage", "PromptBox"]}>
+                <IndustryHero
+                  prompt={entry.prompt}
+                  integrations={content.integrations}
                 />
-              }
-              headline={content.headline}
-              summary={entry.summary}
-              prompt={entry.prompt}
-              integrations={content.integrations}
-            />
-          </ClientMessages>
+              </ClientMessages>
+            </>
+          ) : (
+            <ClientMessages namespaces={["SolutionPage", "PromptBox"]}>
+              <IndustryHero
+                breadcrumb={
+                  <Breadcrumb
+                    entry={entry}
+                    label={kind.label}
+                    className="justify-center"
+                  />
+                }
+                headline={content.headline}
+                summary={entry.summary}
+                prompt={entry.prompt}
+                integrations={content.integrations}
+              />
+            </ClientMessages>
+          )}
 
           {/* An example call, on Hyper blue */}
           <section className={BAND_BLUE}>
-            <div className="page-width grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+            <div
+              className={cn(
+                "page-width grid items-center gap-12 py-20 md:py-28 lg:gap-16",
+                // The app's call window needs room: it takes about 60%
+                // of the band, the example card about half.
+                replay
+                  ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-12"
+                  : "lg:grid-cols-[1fr_1.1fr]",
+              )}
+            >
               <div>
                 <p className="text-xs font-medium tracking-[1px] text-white/60 uppercase">
                   {t("industry.callEyebrow")}
                 </p>
-                <h2 className="mt-3 text-3xl leading-tight font-medium tracking-tight md:text-4xl lg:text-5xl">
+                <h2 className="mt-3 text-3xl leading-tight font-medium tracking-tight text-balance md:text-4xl lg:text-5xl">
                   {t("industry.callTitle")}
                 </h2>
                 <p className="mt-5 max-w-md text-lg text-white/75">
@@ -332,7 +374,11 @@ export function SolutionPage({
                   {buildArrow}
                 </a>
               </div>
-              <ExampleCallCard call={content.call} />
+              {replay ? (
+                <CallReplayCard data={replay} />
+              ) : (
+                <ExampleCallCard call={content.call} />
+              )}
             </div>
           </section>
 
@@ -370,31 +416,61 @@ export function SolutionPage({
     <>
       <main className="bg-white font-sans text-[#1A1A1A]">
         {breadcrumbData}
-        {/* Hero */}
-        <section className="page-width grid items-center gap-12 pt-32 pb-16 md:pt-40 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-24">
-          <div>
-            <Breadcrumb entry={entry} label={kind.label} />
-            <h1 className="mt-5 text-4xl leading-[1.05] font-medium tracking-tight text-black sm:text-5xl lg:text-6xl">
-              {content.headline}
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-stone-600 md:text-xl">
-              {entry.summary}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={build} className={PRIMARY_BUTTON}>
-                {t("useCase.build")}
-                {buildArrow}
-              </a>
-              <Link
-                href={agent ? "#live-demo" : "/#live-demo"}
-                className={SECONDARY_BUTTON}
-              >
-                {t("useCase.demo")}
-              </Link>
+        {/* Hero: the photo hero once the page has its photo. */}
+        {content.hero ? (
+          <SolutionHero
+            art={content.hero}
+            breadcrumb={<Breadcrumb entry={entry} label={kind.label} dark />}
+            headline={content.headline}
+            summary={entry.summary}
+            buildHref={build}
+            buildLabel={t("useCase.build")}
+            demo={{
+              href: agent ? "#live-demo" : "/#live-demo",
+              label: t("useCase.demo"),
+            }}
+          />
+        ) : (
+          <section
+            className={cn(
+              "page-width grid items-center gap-12 pt-32 pb-16 md:pt-40 lg:gap-16 lg:pb-24",
+              // The app's call window needs more room than the example
+              // card: side by side only from xl, and wider there.
+              replay
+                ? "xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]"
+                : "lg:grid-cols-[1.05fr_1fr]",
+            )}
+          >
+            <div>
+              <Breadcrumb entry={entry} label={kind.label} />
+              <h1 className="mt-5 text-4xl leading-[1.05] font-medium tracking-tight text-black sm:text-5xl lg:text-6xl">
+                {content.headline}
+              </h1>
+              <p className="mt-6 max-w-xl text-lg text-stone-600 md:text-xl">
+                {entry.summary}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href={build} className={PRIMARY_BUTTON}>
+                  {t("useCase.build")}
+                  {buildArrow}
+                </a>
+                <Link
+                  href={agent ? "#live-demo" : "/#live-demo"}
+                  className={SECONDARY_BUTTON}
+                >
+                  {t("useCase.demo")}
+                </Link>
+              </div>
             </div>
-          </div>
-          <ExampleCallCard call={content.call} />
-        </section>
+            {replay ? (
+              <div className="mx-auto w-full max-w-2xl min-w-0 xl:max-w-none">
+                <CallReplayCard data={replay} />
+              </div>
+            ) : (
+              <ExampleCallCard call={content.call} />
+            )}
+          </section>
+        )}
 
         {/* Live demo with this use case's own agent */}
         {agent && (

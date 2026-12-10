@@ -1,0 +1,287 @@
+@use "../styles/app" as *;
+//Thought
+.thought-log {
+  display: flex;
+  flex-direction: column;
+  padding: $smaller_margin $small_margin;
+  gap: $smaller_margin;
+  height: min-content;
+  max-width: 55%;
+  &,
+  * {
+    color: var(--text-color);
+  }
+
+  align-self: flex-start;
+  @include glass(var(--background-color), $opacity: 1);
+
+  .thought-log-content {
+    font-size: $p;
+    opacity: $faint_opacity;
+    line-height: 1.5;
+    transition: opacity $transition_time;
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+//Message
+.message-log {
+  display: flex;
+  flex-direction: column;
+  padding: $small_margin;
+  gap: $smaller_margin;
+  height: min-content;
+  max-width: 55%;
+  font-size: $p;
+
+  .token-bracket,
+  .token-angle {
+    opacity: $faint_opacity;
+  }
+
+  &.client {
+    align-self: flex-end;
+    z-index: 1;
+    @include glass(var(--accent-color), $opacity: 0.3, $blur: none);
+    &,
+    &::after,
+    &::before {
+      border-bottom-right-radius: 0;
+    }
+  }
+  &.agent,
+  &.contact,
+  &.user,
+  &.system {
+    z-index: 1;
+    align-self: flex-start;
+    max-width: 70%;
+    &,
+    &::after,
+    &::before {
+      border-bottom-left-radius: 0;
+    }
+  }
+
+  // TODO: Implement contact/user/agent styles with icons
+
+  .message-log-content {
+    font-size: $p;
+    line-height: 1.5;
+  }
+
+  &.client .message-log-time {
+    align-self: flex-end;
+  }
+  &.agent .message-log-content {
+    align-self: flex-start;
+  }
+
+  .message-log-time {
+    font-size: calc($comment / 1.15);
+    color: var(--text-color);
+    opacity: $faint_opacity;
+  }
+}
+
+// Participant joined/left
+.participant-joined-log,
+.participant-left-log {
+  @include glass(
+    var(--secondary-color),
+    $opacity: 1,
+    $blur: none,
+    $border_radius: $small_border_radius
+  );
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: $smaller_margin;
+  padding: $smaller_margin $small_margin;
+  width: 100%;
+  align-self: center;
+  height: min-content;
+  font-size: $comment;
+  &::before,
+  &::after {
+    transition: opacity $transition_time;
+  }
+
+  // cursor: pointer;
+  // &:hover {
+  //   @include glass(
+  //     var(--accent-color),
+  //     $opacity: 0.5,
+  //     $blur: none,
+  //     $border_radius: $small_border_radius
+  //   );
+  // }
+
+  .content {
+    display: flex;
+    align-items: center;
+    gap: $smaller_margin;
+    overflow: hidden;
+  }
+
+  .icon {
+    color: var(--accent-color);
+    width: $small_length;
+    flex-shrink: 0;
+  }
+
+  .name {
+    color: var(--accent-color);
+    font-size: $comment;
+    line-height: 1.5;
+    @include ellipsis();
+  }
+
+  .time {
+    margin-left: auto;
+    font-size: calc($comment / 1.15);
+    color: var(--text-color);
+    opacity: $faint_opacity;
+    flex-shrink: 0;
+  }
+}
+
+// Function Call and Output
+.function-call-log,
+.function-call-output-log {
+  @include glass(
+    var(--accent-color),
+    $opacity: 0.3,
+    $blur: none,
+    $border_radius: $small_border_radius
+  );
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $medium_margin;
+  row-gap: $smaller_margin;
+  padding: $smaller_margin $small_margin;
+  width: 70%;
+  align-self: flex-start;
+  height: min-content;
+  font-size: $comment;
+  &::before,
+  &::after {
+    transition: opacity $transition_time;
+  }
+
+  &.active:hover {
+    @include glass(
+      var(--accent-color),
+      $opacity: 0.5,
+      $blur: none,
+      $border_radius: $small_border_radius
+    );
+  }
+
+  .title {
+    display: flex;
+    align-items: center;
+    gap: $smaller_margin;
+    overflow: hidden;
+  }
+
+  .icon {
+    color: var(--accent-color);
+    width: $small_length;
+    flex-shrink: 0;
+  }
+
+  .name {
+    color: var(--accent-color);
+    font-size: $comment;
+    line-height: 1.5;
+    @include ellipsis();
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: $smaller_margin;
+    overflow: hidden;
+    // flex: 1;
+  }
+
+  .tool-label {
+    display: flex;
+    align-items: center;
+    gap: $smaller_margin;
+    min-width: 0;
+  }
+
+  .prefix {
+    color: var(--accent-color);
+    font-size: $comment;
+    flex-shrink: 0;
+  }
+
+  .tool-logo {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .tool-name {
+    color: var(--text-color);
+    font-size: $comment;
+    line-height: 1.5;
+    @include ellipsis();
+  }
+
+  .code-block {
+    border-radius: $small_border_radius;
+    margin: 0 !important;
+    padding: $small_margin;
+    max-height: 14rem;
+    overflow: auto;
+    background: #fff;
+    color: #24292f;
+    text-align: left;
+    white-space: pre;
+    * {
+      font-size: calc($comment / 1.1);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+  }
+
+  .time {
+    margin-left: auto;
+    place-self: flex-end;
+    font-size: calc($comment / 1.15);
+    color: var(--text-color);
+    opacity: $faint_opacity;
+    flex-shrink: 0;
+  }
+}
+
+// Site change: phones. Rows wrap their time under the name instead of
+// cutting the name, and bubbles may take more of the width.
+@media (max-width: $smartphone_width) {
+  .message-log {
+    max-width: 85%;
+    &.agent,
+    &.contact,
+    &.user,
+    &.system {
+      max-width: 90%;
+    }
+  }
+  .participant-joined-log,
+  .participant-left-log {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .function-call-log,
+  .function-call-output-log {
+    width: 100%;
+  }
+}

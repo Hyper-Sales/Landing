@@ -256,7 +256,7 @@ export default async function AgentsPage({ params }: Props) {
                     </p>
                     <Link
                       href="/contact-us"
-                      className="mt-2 inline-flex items-center gap-1 py-1 text-sm font-medium text-violet-800 underline-offset-4 hover:underline"
+                      className="mt-0.5 -mb-1.5 inline-flex items-center gap-1 py-2.5 text-sm font-medium text-violet-800 underline-offset-4 hover:underline"
                     >
                       {t("models.byom.cta")}
                       <ArrowRight aria-hidden className="size-3.5" />

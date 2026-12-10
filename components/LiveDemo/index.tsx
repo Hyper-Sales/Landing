@@ -28,7 +28,7 @@ export default function LiveDemo() {
   return (
     <section
       id="live-demo"
-      className="relative my-30 flex flex-col items-center gap-12"
+      className="relative my-30 flex scroll-mt-24 flex-col items-center gap-12"
     >
       {/* An h2: the hero's headline is the homepage's only h1. */}
       <h2 className="max-w-3xl text-center font-roboto text-[2.25rem] leading-[1.1] font-medium tracking-tighter sm:text-[4.25rem]">

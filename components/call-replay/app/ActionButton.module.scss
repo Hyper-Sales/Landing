@@ -1,0 +1,41 @@
+@use "../styles/app" as *;
+
+.action-button {
+  @include icon-button();
+
+  &.glow:hover {
+    color: var(--accent-color) !important;
+    @include glow(var(--accent-color));
+  }
+}
+
+.delete-button {
+  &:hover {
+    color: $red-dark !important;
+    @include glow($red-dark);
+  }
+}
+
+.edit-button {
+  @include icon-button($color: var(--text-color), $size: $small_length);
+  &:hover {
+    color: var(--accent-color) !important;
+    @include glow(var(--accent-color));
+  }
+}
+
+.info-button {
+  @include icon-button($color: var(--text-color), $size: $small_length);
+  &:hover {
+    color: var(--accent-color) !important;
+    @include glow(var(--accent-color));
+  }
+}
+
+.call-button {
+  @include icon-button($color: var(--text-color), $size: $small_length);
+  &:hover {
+    color: var(--accent-color) !important;
+    @include glow(var(--accent-color));
+  }
+}

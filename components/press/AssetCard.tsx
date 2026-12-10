@@ -31,6 +31,16 @@ export function AssetCard({
   const t = useTranslations("Press");
   const single = asset.files.length === 1;
   const title = t(`assets.${asset.id}.title`);
+  const details = asset.files.map((file) => {
+    const size = fileSize(file.href);
+    const label = t(`files.${file.label}`);
+    return {
+      file,
+      label,
+      detail: size ? t("fileDetail", { label, size }) : label,
+      size,
+    };
+  });
 
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border border-border bg-white">
@@ -70,10 +80,7 @@ export function AssetCard({
             single ? "flex" : "grid grid-cols-2 sm:flex sm:flex-nowrap",
           )}
         >
-          {asset.files.map((file) => {
-            const size = fileSize(file.href);
-            const label = t(`files.${file.label}`);
-            const detail = size ? t("fileDetail", { label, size }) : label;
+          {details.map(({ file, label, detail }) => {
             return (
               <a
                 key={file.href}
@@ -81,7 +88,7 @@ export function AssetCard({
                 download
                 title={detail}
                 aria-label={t("downloadLabel", { title, detail })}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-border px-3 py-1.5 font-sans text-[12.5px] font-medium tracking-tight whitespace-nowrap text-foreground no-underline transition-colors hover:border-brand-blue hover:text-brand-blue"
+                className="relative inline-flex items-center justify-center gap-1.5 rounded-full border border-border px-3 py-1.5 font-sans text-[12.5px] font-medium tracking-tight whitespace-nowrap text-foreground no-underline transition-colors after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] hover:border-brand-blue hover:text-brand-blue"
               >
                 <Download className="size-3.5 shrink-0" aria-hidden="true" />
                 {label}
@@ -89,6 +96,12 @@ export function AssetCard({
             );
           })}
         </div>
+        {/* Touch screens never show the tooltip, so phones list the sizes. */}
+        {details.some((d) => d.size) ? (
+          <p className="mt-2 font-sans text-[12px] text-prose-muted sm:hidden">
+            {details.map((d) => d.detail).join(" · ")}
+          </p>
+        ) : null}
       </div>
     </div>
   );

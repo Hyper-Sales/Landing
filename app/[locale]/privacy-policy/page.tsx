@@ -23,11 +23,11 @@ export default function PrivacyPolicyPage() {
       <div className="max-w-full">
         {/* Header */}
         <div className="flex flex-col items-center gap-5 px-[10%] pt-36 pb-12">
-          <h1 className="text-center text-8xl leading-[1.1] font-medium tracking-tight text-black">
+          <h1 className="text-center text-5xl leading-[1.1] font-medium tracking-tight text-black sm:text-7xl lg:text-8xl">
             Privacy Policy
           </h1>
           <p className="text-center text-sm font-medium tracking-[1px] text-stone-700 uppercase">
-            Last updated: November 15, 2026
+            Last updated: September 1, 2026
           </p>
         </div>
         {/* <div className="flex flex-col items-center gap-8 py-30 px-[10%] bg-blue-600">
@@ -155,8 +155,9 @@ export default function PrivacyPolicyPage() {
               <UL>
                 <LI>
                   <strong>Plan Usage:</strong> Total minutes consumed during
-                  each billing period against your plan&apos;s monthly minute
-                  allowance, and any purchased credit-pack minutes
+                  each billing period against your plan allowance (10,000
+                  minutes/month for Basic; 60,000 minutes/month for Advanced;
+                  custom limits for Enterprise)
                 </LI>
                 <LI>
                   <strong>Usage Percentage:</strong> Real-time percentage of
@@ -202,8 +203,9 @@ export default function PrivacyPolicyPage() {
                 <LI>Provide CRM and analytics features</LI>
                 <LI>Deliver customer support and technical assistance</LI>
                 <LI>
-                  Track plan usage in minutes and enforce your plan&apos;s
-                  minute allowance
+                  Track plan usage in minutes and enforce plan limits for Basic
+                  (10,000 min/month), Advanced (60,000 min/month), and
+                  Enterprise plans
                 </LI>
                 <LI>
                   Send 80% usage alerts via email, in-app notifications, and

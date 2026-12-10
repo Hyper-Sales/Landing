@@ -1,0 +1,49 @@
+@use "../styles/app" as *;
+
+// The app's light theme (src/styles/_themes.scss), set on the window itself
+// so it never touches the rest of the site.
+.theme {
+  --title-color: #{$light-title-color};
+  --text-color: #{$light-text-color};
+  --background-color: #{$light-background-color};
+  --primary-color: #{$light-primary-color};
+  --secondary-color: #{$light-secondary-color};
+  --accent-color: #{$light-accent-color};
+  --shadow-color: #{$light-shadow-color};
+  --border-color: #{$light-border-color};
+  --hover-color: #{$light-hover-color};
+  color: var(--text-color);
+  font-size: $p;
+  // The app's scrollbar (src/styles/globals.scss :root), inherited by every
+  // scroll area in the window.
+  scrollbar-color: #888 transparent;
+  // The app's glass paints its tints on ::before/::after at z-index -1:
+  // keep them inside the window.
+  isolation: isolate;
+}
+
+// The app's modal panel (src/styles/components/Modal.module.scss), shown in
+// the page instead of over it. Its frosted backdrop is left out (no blur on
+// the site), so it sits on white.
+.modal {
+  @include modal($height: none, $width: 100%);
+  background-color: var(--background-color);
+  // The mixin's z-index lifts the pop-up over its overlay; in the page it
+  // would sit over the site's header and menus.
+  z-index: 0;
+}
+
+// A cap on the height, as the app's pop-up has (CallModal's .call-modal),
+// so the transcript scrolls inside the window. Never a fixed height: the
+// summary bar is sized `height: 100%`, which only stays a bar while the
+// window's height comes from its content.
+.window {
+  max-height: min(44rem, calc(100svh - 6rem));
+}
+
+// Phones: a thinner frame, so the transcript keeps the width.
+@media (max-width: $smartphone_width) {
+  .modal {
+    padding: $smaller_margin;
+  }
+}

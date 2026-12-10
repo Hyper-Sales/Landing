@@ -58,10 +58,13 @@ function NodeCard({
   node,
   status,
   dimmed,
+  compact,
 }: {
   node: RunNode;
   status: Status;
   dimmed?: boolean;
+  /** The outcome cards: below sm, no kind icon and an icon-only badge. */
+  compact?: boolean;
 }) {
   const t = useTranslations("WorkflowRun");
   const { icon: Icon, chip } = KINDS[node.kind];
@@ -94,7 +97,9 @@ function NodeCard({
           ) : (
             <Check className="size-3" />
           )}
-          {status === "running" ? t("running") : t("completed")}
+          <span className={cn(compact && "max-sm:sr-only")}>
+            {status === "running" ? t("running") : t("completed")}
+          </span>
         </span>
       )}
       <div className="flex items-start gap-3">
@@ -102,6 +107,7 @@ function NodeCard({
           className={cn(
             "flex size-8 shrink-0 items-center justify-center rounded-lg",
             chip,
+            compact && "max-sm:hidden",
           )}
         >
           <Icon className="size-4" />
@@ -251,6 +257,7 @@ export function WorkflowRun({ className }: { className?: string }) {
                 node={outcome.node}
                 status={taken ? statusAt(LAST) : "idle"}
                 dimmed={!taken && branchLit}
+                compact
               />
             </div>
           );

@@ -17,7 +17,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const TOP_LEVEL =
-  "flex cursor-pointer items-center gap-1 text-[15px] font-normal tracking-tight whitespace-nowrap text-black no-underline outline-none transition-opacity hover:opacity-70 focus-visible:opacity-70 xl:text-[16px]";
+  "flex cursor-pointer items-center gap-1 text-[15px] font-normal tracking-tight whitespace-nowrap text-black no-underline outline-none transition-[opacity,color] duration-300 group-data-[tone=dark]/header:text-white hover:opacity-70 focus-visible:opacity-70 xl:text-[16px]";
 
 const COLUMN_HEADING =
   "px-3 pt-1 pb-2 text-[13px] tracking-tight text-stone-500";
@@ -327,7 +327,7 @@ export function DesktopNav({
       onValueChange={(value) => onOpenChange?.(value !== "")}
       className="hidden lg:block xl:absolute xl:left-1/2 xl:-translate-x-1/2"
     >
-      <NavigationMenu.List className="flex items-center gap-4 rounded-full bg-white/70 px-5 py-3 backdrop-blur-md xl:gap-5 xl:px-7">
+      <NavigationMenu.List className="flex items-center gap-4 rounded-full bg-white/70 px-5 py-3 ring-white/15 backdrop-blur-md transition-colors duration-300 group-data-[tone=dark]/header:bg-[#060a1c]/35 group-data-[tone=dark]/header:ring-1 group-data-[tone=dark]/header:backdrop-blur-none xl:gap-5 xl:px-7">
         {headerNav(messages).map((item) => (
           <NavigationMenu.Item key={item.label}>
             {isNavMenu(item) ? (

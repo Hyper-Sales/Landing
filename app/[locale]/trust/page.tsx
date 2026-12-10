@@ -6,7 +6,9 @@ import Link from "next/link";
 
 import Footer from "@/components/Footer";
 import { SubprocessorTable } from "@/components/legal/SubprocessorTable";
+import { ComplianceGrid } from "@/components/trust/ComplianceBadges";
 import { toLocale } from "@/i18n/routing";
+import { COMPLIANCE, type ComplianceId } from "@/lib/compliance";
 import { clientEnv } from "@/lib/env";
 import { pageMetadata } from "@/lib/seo";
 
@@ -89,6 +91,7 @@ const sections = [
   "partners",
   "data-protection",
   "subprocessors",
+  "compliance",
   "documents",
 ] as const;
 
@@ -194,6 +197,10 @@ export default async function TrustPage({ params }: Props) {
   const protections: { title: string; body: string }[] =
     t.raw("protection.items");
   const documents: { label: string; body: string }[] = t.raw("documents.items");
+  // What each standard is, shown when a badge is hovered.
+  const complianceAbout = Object.fromEntries(
+    COMPLIANCE.map((item) => [item.id, t(`compliance.about.${item.id}`)]),
+  ) as Record<ComplianceId, string>;
 
   return (
     <>
@@ -230,7 +237,7 @@ export default async function TrustPage({ params }: Props) {
                       <li key={section}>
                         <a
                           href={`#${section}`}
-                          className="inline-block py-1 text-stone-600 underline-offset-4 hover:text-black hover:underline"
+                          className="-my-1 inline-block py-2 text-stone-600 underline-offset-4 hover:text-black hover:underline"
                         >
                           {t(`sections.${section}`)}
                         </a>
@@ -246,7 +253,7 @@ export default async function TrustPage({ params }: Props) {
                   <SideLabel>{t("side.questions")}</SideLabel>
                   <a
                     href={`mailto:${contactMail}`}
-                    className="text-sm break-all text-[#1447e6] underline-offset-4 hover:underline"
+                    className="-my-2 inline-block py-2 text-sm break-all text-[#1447e6] underline-offset-4 hover:underline"
                   >
                     {contactMail}
                   </a>
@@ -325,6 +332,32 @@ export default async function TrustPage({ params }: Props) {
                   intro={t("subprocessors.intro", { name })}
                 />
                 <SubprocessorTable />
+              </section>
+
+              {/* Only a badge marked live is a claim; see lib/compliance.ts. */}
+              <section>
+                <SectionHeading
+                  id="compliance"
+                  title={t("compliance.title")}
+                  intro={jsxText((v) => t.rich("compliance.intro", v), {
+                    link: (chunks) => (
+                      <Link
+                        href="/dpa"
+                        className="text-[#1447e6] underline-offset-4 hover:underline"
+                      >
+                        {chunks}
+                      </Link>
+                    ),
+                  })}
+                />
+                <ComplianceGrid
+                  items={COMPLIANCE}
+                  labels={{
+                    live: t("compliance.live"),
+                    soon: t("compliance.soon"),
+                  }}
+                  about={complianceAbout}
+                />
               </section>
 
               <section>

@@ -298,7 +298,7 @@ export function MobileMenu({
           animate={{ y: 0 }}
           exit={{ y: "-100%" }}
           transition={{ duration: 0.5, ease: [0.215, 0.61, 0.355, 1] }}
-          className="fixed inset-0 z-15 box-border flex min-h-screen flex-col overflow-y-auto overscroll-contain bg-white px-6 py-6"
+          className="fixed inset-0 z-15 box-border flex flex-col overflow-y-auto overscroll-contain bg-white px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]"
         >
           {/* Navigation List */}
           <Accordion.Root

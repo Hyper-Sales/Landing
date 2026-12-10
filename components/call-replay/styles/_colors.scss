@@ -1,0 +1,64 @@
+// Copied as is from the Hyper app (src/styles/_colors.scss).
+@use "sass:color";
+
+/* Light theme variables */
+$light-title-color: rgb(17, 17, 17); // Headings
+$light-text-color: rgb(34, 34, 34); // Text
+$light-background-color: rgb(255, 255, 255); // Background
+$light-primary-color: rgb(
+  230,
+  240,
+  250
+); // Main sections, highlight and buttons
+$light-secondary-color: rgb(
+  224,
+  227,
+  234
+); // Secondary buttons, supporting elements
+$light-accent-color: rgb(0, 151, 210); // Links, important highlights
+$light-shadow-color: rgba(40, 60, 90, 0.18); // Shadow for depth
+$light-border-color: rgb(224, 227, 234); // Borders (dividers)
+$light-hover-color: rgba(0, 112, 210, 0.18); // Hover
+
+/* Dark theme variables */
+$dark-title-color: rgb(240, 245, 250); // Headings
+$dark-text-color: rgb(255, 255, 255); // Text
+$dark-background-color: rgb(22, 27, 34); // Background
+$dark-primary-color: rgb(30, 35, 45); // Main sections, highlight and buttons
+$dark-secondary-color: rgb(
+  40,
+  50,
+  60
+); // Secondary buttons, supporting elements
+$dark-accent-color: rgb(0, 122, 204); // Links, important highlights
+$dark-shadow-color: rgba(0, 0, 0, 0.3); // Shadow for depth
+$dark-border-color: rgb(40, 50, 60); // Borders (dividers)
+$dark-hover-color: rgba(74, 158, 255, 0.15); // Hover
+
+/* Custom colors */
+$white: #ffffff;
+$gray: #bebebe;
+$black: #000000;
+$bronze: #a4753b;
+$cyan: #80d0f7;
+$blue: #7ab6f9;
+$dark-blue: #345ea8;
+$violet: #b4a7f5;
+$grape: #9d7fd3;
+$pink: #ff9aa2;
+$red-light: #e57373;
+$red-dark: #bd2a2a;
+$orange: #f09b48;
+$yellow: #f0ca4e; // TODO: remove $yellow
+$yellow-light: #fbf5e0;
+$yellow-dark: #795101;
+$green-light: #3aa776;
+$green-dark: #239553;
+$teal: #79d4c6;
+
+/* Custom status colors */
+$hot: $red-dark;
+$active: $green-light;
+$inactive: $blue;
+$pending: $yellow;
+$dead: $gray;

@@ -112,7 +112,7 @@ export default async function PostPage({ params }: Params) {
       <header className="measure pt-6 text-center">
         <Link
           href={`/blog/category/${post.category}`}
-          className="font-sans text-[13px] font-medium tracking-tight text-brand-blue no-underline hover:underline"
+          className="relative font-sans text-[13px] font-medium tracking-tight text-brand-blue no-underline after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] hover:underline"
         >
           {t(`categories.${post.category}`)}
         </Link>

@@ -64,6 +64,10 @@
     "note": {
       "text": "Handling patient health information? Talk to us about your requirements before you go live.",
       "cta": "Contact us"
+    },
+    "hero": {
+      "alt": "A hospital lit up at dusk under a deep blue sky",
+      "subject": "healthcare"
     }
   },
   "financial-services": {
@@ -127,6 +131,10 @@
         "Meeting booked with an advisor",
         "Confirmation sent from Gmail"
       ]
+    },
+    "hero": {
+      "alt": "London's financial district at dusk, its towers lit against a violet sky",
+      "subject": "financial services"
     }
   },
   "insurance": {
@@ -190,6 +198,10 @@
         "Claims team notified by email",
         "Reference sent by WhatsApp"
       ]
+    },
+    "hero": {
+      "alt": "A storm cloud rolling toward a lone house on open grassland",
+      "subject": "insurance"
     }
   },
   "logistics": {
@@ -253,6 +265,10 @@
         "New window sent by WhatsApp",
         "Call logged in Google Sheets"
       ]
+    },
+    "hero": {
+      "alt": "A container ship loaded under lit cranes at a port at night",
+      "subject": "logistics"
     }
   },
   "retail": {
@@ -316,6 +332,10 @@
         "Request logged in Zoho",
         "Summary emailed to the store team"
       ]
+    },
+    "hero": {
+      "alt": "A lit shop window at night, with clothes on mannequins",
+      "subject": "retail and consumer goods"
     }
   },
   "travel-hospitality": {
@@ -380,6 +400,10 @@
         "Confirmation emailed from Gmail",
         "Call handled in Spanish"
       ]
+    },
+    "hero": {
+      "alt": "A traveller in silhouette at an airport window as a plane takes off",
+      "subject": "travel and hospitality"
     }
   },
   "survey": {

@@ -96,7 +96,7 @@ export default async function RolePage({ params }: Params) {
         <header className="pt-2">
           <Link
             href="/careers"
-            className="inline-flex items-center gap-1.5 font-sans text-[13px] text-prose-muted no-underline transition-colors hover:text-brand-blue"
+            className="-my-2 inline-flex items-center gap-1.5 py-2 font-sans text-[13px] text-prose-muted no-underline transition-colors hover:text-brand-blue"
           >
             <ArrowLeft className="size-3.5" aria-hidden="true" />
             {t("allPositions")}

@@ -187,7 +187,7 @@ export default async function KislukStoryPage({ params }: Props) {
                 <li>
                   <Link
                     href="/customers"
-                    className="underline-offset-4 hover:text-black hover:underline"
+                    className="-my-2 inline-block py-2 underline-offset-4 hover:text-black hover:underline"
                   >
                     {stories("customerStories")}
                   </Link>

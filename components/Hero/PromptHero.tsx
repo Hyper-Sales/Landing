@@ -5,7 +5,7 @@ import { MotionConfig, motion } from "motion/react";
 import { useMessages, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
-import { HeroGrid } from "./HeroGrid";
+import { HERO_LOOK, HeroBackdrop } from "./HeroBackdrop";
 import { PromptBox } from "./PromptBox";
 import { INITIAL_LOAD_DURATION } from "@/lib/constants";
 import { solutionCatalog } from "@/lib/solutions";
@@ -56,8 +56,9 @@ export function PromptHero() {
   };
 
   return (
-    <section className="relative isolate overflow-hidden bg-white">
-      <HeroGrid />
+    // See-through (the page is white): the feather pen rests behind it.
+    <section className="relative isolate overflow-hidden">
+      <HeroBackdrop />
       {/* The server can't know the visitor's reduced-motion setting, so
           `initial` must not depend on it or hydration mismatches. Reduced
           motion instead drops the slide here and keeps only the fade. */}
@@ -105,7 +106,7 @@ export function PromptHero() {
 
           <motion.div
             variants={item}
-            className="mt-9 no-scrollbar w-full max-w-[760px] overflow-x-auto [mask-image:linear-gradient(to_right,black_80%,transparent)] sm:mt-10 sm:[mask-image:none]"
+            className="mt-9 no-scrollbar w-full max-w-[760px] overflow-x-auto sm:mt-10 max-sm:ltr:[mask-image:linear-gradient(to_right,black_80%,transparent)] max-sm:rtl:[mask-image:linear-gradient(to_left,black_80%,transparent)]"
           >
             {/* Tighter from tablets up, so all the use cases fit on one line. */}
             <div className="flex w-max gap-2 pe-8 sm:w-auto sm:flex-wrap sm:justify-center sm:gap-1.5 sm:pe-0">
@@ -137,6 +138,7 @@ export function PromptHero() {
               // Types for everyone, reduced motion included: the owner's
               // call, since it is text changing in place, not movement.
               animate={loaded}
+              frame={HERO_LOOK === "blue" ? "blue" : "lines"}
             />
           </motion.div>
         </motion.div>

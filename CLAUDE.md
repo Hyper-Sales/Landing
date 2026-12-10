@@ -96,9 +96,34 @@ it when asked to continue, and update it when a task lands.
       one 90 (60) px further out on each side, on `skewY(30deg)`.
     - Layers move in 350 ms ease-out, 50 ms later per layer away.
     - The card is 580 px tall, centred, at least 88 px from the top.
+- `/pricing` follows getswan.com/pricing in Hyper's blues: the plan cards
+  (`components/pricing/PricingPlans.tsx`), "How pricing works" with our
+  own drawings (`PricingArt.tsx`) and the FAQ. Plans are billed monthly
+  only: no Annually/Monthly switch, annual price or annual discount
+  anywhere (owner's call, 2026-12-09). The free week is on Basic and
+  Advanced only, never Starter (owner's call). The cards follow
+  attio.com/pricing: white, a mark with one more ring per plan, a
+  blue outline on the popular one (owner's picks). Under the cards, "Need
+  a discount?" sends people to Mika's live demo: the owner's Easter egg,
+  where she can send a coupon. Don't ship it before she can. The owner
+  wants this page kept simple. Every number (prices, minutes, the free
+  week, the rollover cap) is in `lib/pricing.ts` and reaches
+  the sentences as message arguments, so change a number there and
+  nowhere else. Prices are public promises: only the owner sets them.
+  Seats are free on every plan, and the page never estimates a number of
+  calls (owner's calls).
 - `/trust` (Trust Center) and `/dpa` share the subprocessor list in
   `lib/subprocessors.ts`. That list is the DPA's Schedule A, and the DPA
   promises customers an email 30 days before a subprocessor is added.
+- `/trust` also shows the compliance badges, above Documents
+  (`lib/compliance.ts`, drawn in `components/trust/ComplianceBadges.tsx`,
+  after harmony.io's grid). Only GDPR is `live`; the rest say "Coming
+  soon" (owner's call). Mark a badge `live` only when the owner confirms
+  it. The owner wants the seals as detailed as Harmony's (words around
+  the ring, outlined letters and stars), in Hyper's blues. They are our
+  own drawings: never use a standards body's official seal, and never
+  write "certified" on one. Hovering a card shows what the standard is
+  (`compliance.about` in the messages).
 - Editorial pages live in the `app/[locale]/(editorial)` route group: `/blog`,
   `/blog/[slug]`, `/blog/category/[slug]`, `/careers`, `/careers/[slug]`,
   `/press`, `/affiliates(/apply)`, `/partners(/apply)`. Their layout adds
@@ -271,6 +296,56 @@ the owner set for it:
   logo, the hinge's foot is sharp while closed and rounds a little while it
   moves.
 
+## Feather pen
+
+The Master agent (a feature of the app, which is a separate project: ask
+the owner about it, it is not in this repo) writes with a feather pen.
+`master-cursor/` holds all of it, for the app's team to copy: it imports
+nothing from the site and has no dependencies. Its `README.md` is the
+guide for the app's developers; keep it true when the code changes.
+
+- `createMasterCursor()` (`src/cursor.ts`) is the pen at work: it glides,
+  writes and clicks on a page, in plain TypeScript. `src/react` has
+  `useMasterCursor` and `<Quill>`, the pen as a picture for the landing
+  page. Try them at `/dev/quill`, which only exists in development.
+- The look is the owner's: a white-silver feather, reflective silver nib
+  and band, Hyper-blue ink. It is our own drawing, never a stock image.
+  Shapes come from numbers in `src/geometry.ts`; `src/quill-svg.ts` only
+  paints them. Up to 72 px `<Quill>` draws the thicker "cursor" version.
+- The owner cares most about the feather's swing as the pen moves (the
+  `SWING` numbers in `src/swing.ts`): it trails the nib's speed and
+  settles with one swing.
+- No blur filters: the shadow is stacked copies, since the pen moves.
+- On the homepage the big pen is the guide down the first three sections
+  (`components/home/PenGuide.tsx`, owner's design): it rests beside the
+  hero's prompt box, draws an ink underline under "Built on platforms you
+  trust" as you scroll, leaves off the far edge and comes back from the
+  start edge to point its nib at the live demo's Start conversation button
+  (`data-pen="start"`). Scroll position is the drawing's progress, and the
+  feather swings on `src/swing.ts`. It sits behind the content until it
+  points and never takes a click. Its feather always trails the writing:
+  in English the drawing is a mirror copy (nib on the right, writing left
+  to right); in Hebrew it is the drawing as is, on a mirrored path (owner's
+  call). Below 1280 px a small pen rests under the prompt box and
+  only the underline draws; reduced motion shows the resting picture.
+- Three versions are kept so the CTO can choose (owner's call), and
+  `/dev/quill` plays them one above the other. `src/` is version 2 (the
+  full one). `v1/` is the first, simpler cursor: a React component on CSS
+  transitions, no swing. `v3/` is version 1 plus the feather's lean and
+  nothing else: no ink line, a ring on click (owner's ask). Versions 2 and
+  3 share the lean's numbers in `src/swing.ts`. Don't delete any of them
+  until the owner says which one won.
+- The agent's thinking and working animations are there too (owner's ask,
+  after a Dribbble set of dot loaders and the owner's own recording,
+  `master-cursor/AnimationCopy.mp4`). `src/ink.ts` is four drops of ink
+  with a movement for each activity (thinking, reading, searching,
+  writing, running, speaking, waiting, done, idle); a change of activity
+  carries the same drops to the next pattern, and a drop stretches as it
+  speeds up. `src/status.ts` is the small status pill, with the pen as the
+  agent's face, and version 2's `say(words, activity)` puts the drops on
+  the pen's tag. They are Hyper's own drawings: never copy another
+  product's indicator.
+
 ## Live demos
 
 The homepage demo (`components/LiveDemo`, on LiveKit's Agents UI in
@@ -320,8 +395,9 @@ and Hebrew.
 comfortable tap targets. Check new pages at phone widths before shipping.
 
 **`FinalCTADot` (the giant demo phone number) belongs to the homepage
-only.** Other landing pages end with `ClosingCta`, except the use-case and
-industry pages (owner's calls). Use-case pages end on "Start from this
+only.** Other landing pages end with `ClosingCta`, except `/pricing` (it
+ends on its questions) and the use-case and industry pages (owner's
+calls). Use-case pages end on "Start from this
 prompt" and the related use cases; industry pages end on the other
 industries.
 

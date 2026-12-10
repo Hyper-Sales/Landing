@@ -31,9 +31,11 @@ export function IndustryHero({
   prompt,
   integrations,
 }: {
-  breadcrumb: ReactNode;
-  headline: string;
-  summary: string;
+  /** Without these three, only the prompt shows: the section that
+   *  follows a photo hero (SolutionHero). */
+  breadcrumb?: ReactNode;
+  headline?: string;
+  summary?: string;
   prompt: string;
   integrations: string[];
 }) {
@@ -75,16 +77,32 @@ export function IndustryHero({
   return (
     <section className="relative isolate overflow-hidden bg-white">
       <HeroGrid />
-      <div className="page-width flex flex-col items-center pt-32 pb-20 text-center md:pt-40 md:pb-28">
-        {breadcrumb}
-        <h1 className="mt-5 max-w-4xl text-4xl leading-[1.05] font-medium tracking-tight text-balance text-black sm:text-5xl lg:text-6xl">
-          {headline}
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg text-stone-600 md:text-xl">
-          {summary}
-        </p>
+      <div
+        className={
+          headline
+            ? "page-width flex flex-col items-center pt-32 pb-20 text-center md:pt-40 md:pb-28"
+            : "page-width flex flex-col items-center py-16 text-center md:py-20"
+        }
+      >
+        {headline && (
+          <>
+            {breadcrumb}
+            <h1 className="mt-5 max-w-4xl text-4xl leading-[1.05] font-medium tracking-tight text-balance text-black sm:text-5xl lg:text-6xl">
+              {headline}
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-stone-600 md:text-xl">
+              {summary}
+            </p>
+          </>
+        )}
 
-        <p className="mt-10 text-xs font-medium tracking-[1px] text-stone-500 uppercase">
+        <p
+          className={
+            headline
+              ? "mt-10 text-xs font-medium tracking-[1px] text-stone-500 uppercase"
+              : "text-xs font-medium tracking-[1px] text-stone-500 uppercase"
+          }
+        >
           {t("start")}
         </p>
         <div className="mt-3 flex w-full justify-center" onFocus={takeOver}>

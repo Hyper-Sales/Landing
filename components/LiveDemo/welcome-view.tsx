@@ -1,6 +1,13 @@
 import { useSessionContext } from "@livekit/components-react";
 import { useTranslations } from "next-intl";
-import { useCallback, useContext, useEffect, useMemo, useState } from "react";
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { toast } from "sonner";
 
 import { LoadingPlaceholder } from "../ui/Loading";
@@ -209,11 +216,22 @@ export default function WelcomeView({
   }, [phoneNumber, loading, verificationStatus, verificationCode, codeLength]);
 
   // Add event listener for Enter key press
+  const sectionRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Enter" && !event.repeat && !buttonDisabled) {
-        buttonOnclick();
+      if (event.key !== "Enter" || event.repeat || buttonDisabled) return;
+      const target = event.target;
+      if (target instanceof Element) {
+        // Enter already clicks a focused button or link.
+        if (target.closest("button, a, [role=button]")) return;
+        // Another field on the page (the hero's prompt, the country search).
+        if (
+          !sectionRef.current?.contains(target) &&
+          target.closest("input, textarea, select, [contenteditable]")
+        )
+          return;
       }
+      buttonOnclick();
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -232,6 +250,7 @@ export default function WelcomeView({
       )}
     >
       <section
+        ref={sectionRef}
         className={cn(
           "relative flex h-full max-w-[40ch] min-w-0 flex-col items-stretch justify-center gap-6 p-4 text-center min-[600px]:gap-16 min-[600px]:p-8",
         )}
@@ -265,6 +284,8 @@ export default function WelcomeView({
           {verificationStatus && verificationCodeComponent}
 
           <Button
+            // The homepage's feather pen points here (components/home/PenGuide.tsx).
+            data-pen="start"
             variant="default"
             size="lg"
             onClick={buttonOnclick}

@@ -41,7 +41,7 @@ export function ProgramHero({
         {secondary ? (
           <Link
             href={secondary.href}
-            className="font-sans text-[14.5px] text-prose-muted no-underline transition-colors hover:text-brand-blue"
+            className="-my-2 py-2 font-sans text-[14.5px] text-prose-muted no-underline transition-colors hover:text-brand-blue"
           >
             {secondary.label}
           </Link>
@@ -186,7 +186,7 @@ export function ProgramCompare({
             {!here ? (
               <Link
                 href={p.href}
-                className="mt-4 inline-flex items-center gap-1.5 font-sans text-[14px] font-medium text-brand-blue no-underline"
+                className="mt-2 -mb-2 inline-flex items-center gap-1.5 py-2 font-sans text-[14px] font-medium text-brand-blue no-underline"
               >
                 {jsxText((v) => t.rich("see", v), {
                   program: t(`${key}.name`).toLowerCase(),
@@ -210,7 +210,7 @@ export function Faq({ items }: { items: { q: string; a: React.ReactNode }[] }) {
           key={item.q}
           className="group px-5 py-4 [&_summary::-webkit-details-marker]:hidden"
         >
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-sans text-[15px] font-medium tracking-tight text-foreground">
+          <summary className="-my-4 flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-sans text-[15px] font-medium tracking-tight text-foreground">
             {item.q}
             <ChevronDown
               className="size-4 shrink-0 text-prose-muted transition-transform group-open:rotate-180"
@@ -281,7 +281,7 @@ export function ApplyLayout({
     <div className="page-width max-w-6xl pt-2 pb-28">
       <Link
         href={back.href}
-        className="inline-flex items-center gap-1.5 font-sans text-[13px] text-prose-muted no-underline transition-colors hover:text-brand-blue"
+        className="-my-2 inline-flex items-center gap-1.5 py-2 font-sans text-[13px] text-prose-muted no-underline transition-colors hover:text-brand-blue"
       >
         <ArrowLeft className="size-3.5" aria-hidden="true" />
         {back.label}

@@ -127,7 +127,11 @@ export function PromptBox({
   animate,
   phrases,
   initialIntegrations = DEFAULT_INTEGRATIONS,
+  frame = "lines",
 }: {
+  /** "lines": colour hairlines top and bottom. "blue": a blue frame whose
+   *  arcs travel around the box (homepage, after softr.io). */
+  frame?: "lines" | "blue";
   value: string;
   onChange: (value: string) => void;
   textareaRef: RefObject<HTMLTextAreaElement | null>;
@@ -164,42 +168,80 @@ export function PromptBox({
 
   return (
     <form onSubmit={submit} className="relative w-full max-w-[760px]">
-      <div className="relative rounded-[28px] border border-black/[0.07] bg-white text-start shadow-[0_1px_2px_rgba(15,23,42,0.04),0_18px_50px_-18px_rgba(29,78,216,0.28)]">
+      {frame === "blue" && (
+        // Two blue arcs travel around the box: a conic gradient turning
+        // behind the card, seen as a 2px frame and a soft halo. The halo
+        // is stacked rounded rings, each wider and fainter, so it follows
+        // the box's corners and fades out without being cut off, and
+        // without a blur filter (Safari flickers a blur beside typing).
+        // Only `transform` animates; reduced motion stops it.
+        <span aria-hidden="true">
+          {[
+            "-inset-[22px] rounded-[50px] opacity-[0.05]",
+            "-inset-4 rounded-[44px] opacity-[0.07]",
+            "-inset-[11px] rounded-[39px] opacity-10",
+            "-inset-[7px] rounded-[35px] opacity-[0.14]",
+            "-inset-1 rounded-[32px] opacity-20",
+          ].map((ring) => (
+            <span
+              key={ring}
+              className={cn(
+                "pointer-events-none absolute overflow-hidden",
+                ring,
+              )}
+            >
+              <span className="prompt-frame-arcs" />
+            </span>
+          ))}
+          <span className="pointer-events-none absolute -inset-[2px] overflow-hidden rounded-[30px] bg-[#dbe5ff]">
+            <span className="prompt-frame-arcs" />
+          </span>
+        </span>
+      )}
+      <div
+        className={cn(
+          "relative rounded-[28px] border bg-white text-start",
+          frame === "blue"
+            ? "border-transparent shadow-[0_1px_2px_rgba(15,23,42,0.04),0_18px_50px_-18px_rgba(20,71,230,0.35)]"
+            : "border-black/[0.07] shadow-[0_1px_2px_rgba(15,23,42,0.04),0_18px_50px_-18px_rgba(29,78,216,0.28)]",
+        )}
+      >
         {/* Colour hairlines along the top and bottom edges, each with a
             soft glow. The glow fades out with a mask, not a blur filter:
             Safari redraws a blurred layer slightly differently on every
             typed letter, so a blur flickered there. */}
-        {[
-          {
-            line: "-top-px",
-            glow: "-top-2",
-            colors:
-              "bg-[linear-gradient(90deg,transparent,#fb923c_18%,#ec4899_45%,#8b5cf6_72%,transparent)]",
-          },
-          {
-            line: "-bottom-px",
-            glow: "-bottom-2",
-            colors:
-              "bg-[linear-gradient(90deg,transparent,#a78bfa_18%,#3b82f6_50%,#1d4ed8_78%,transparent)]",
-          },
-        ].map(({ line, glow, colors }) => (
-          <span key={line} aria-hidden="true">
-            <span
-              className={cn(
-                "pointer-events-none absolute inset-x-8 h-4 [mask-image:linear-gradient(to_bottom,transparent,black,transparent)] opacity-30",
-                glow,
-                colors,
-              )}
-            />
-            <span
-              className={cn(
-                "pointer-events-none absolute inset-x-10 h-px opacity-80",
-                line,
-                colors,
-              )}
-            />
-          </span>
-        ))}
+        {frame === "lines" &&
+          [
+            {
+              line: "-top-px",
+              glow: "-top-2",
+              colors:
+                "bg-[linear-gradient(90deg,transparent,#fb923c_18%,#ec4899_45%,#8b5cf6_72%,transparent)]",
+            },
+            {
+              line: "-bottom-px",
+              glow: "-bottom-2",
+              colors:
+                "bg-[linear-gradient(90deg,transparent,#a78bfa_18%,#3b82f6_50%,#1d4ed8_78%,transparent)]",
+            },
+          ].map(({ line, glow, colors }) => (
+            <span key={line} aria-hidden="true">
+              <span
+                className={cn(
+                  "pointer-events-none absolute inset-x-8 h-4 [mask-image:linear-gradient(to_bottom,transparent,black,transparent)] opacity-30",
+                  glow,
+                  colors,
+                )}
+              />
+              <span
+                className={cn(
+                  "pointer-events-none absolute inset-x-10 h-px opacity-80",
+                  line,
+                  colors,
+                )}
+              />
+            </span>
+          ))}
 
         <label htmlFor="hero-prompt" className="sr-only">
           {t("label")}

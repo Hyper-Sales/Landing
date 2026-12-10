@@ -1,0 +1,43 @@
+// Copied as is from the Hyper app (src/styles/_variables.scss).
+@use "sass:math";
+@use "sass:list";
+
+// Font sizes
+$p: 1rem;
+$comment: 0.9rem;
+$h1: 2.5rem;
+$h: ($h1);
+@for $i from 2 through 6 {
+  $prev: list.nth($h, $i - 1);
+  $factor: calc(1.25 - $i * 0.025);
+  $h: list.append($h, calc($prev / $factor));
+}
+
+// Margin and padding
+$smaller_margin: 8px;
+$small_margin: calc($smaller_margin * 2);
+$medium_margin: calc($small_margin * 2);
+$large_margin: calc($medium_margin * 2);
+
+// Dimensions
+$small_length: 2rem;
+$smaller_length: calc($small_length / 1.5);
+$medium_length: calc($small_length * 1.5);
+$large_length: calc($medium_length * 1.5);
+
+// Border radius
+$small_border_radius: $smaller_margin;
+$border_radius: $small_margin;
+$large_border_radius: calc($border_radius * 2);
+
+// Device sizes
+$smartphone_width: 500px;
+$tablet_width: 768px;
+$desktop_width: 1024px;
+
+// Animation
+$transition_time: 0.1s;
+$animation_time: 0.5s;
+
+// Opacity
+$faint_opacity: 0.5;

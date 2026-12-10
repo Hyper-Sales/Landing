@@ -166,7 +166,7 @@ export default function ContactUs({ searchParams }: PageProps) {
             <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:gap-8 md:mb-10">
               <a
                 href={`mailto:${clientEnv.NEXT_PUBLIC_CONTACT_MAIL}`}
-                className="group flex items-center gap-2 text-sm whitespace-nowrap sm:text-sm"
+                className="group -my-2.5 flex items-center gap-2 py-2.5 text-sm whitespace-nowrap sm:text-sm"
               >
                 <Mail
                   className="size-4 text-muted-foreground sm:size-5"
@@ -178,7 +178,7 @@ export default function ContactUs({ searchParams }: PageProps) {
               </a>
               <a
                 href="tel:+972537190123"
-                className="group flex items-center gap-2 text-sm whitespace-nowrap sm:text-sm"
+                className="group -my-2.5 flex items-center gap-2 py-2.5 text-sm whitespace-nowrap sm:text-sm"
               >
                 <Phone
                   className="size-4 text-muted-foreground sm:size-5"
@@ -298,6 +298,7 @@ export default function ContactUs({ searchParams }: PageProps) {
                   <Checkbox
                     id="newsletter"
                     name="newsletter"
+                    className="relative after:absolute after:-inset-3 after:content-['']"
                     checked={formData.newsletter}
                     onCheckedChange={handleCheckboxChange}
                     disabled={status === "loading"}

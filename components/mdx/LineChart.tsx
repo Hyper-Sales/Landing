@@ -99,129 +99,132 @@ export function LineChart({
       data-reveal=""
       className={cn("not-prose w-full px-2 py-4 font-sans", className)}
     >
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        className="w-full"
-        role="img"
-        aria-label={t("label", {
-          of: yLabel ? t("of", { label: yLabel }) : "",
-          against: xLabel ? t("against", { label: xLabel }) : "",
-          series: series.map((s) => s.name).join(", "),
-        })}
-      >
-        {/* horizontal gridlines */}
-        {yTickVals.map((t) => (
-          <g key={`y${t}`}>
-            <line
-              x1={PAD.left}
-              x2={W - PAD.right}
-              y1={py(t)}
-              y2={py(t)}
-              stroke="var(--prose-rule)"
-              strokeWidth="1"
-            />
+      {/* Scrolls on phones so the ticks stay readable; LTR so Hebrew doesn't push the y labels into the plot. */}
+      <div dir="ltr" className="overflow-x-auto">
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          className="w-full min-w-[560px]"
+          role="img"
+          aria-label={t("label", {
+            of: yLabel ? t("of", { label: yLabel }) : "",
+            against: xLabel ? t("against", { label: xLabel }) : "",
+            series: series.map((s) => s.name).join(", "),
+          })}
+        >
+          {/* horizontal gridlines */}
+          {yTickVals.map((t) => (
+            <g key={`y${t}`}>
+              <line
+                x1={PAD.left}
+                x2={W - PAD.right}
+                y1={py(t)}
+                y2={py(t)}
+                stroke="var(--prose-rule)"
+                strokeWidth="1"
+              />
+              <text
+                x={PAD.left - 10}
+                y={py(t)}
+                textAnchor="end"
+                dominantBaseline="middle"
+                fill="var(--prose-muted)"
+                fontSize="11"
+              >
+                {t}
+                {yUnit}
+              </text>
+            </g>
+          ))}
+
+          {/* x ticks */}
+          {xTickVals.map((t) => (
             <text
-              x={PAD.left - 10}
-              y={py(t)}
-              textAnchor="end"
-              dominantBaseline="middle"
+              key={`x${t}`}
+              x={px(t)}
+              y={H - PAD.bottom + 18}
+              textAnchor="middle"
               fill="var(--prose-muted)"
               fontSize="11"
             >
               {t}
-              {yUnit}
             </text>
-          </g>
-        ))}
+          ))}
 
-        {/* x ticks */}
-        {xTickVals.map((t) => (
-          <text
-            key={`x${t}`}
-            x={px(t)}
-            y={H - PAD.bottom + 18}
-            textAnchor="middle"
-            fill="var(--prose-muted)"
-            fontSize="11"
-          >
-            {t}
-          </text>
-        ))}
+          {/* axes */}
+          <line
+            x1={PAD.left}
+            x2={W - PAD.right}
+            y1={H - PAD.bottom}
+            y2={H - PAD.bottom}
+            stroke="var(--foreground)"
+            strokeWidth="1"
+          />
 
-        {/* axes */}
-        <line
-          x1={PAD.left}
-          x2={W - PAD.right}
-          y1={H - PAD.bottom}
-          y2={H - PAD.bottom}
-          stroke="var(--foreground)"
-          strokeWidth="1"
-        />
+          {xLabel ? (
+            <text
+              x={PAD.left + (W - PAD.left - PAD.right) / 2}
+              y={H - 8}
+              textAnchor="middle"
+              fill="var(--prose-muted)"
+              fontSize="12"
+            >
+              {xLabel}
+            </text>
+          ) : null}
 
-        {xLabel ? (
-          <text
-            x={PAD.left + (W - PAD.left - PAD.right) / 2}
-            y={H - 8}
-            textAnchor="middle"
-            fill="var(--prose-muted)"
-            fontSize="12"
-          >
-            {xLabel}
-          </text>
-        ) : null}
+          {yLabel ? (
+            <text
+              transform={`rotate(-90) translate(${-(PAD.top + (H - PAD.top - PAD.bottom) / 2)} 14)`}
+              textAnchor="middle"
+              fill="var(--prose-muted)"
+              fontSize="12"
+            >
+              {yLabel}
+            </text>
+          ) : null}
 
-        {yLabel ? (
-          <text
-            transform={`rotate(-90) translate(${-(PAD.top + (H - PAD.top - PAD.bottom) / 2)} 14)`}
-            textAnchor="middle"
-            fill="var(--prose-muted)"
-            fontSize="12"
-          >
-            {yLabel}
-          </text>
-        ) : null}
+          {series.map((s, i) => {
+            const color = s.color ?? RAMP[i % RAMP.length];
+            const pts = [...s.points].sort((a, b) => a[0] - b[0]);
+            const d = pts
+              .map(
+                (p, j) =>
+                  `${j === 0 ? "M" : "L"} ${px(p[0]).toFixed(2)} ${py(p[1]).toFixed(2)}`,
+              )
+              .join(" ");
 
-        {series.map((s, i) => {
-          const color = s.color ?? RAMP[i % RAMP.length];
-          const pts = [...s.points].sort((a, b) => a[0] - b[0]);
-          const d = pts
-            .map(
-              (p, j) =>
-                `${j === 0 ? "M" : "L"} ${px(p[0]).toFixed(2)} ${py(p[1]).toFixed(2)}`,
-            )
-            .join(" ");
-
-          return (
-            <g key={s.name}>
-              <path
-                d={d}
-                fill="none"
-                stroke={color}
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeDasharray={s.dashed ? "5 4" : undefined}
-                className={`ln-${uid}`}
-                style={{ animationDelay: `${i * 120}ms` }}
-              />
-              {s.markers !== false &&
-                pts.map((p) => (
-                  <circle
-                    key={`${p[0]}-${p[1]}`}
-                    cx={px(p[0])}
-                    cy={py(p[1])}
-                    r="3"
-                    fill="#fff"
-                    stroke={color}
-                    strokeWidth="1.75"
-                    className={`pt-${uid}`}
-                    style={{ animationDelay: `${i * 120 + 400}ms` }}
-                  />
-                ))}
-            </g>
-          );
-        })}
-      </svg>
+            return (
+              <g key={s.name}>
+                <path
+                  d={d}
+                  fill="none"
+                  stroke={color}
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeDasharray={s.dashed ? "5 4" : undefined}
+                  className={`ln-${uid}`}
+                  style={{ animationDelay: `${i * 120}ms` }}
+                />
+                {s.markers !== false &&
+                  pts.map((p) => (
+                    <circle
+                      key={`${p[0]}-${p[1]}`}
+                      cx={px(p[0])}
+                      cy={py(p[1])}
+                      r="3"
+                      fill="#fff"
+                      stroke={color}
+                      strokeWidth="1.75"
+                      className={`pt-${uid}`}
+                      style={{ animationDelay: `${i * 120 + 400}ms` }}
+                    />
+                  ))}
+              </g>
+            );
+          })}
+        </svg>
+      </div>
 
       <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
         {series.map((s, i) => (

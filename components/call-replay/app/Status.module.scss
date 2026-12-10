@@ -1,0 +1,80 @@
+@use "../styles/app" as *;
+@use "sass:map";
+
+// Variables
+$status-colors: (
+  offline: $gray,
+  pending: $yellow,
+  online: $green-light,
+  success: $green-dark,
+  info: $blue,
+  warning: $orange,
+  error: $red-dark,
+  unknown: $gray,
+);
+
+$sizes: (
+  small: 8px,
+  medium: 10px,
+  large: 12px,
+);
+
+$animation-duration: 2s;
+
+// Base component
+.statusIndicator {
+  position: relative;
+  display: flex;
+  width: map.get($sizes, small);
+  aspect-ratio: 1;
+
+  // Size variants
+  @each $size-name, $size-value in $sizes {
+    &.#{$size-name} {
+      width: $size-value;
+      height: $size-value;
+    }
+  }
+
+  // Status color variants
+  @each $status-name, $status-color in $status-colors {
+    &.#{$status-name} {
+      .pulseRing {
+        background-color: $status-color;
+      }
+
+      .solidDot {
+        background-color: $status-color;
+      }
+    }
+  }
+}
+
+// Pulse ring (animated element)
+.pulseRing {
+  position: absolute;
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  opacity: 0.75;
+  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+// Solid dot (always visible)
+.solidDot {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+// Keyframe animations
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}

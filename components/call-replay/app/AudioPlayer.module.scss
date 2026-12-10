@@ -1,0 +1,62 @@
+@use "../styles/app" as *;
+
+.audio-player {
+  overflow: hidden;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: $smaller_margin;
+  padding: $smaller_margin $small_margin;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.download-button {
+  align-self: flex-end;
+  margin-left: $small_margin;
+}
+
+.speed-button {
+  font-size: $comment;
+  padding: 2px $smaller_margin;
+}
+
+.time {
+  font-size: $comment;
+  font-family: monospace;
+  color: var(--text-color);
+  opacity: $faint_opacity;
+  margin-left: auto;
+}
+
+.waveform-container {
+  padding: $small_margin;
+}
+
+.waveform {
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+
+.waveform.waveform-loading {
+  opacity: 0;
+  position: absolute;
+}
+
+// Site change: phones. The clock stays on one line.
+@media (max-width: $smartphone_width) {
+  .controls {
+    gap: 4px;
+  }
+  .controls > button {
+    flex-shrink: 0;
+  }
+  .time {
+    font-size: 0.75rem;
+    white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

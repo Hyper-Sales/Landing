@@ -1,7 +1,7 @@
 "use client";
 
 import { useMessages, useTranslations } from "next-intl";
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 
 import {
   CheckboxPills,
@@ -23,6 +23,17 @@ export function AffiliateForm() {
   const { form } = useMessages().Programs;
   const errorText = useErrorText();
   const [state, action] = useActionState(submitAffiliate, INITIAL_STATE);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // On a phone the error is a screen above Submit: move focus (and the view) to it.
+  useEffect(() => {
+    if (state.status !== "error") return;
+    const el = formRef.current;
+    (
+      el?.querySelector<HTMLElement>('[aria-invalid="true"]') ??
+      el?.querySelector<HTMLElement>('[role="alert"]')
+    )?.focus();
+  }, [state]);
 
   if (state.status === "success") {
     const phone = state.values?.phone;
@@ -41,7 +52,7 @@ export function AffiliateForm() {
   const err = (k: string) => errorText(state.fieldErrors?.[k]?.[0]);
 
   return (
-    <form action={action} className="relative space-y-5">
+    <form ref={formRef} action={action} className="relative space-y-5">
       <SpamTraps />
 
       {state.status === "error" && state.message ? (

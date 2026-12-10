@@ -60,7 +60,7 @@ export function BarChart({
               key={bar.label}
               className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 @md:grid-cols-[var(--bar-label-w)_1fr_auto] @md:gap-y-3"
             >
-              <div className="col-span-2 min-w-0 @md:col-span-1 @md:text-right">
+              <div className="col-span-2 min-w-0 @md:col-span-1 @md:text-end">
                 <div
                   className={cn(
                     "truncate text-[13px] tracking-tight",
@@ -82,12 +82,11 @@ export function BarChart({
               <div className="h-6 w-full overflow-hidden rounded-[3px] bg-surface-sunken">
                 <div
                   className={cn(
-                    "h-full origin-left rounded-[3px]",
+                    "h-full origin-left rounded-[3px] rtl:origin-right",
                     bar.highlight ? "bg-brand-blue" : "bg-brand-navy/35",
                   )}
                   style={{
                     width: `${pct}%`,
-                    transformOrigin: "left",
                     animationDelay: `${i * 70}ms`,
                   }}
                   data-bar-fill=""

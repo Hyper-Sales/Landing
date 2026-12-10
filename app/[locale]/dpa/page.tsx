@@ -88,8 +88,8 @@ export default async function DpaPage({
                             aria-current={current ? "page" : undefined}
                             className={
                               current
-                                ? "inline-block py-1 font-medium text-black"
-                                : "inline-block py-1 text-stone-600 underline-offset-4 hover:text-black hover:underline"
+                                ? "-my-1 inline-block py-2 font-medium text-black"
+                                : "-my-1 inline-block py-2 text-stone-600 underline-offset-4 hover:text-black hover:underline"
                             }
                           >
                             {doc.label}
@@ -103,7 +103,7 @@ export default async function DpaPage({
                   <SideLabel>Questions?</SideLabel>
                   <a
                     href={`mailto:${contactMail}`}
-                    className="text-sm break-all text-[#1447e6] underline-offset-4 hover:underline"
+                    className="-my-2 inline-block py-2 text-sm break-all text-[#1447e6] underline-offset-4 hover:underline"
                   >
                     {contactMail}
                   </a>

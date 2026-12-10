@@ -57,7 +57,7 @@ export function FeaturedPost({ post }: { post: PostMeta }) {
 
         <Link
           href={`/blog/${post.slug}`}
-          className="mt-6 inline-flex items-center gap-1.5 text-[15px] font-medium tracking-tight text-brand-blue no-underline"
+          className="mt-4 -mb-2 inline-flex items-center gap-1.5 py-2 text-[15px] font-medium tracking-tight text-brand-blue no-underline"
         >
           {t("readMore")}
           <ArrowRight

@@ -67,7 +67,7 @@ export default function Footer() {
             <span className="text-white/70">{t("support")}</span>
             <a
               href={`mailto:${contactMail}`}
-              className="break-all text-white underline-offset-4 hover:underline"
+              className="relative break-all text-white underline-offset-4 after:absolute after:inset-x-0 after:-inset-y-2.5 after:content-[''] hover:underline"
             >
               {contactMail}
             </a>

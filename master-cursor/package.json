@@ -1,0 +1,20 @@
+{
+  "name": "@hyper/master-cursor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Master agent's feather pen: a cursor that glides, writes and clicks on a page, and the ink drops that show what the agent is doing.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/react/index.ts"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
+}

@@ -1,7 +1,6 @@
 "use client";
 
 import { H3, LI, P, Section, UL } from "@/components/legal/primitives";
-import { Link } from "@/i18n/navigation";
 import { clientEnv } from "@/lib/env";
 
 export default function TermsOfServicePage() {
@@ -24,11 +23,11 @@ export default function TermsOfServicePage() {
       <div className="max-w-full">
         {/* Header */}
         <div className="flex flex-col items-center gap-5 px-[10%] pt-36 pb-12">
-          <h1 className="text-center text-8xl leading-[1.1] font-medium tracking-tight text-black">
+          <h1 className="text-center text-5xl leading-[1.1] font-medium tracking-tight text-black sm:text-7xl lg:text-8xl">
             Terms of Service
           </h1>
           <p className="text-center text-sm font-medium tracking-[1px] text-stone-700 uppercase">
-            Last updated: November 15, 2026
+            Last updated: April 23, 2026
           </p>
         </div>
 
@@ -141,42 +140,25 @@ export default function TermsOfServicePage() {
             <Section id="section-3" heading="3. Subscription Plans and Pricing">
               <P>
                 {clientEnv.NEXT_PUBLIC_PROJECT_NAME} offers multiple
-                subscription plans. Current plan prices, included minutes and
-                per-minute rates are listed on our{" "}
-                <Link href="/pricing" className="text-primary hover:underline">
-                  Pricing page
-                </Link>
-                . The price and allowance that apply to you are those shown at
-                the time of your purchase or renewal. Custom plans are priced
-                and scoped in a separate written agreement.
+                subscription tiers:
               </P>
-
-              <H3>Minutes and Usage</H3>
               <UL>
                 <LI>
-                  Each plan includes a monthly allowance of call minutes. The
-                  allowance resets at the start of each billing period, and
-                  unused included minutes do not roll over.
+                  <strong>Basic Plan:</strong> $999/month — 10,000 minutes per
+                  month (~333 calls). For small businesses getting started with
+                  AI.
                 </LI>
                 <LI>
-                  Additional minutes can be purchased as credit packs, priced at
-                  the per-minute rate of your current plan. Purchased minutes
-                  carry over between billing periods.
+                  <strong>Advanced Plan:</strong> $3,000/month — 60,000 minutes
+                  per month (~2,000 calls). For growing businesses with advanced
+                  needs.
                 </LI>
                 <LI>
-                  When you change plans, the new plan&apos;s price, allowance
-                  and per-minute rate apply from the next billing period.
+                  <strong>Enterprise Plans:</strong> Custom pricing starting at
+                  $5,000/month — Tailored solutions for large organizations with
+                  custom usage limits
                 </LI>
               </UL>
-
-              <H3>Price Changes</H3>
-              <P>
-                We may change our prices from time to time. We will notify you
-                by email at least 30 days before a price change takes effect for
-                your subscription. The new price applies from your first renewal
-                after that date. If you do not agree, you may cancel before the
-                change takes effect.
-              </P>
 
               <P>
                 Subscription fees are billed monthly in advance through our

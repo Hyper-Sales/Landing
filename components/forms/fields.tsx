@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import type { Option } from "@/lib/applications/options";
 
 const INPUT =
-  "w-full rounded-xl border bg-white px-3.5 py-2.5 font-sans text-[15px] text-foreground transition-[border-color,box-shadow] placeholder:text-prose-muted/60 focus:outline-none focus:ring-4";
+  "w-full rounded-xl border bg-white px-3.5 py-2.5 font-sans text-base text-foreground sm:text-[15px] transition-[border-color,box-shadow] placeholder:text-prose-muted/60 focus:outline-none focus:ring-4";
 const INPUT_OK =
   "border-border focus:border-brand-blue focus:ring-brand-blue/10";
 const INPUT_ERR = "border-red-400 focus:border-red-500 focus:ring-red-500/10";
@@ -252,7 +252,7 @@ export function SelectField({
 }
 
 const PILL =
-  "inline-flex cursor-pointer items-center rounded-full border border-border bg-white px-3.5 py-2 font-sans text-[13.5px] text-foreground transition-colors select-none hover:border-brand-blue/40 peer-checked:border-brand-blue peer-checked:bg-brand-blue/[0.06] peer-checked:text-brand-blue peer-focus-visible:ring-4 peer-focus-visible:ring-brand-blue/15";
+  "relative inline-flex cursor-pointer items-center rounded-full border border-border bg-white px-3.5 py-2 font-sans text-[13.5px] text-foreground transition-colors select-none hover:border-brand-blue/40 peer-checked:border-brand-blue peer-checked:bg-brand-blue/[0.06] peer-checked:text-brand-blue peer-focus-visible:ring-4 peer-focus-visible:ring-brand-blue/15 after:absolute after:inset-x-0 after:-inset-y-1 after:content-['']";
 
 /** Multiple choice shown as pills. "At least one" is enforced on the server. */
 export function CheckboxPills({
@@ -362,6 +362,7 @@ export function FormAlert({ children }: { children: React.ReactNode }) {
   return (
     <div
       role="alert"
+      tabIndex={-1}
       className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 font-sans text-[13.5px] leading-relaxed text-red-700"
     >
       {children}

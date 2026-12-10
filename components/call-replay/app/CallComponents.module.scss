@@ -1,0 +1,27 @@
+@use "../styles/app" as *;
+.call-direction-icon {
+  @include glass($color: var(--call-direction-color), $blur: none);
+  @include icon($color: var(--call-direction-color), $size: $small_length);
+}
+
+.call-timespace {
+  width: 100%;
+  color: var(--text-color);
+  padding: $smaller_margin $small_margin;
+  background-color: var(--secondary-color);
+  border-radius: $border_radius;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: $small_margin;
+
+  .call-clock {
+    width: 100%;
+    padding-right: $small_margin;
+    text-align: center;
+    font-size: $comment;
+    text-wrap: nowrap;
+    @include ellipsis();
+  }
+}

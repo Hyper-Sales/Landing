@@ -20,12 +20,15 @@ export function Odometer({
   value,
   minDigits = 1,
   duration = 700,
+  plain = false,
   className,
 }: {
   value: number;
   minDigits?: number;
   /** How long a digit takes to roll, in ms. */
   duration?: number;
+  /** Digits in the text's own colour, without the fade to blue. */
+  plain?: boolean;
   className?: string;
 }) {
   const text = String(Math.max(0, Math.floor(value)))
@@ -55,7 +58,7 @@ export function Odometer({
             <span
               key={`digit-${key}`}
               className="relative inline-block h-[1.1em] overflow-hidden leading-[1.1]"
-              style={{ color: mix(t) }}
+              style={plain ? undefined : { color: mix(t) }}
             >
               <span
                 className="flex flex-col transition-transform ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"

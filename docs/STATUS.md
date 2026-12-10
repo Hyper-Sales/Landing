@@ -1,11 +1,281 @@
 # Status
 
-Where the work stands. Last updated 2026-10-13.
+Where the work stands. Last updated 2026-12-09.
 
 Read this when asked to continue the work, and update it when a task
 lands: move finished items out, add what is next.
 
 ## Now
+
+In progress, not committed (2026-11-12; the folder worked in was a
+download of the repo with no git history, so there is no branch or PR
+yet):
+
+- **Mobile QA done** (owner's ask, 2026-12-09). Every finding in
+  `docs/MOBILE-REVIEW.md` was real and is fixed, among them: `/#live-demo`
+  links now land on the demo (`HomePage.tsx`) below the header; use-case
+  pages no longer scroll sideways (`SolutionPage.tsx`, `min-w-0`); no
+  iPhone zoom in the demo's country search and chat box; the phone menu
+  scrolls above Safari's bar; phones get a white header backing once
+  scrolled (dark over photo heroes); Hebrew chip fade, arrows, charts and
+  the code copy button fixed; WidgetLayers fits 360 × 640 phones; small
+  tap targets enlarged with padding and equal negative margin (nothing
+  moved). Also fixed a dev "missing key" warning from `i18n/jsx-text.tsx`
+  on /press and /trust.
+  - Checked: all 102 sitemap pages, en and he, at 320/390/412 px: no
+    sideways scroll, no broken images, no input under 16 px.
+    `npm run check` passes.
+  - Left as is: links inside sentences (blog, legal, trust, careers
+    emails) are under 24 px tall, which the usual rule allows for inline
+    links.
+  - Only a real iPhone can confirm: live-demo audio once a call starts,
+    and the in-call control bar.
+
+- **GPT-LIVE-1 bar retired** (owner's call, 2026-12-09): `SHOW_ANNOUNCEMENT`
+  is false in `components/AnnouncementBar.tsx`; set it true with new
+  words in `messages/*/Announcement.json` for the next announcement.
+- **Free week on Basic and Advanced only** (owner's call, 2026-12-09):
+  Starter has none (`trial: false` in `lib/pricing.ts`; its button now
+  says Get Started), and "How pricing works" has a blue Free week card
+  (`TrialArt`) in the annual card's place, so it has three cards again.
+- **/pricing is monthly only** (owner's ask, 2026-12-09): the Annually/Monthly switch, the annual card and band, the annual FAQ, the 20% discount (`ANNUAL_DISCOUNT`) and their en/he message keys are gone; prices unchanged.
+- **Example calls in the app's call window, on all 12 solution pages**
+  (owner's ask, 2026-12-04; written calls instead of recordings,
+  2026-12-09). The owner had no one to record varied callers with, so the
+  calls are written in the format of two real calls the owner picked from
+  the app: the Israel Museum call and Noga's demo booking (exports kept
+  outside the repo in `Desktop/call-sample/`, never in `public/`).
+  - `components/call-replay/app/` is a copy of the app's call window
+    (`CallModal`, `CallLogsContainer`, `CallLogComponent`,
+    `CallComponents`, `WorkflowStepRunComponent`, `AudioPlayer`,
+    `hooks/audio.ts`, their SCSS); `components/call-replay/styles/` holds
+    the app's Sass. It takes the app's data format (`types.ts`).
+  - Site changes, marked in each file: no blur in the glass, no thought
+    rows, no download button, times in Israel's zone, a phone layout
+    under 500 px. Tool rows now match the app's newer look: "Tool call |
+    [logo] Find event", opening to show the tool's data (`tools.ts` maps
+    a slug to its logo and name).
+  - No recording: `TranscriptPlayer.tsx` (site addition) wears the
+    AudioPlayer's controls, draws when each side spoke in the waveform's
+    place, and on play refills the transcript line by line at the times
+    they were said. The whole call shows before play and after it ends.
+  - The calls: `lib/call-replays/calls/<slug>.ts`, English and Hebrew
+    side by side (`script.ts` documents the format; `insurance.ts` is the
+    model). Here rather than in messages/ because tool data is JSON. Made
+    up throughout: people, "Example <Company>", ids, emails on
+    example-*.com. Summaries are in English in both languages, as the app
+    writes them. Labelled "Example" on the frame (`CallReplayCard`).
+  - On the page: industry pages show it in "Hear how a call goes", use
+    cases in the hero, in place of `ExampleCallCard` (still used by the
+    customer stories). Preview of all 12: `/dev/call-replay` (development
+    only).
+  - Owner to check: the wording of each call. Tool names: the Google
+    Calendar and Gmail ones and the built-ins (`send_message`,
+    `schedule_call`, `get_knowledge_fragments`) are the app's own; the
+    HubSpot, Salesforce, Zoho, Sheets and Outlook ones follow Composio's
+    naming but weren't seen in the app (only Calendar and Gmail are
+    connected there).
+  - If real recordings come later: `recording_url` brings back the audio
+    player. wavesurfer downloads the whole file when the window shows, so
+    pass precomputed peaks or load it on play first.
+
+- **Solutions: photo heroes, pilot on `/industries/insurance`** (owner's
+  ask, 2026-12-04, after wonderful.ai/industries/\* and
+  elevenlabs.io/travel-and-hospitality). The owner approved the pilot;
+  the other 11 pages are next.
+  - `components/solutions/SolutionHero.tsx`: a dark, full-screen still of
+    the field (pushed in once over 14 s), the H1 split so its subject
+    ("insurance") wipes in on its own line, the summary behind a 2px rule,
+    Build and "Hear it on a real call" (use-case pages: Build and "Try the
+    live demo"). Nothing else sits on the photo: the owner had the example
+    call card taken off it and will put something new lower on the page.
+    All CSS from the first paint ("Solution photo hero" in
+    `globals.css`); reduced motion shows the finished hero. No blur.
+  - The prompt that used to be the industry hero now follows it
+    (`IndustryHero` without a headline). Pages without `hero` in
+    `lib/solution-content.ts` keep the old hero.
+  - The header turns white over any `data-header-tone="dark"` section
+    (`components/Header/index.tsx`), with a dark pill and no backdrop blur
+    there.
+  - Photos: free under the Unsplash License, no faces or brands. Each page
+    needs a wide and a tall crop in `public/images/solutions/`, re-encoded
+    by sharp with no metadata. Insurance is the owner's pick (storm over a
+    house, unsplash.com/photos/4cQYqfBjOUA). For each other page, Claude
+    shows Unsplash candidates, the owner picks, and Claude asks before
+    downloading (file, source, size).
+  - Checked at 1440, 1280, 768, 390 and 320 px, English and Hebrew (the
+    slide and wipe mirror). Live on all six industries, each
+    the owner's pick: insurance, financial services (London's towers at
+    dusk), retail (a shop window at night), travel (a traveller at an
+    airport window), healthcare (a hospital at dusk) and logistics (a
+    container ship at night). Healthcare's hospital name and the ship's
+    shipping-line names show small; the owner chose to keep them and
+    will swap the photo if they read clearly. Open: the 6 use cases, which the owner wants to open
+    on a live demo instead of a photo, after elevenlabs.io's use-case
+    pages.
+
+- **Compliance badges on `/trust`** (owner's ask, after harmony.io): a
+  "Compliance" section above Documents with twelve badges drawn in code
+  (`components/trust/ComplianceBadges.tsx`, list in `lib/compliance.ts`).
+  GDPR is live, in the brand gradient with a green "Live" tag; the other
+  eleven are pale with "Coming soon". The first drawings were too plain
+  for the owner; they are now as detailed as Harmony's (words around the
+  ring, outlined letters, a winged staff for HIPAA, California and a lock
+  for CCPA), and hovering a card shows what the standard is. The owner
+  likes the colours and the cards. English and Hebrew, checked at 320,
+  390, 1440 and 1920 px. The Trust Center's "Last updated" is now
+  November 12, 2026. Open: the owner's confirmation of which of the
+  eleven are really planned (see Waiting on the owner).
+- **The Master agent's feather pen** (owner's ask, 2026-11-12;
+  `master-cursor/`, tried at `/dev/quill`, development only). The Master
+  agent lives in the app, a separate project; this folder is for Alex
+  (CTO) to copy into it, with a `README.md` as the guide. It imports
+  nothing from the site.
+  - The drawing (owner approved, "looks great"): a white-silver feather,
+    reflective silver nib and band, Hyper-blue ink; detailed above 72 px
+    and a thicker drawing at pointer size.
+  - The cursor (`createMasterCursor`, plain TypeScript, plus a React
+    hook): it glides in an arc, its feather swings behind the move and
+    settles (the owner's "velocity effect", up to 34°), it writes with
+    pen strokes and a line of wet ink into real fields, and a click
+    leaves a blot. A tag says "Master agent" and what it is doing.
+  - Three versions are kept so Alex can choose (owner's asks): version
+    2 is the full one above (`src/`); version 1 is the first, simpler
+    cursor (`v1/`: plain glide, a rock while writing, a ring on click);
+    version 3 (`v3/`, 2026-11-12) is version 1 plus the feather's lean,
+    with no ink line. `/dev/quill` plays all three on the same scene and
+    the README compares them. Remove the losers once Alex has chosen.
+  - Thinking and working animations (owner's ask, 2026-11-12, after a
+    Dribbble set of dot loaders and the owner's recording of a working
+    indicator, `master-cursor/AnimationCopy.mp4`): four drops of ink
+    with a movement per activity (thinking, reading, searching, writing,
+    running, speaking, waiting, done, idle) that flow from one to the
+    next (`src/ink.ts`); a small status pill with the pen as the agent's
+    face, light and dark, two sizes (`src/status.ts`); React wrappers;
+    and version 2's `say(words, activity)` shows the drops on the pen's
+    tag. At the top of `/dev/quill`, and in the README.
+  - The owner reviewed the drops (2026-11-13): not impressive enough.
+    They want the feel of the working dots in their recording, with
+    shimmering words and a timer, in the Master agent's chat. No rebuild:
+    Alex looks at two ready-made libraries and picks one, Thinking Orbs
+    (https://libraries.dev/orbs, MIT, React) or ldrs
+    (https://uiball.com/ldrs/, MIT, any stack). Neither has the timer or
+    the shimmering words. The owner disliked Lumidot, and Dot Matrix
+    (dotmatrix.zzzzshawn.cloud) is out: its licence file is proprietary.
+    The drops stay in the folder until Alex has picked.
+  - Parked (owner's call, 2026-11-13): no more work on the app's
+    animations for now; the landing page comes first.
+  - Open: Alex's pick of the thinking animation; the owner's notes on
+    the swing and the writing; what the app is built with (the core needs
+    no framework, so any answer works); where the large pen goes on the
+    landing page.
+- **Homepage: the feather pen guides the top of the page** (owner's
+  design, 2026-11-13; `components/home/PenGuide.tsx`). It answers the
+  "three white sections need something" ask with the Master agent's pen
+  (the Master agent is live in the app, so the site may show it). From
+  1280 px: the big pen rests beside the hero's prompt box; as you scroll
+  it underlines the next heading, leaves off the far edge, comes back
+  from the start edge and points its nib at the live demo's Start
+  conversation button. Its feather swings and settles. Below 1280 px a
+  small pen rests under the prompt box and the underline draws as the
+  heading rises. Hebrew mirrors the path. The owner liked the Hebrew
+  version and saw the English pen "going backwards" (feather ahead of
+  the nib), so in English the drawing is now a mirror copy whose feather
+  trails the writing; Hebrew is unchanged. The owner approved it ("now
+  it looks well", 2026-11-13). Reduced motion: resting pen,
+  drawn underline. Checked at 1440, 1280, 1024, 768, 390 and 320 px in
+  English and at 1440 and 390 in Hebrew, with reduced motion; no
+  sideways scroll, no errors.
+  - "Trusted by Global Leaders" is now "Built on platforms you trust"
+    (owner's call): its logos (AWS, Google, Meta, Twilio) are vendors,
+    not customers. The owner confirmed Hyper runs on AWS (2026-11-13),
+    so all four logos stay.
+  - Not done: "Every role" (the third white section) has no pen; the
+    journey ends at the live demo, as designed.
+- **Pricing page** (owner's ask, 2026-11-12): `/pricing` rebuilt after
+  getswan.com/pricing in Hyper's blues: a Monthly / Annually switch over
+  three plan cards (prices roll on the switch), "How pricing works" on
+  three cards with our own drawings, the annual saving and an FAQ.
+  English and Hebrew; checked from 320 px. The owner removed the
+  `ClosingCta` ("Build your agent in under an hour") and said the page is
+  "not so good" yet without naming more: ask what else to change. The
+  owner is moving the work to another AI agent; the handoff, with their
+  rules and everything waiting on them, is `.claude/HANDOFF.md`.
+  - 2026-12-04 (owner's ask): a fourth plan, **Starter**, $100 a month
+    with 100 minutes, no extra minutes (it stops; upgrade for more), and
+    the 20% annual price like the others ($80, 1,200 minutes up front).
+    Every priced plan starts with **7 days free, card needed** ("7 days
+    free, then billed. Cancel any time." under each button, and a new
+    first FAQ). Cards are four across from 1280 px, two on tablets. Each
+    plan's mark is Hyper's door, bigger and letting out more light per
+    plan (owner's design): saloon half doors for Starter, a small door
+    for Basic, a taller door under a half-round glass fanlight, open wider, for Advanced, a castle's arched double door, swung wide open, for
+    Custom. The Hebrew search title
+    now says "from $100" (it said $999); the English title is unchanged.
+    Mine, for the owner to confirm: Starter's tagline and its three
+    features (taken from Basic's list), and the FAQ line that Starter
+    stops at its minutes. The app must offer the trial and Starter for
+    the page to be true.
+  - The owner's numbers, all in `lib/pricing.ts`: Basic $999 with 5,000
+    minutes (was 10,000 until 2026-11-13) and $0.20 an extra minute; Advanced $3,000 with 30,000 (was
+    60,000) and $0.10; no "~calls" figures (not accurate); seats are free
+    on every plan. Annual is 20% off with the year's minutes up front;
+    monthly minutes roll over up to 2× the plan; upgrade any time,
+    downgrade at renewal.
+  - Mine, for the owner to confirm: extra minutes cost the same on annual
+    plans; the FAQ says agents keep working past the plan's minutes; the
+    annual price shows the rounded month ($799, from $799.20).
+  - Not done: `/terms-of-service` and `/privacy-policy` still state the
+    old plans (60,000 minutes, "~333 calls"); they are legal pages, so the
+    owner decides. The sign-up buttons don't tell the app which plan or
+    billing period was picked, and the app has to offer annual billing
+    and rollover for the page to be true.
+  - 2026-11-13, the owner's notes (too plain, the plan cards, doesn't
+    feel like Hyper; "KISS"): the switch opens on Annually and fills the
+    chosen period in blue, after base44.com/pricing; the cards follow
+    attio.com/pricing (white, a mark with one more ring per plan, a blue
+    outline and a "Most popular" label on Advanced, the list under a
+    rule); the blue at the top of the page is stronger. Checked at 320,
+    390, 768 and 1440 px in English and Hebrew. The owner approved it
+    ("now the pricing looks great"): leave the look unless asked. The
+    cards no longer list "Seats: Unlimited" (owner's call): seats are
+    said once, in "Bring the whole team. Seats are free".
+  - "Need a discount? Talk to Mika and convince her to send you one."
+    sits under the cards (owner's Easter egg, 2026-11-13) and opens
+    Mika's live demo (`/use-cases/lead-qualification#live-demo`). The
+    owner will give Mika a way to send a coupon on WhatsApp. Until she
+    can, the line promises something that isn't true: don't deploy it
+    before then (see Waiting on the owner).
+  - The headline is "Simple pricing." (Hebrew "תמחור פשוט."), the owner's
+    pick on 2026-11-13 in place of "Pay for minutes, not for seats.":
+    one short line, so the plan cards show on the first screen.
+  - Left as they were: "How pricing works", the annual band, the
+    questions, and the wording of each plan's list (from the old cards).
+    Attio's comparison table was skipped to keep the page simple.
+- **Solutions pages: a real call you can play** (owner's ask,
+  2026-11-13). The made-up chat bubbles (`ExampleCallCard`, on the 12
+  use-case and industry pages) become the app's own Call Center player:
+  waveform, play and skip, the transcript lighting up and scrolling as
+  the call plays, workflow steps as chips, the summary. The owner gives
+  the app's front-end code for the player, and the site keeps a copy
+  adapted to it, with each call's recording and transcript saved here
+  (no live link to the app). The owner records example calls with the
+  real agents, in English and in Hebrew (24 calls for 12 pages); the
+  pilot is Receptionist. Never a real customer's call; the caller's
+  number never shows. Labeled as an example. The Matenix and Kisluk
+  story pages keep their cards (owner likes them). Waiting on the owner
+  for the code and the first two recordings. Spotted in the owner's
+  screenshot, for Alex: the app's transcript shows a raw
+  `break time="300ms"` pause tag; the site must strip such tags.
+- **Site review** (2026-11-12): the owner wants to improve the Solutions
+  pages first (every use case and industry), starting with the two parts
+  they dislike: the example call card (`ExampleCallCard`) and "More than
+  a voice that answers" (`WhyHyper`). Directions offered, not yet picked:
+  a timed call timeline after thoughtly.com's "How it works", and product
+  scenes in each Why Hyper card after elevenlabs.io/agents. Also liked:
+  a short guided demo of the builder on each industry page (after
+  stackai.com/solutions/finance) and zite.com's "What will you build?"
+  prompt box above the footer.
 
 Shipped most recently:
 
@@ -426,8 +696,7 @@ Still open:
 1. **`/solutions`**: more sections after elevenlabs.io/voice-agents, for
    example voices you can play and an FAQ.
 2. **Footer:** the X handle and Facebook URL (see Waiting on the owner).
-3. **GPT-LIVE-1 bar:** review the copy with the owner; it must change by
-   November 1.
+3. **GPT-LIVE-1 bar:** retired 2026-12-09.
 
 The owner likes the header's Solutions menu, the Customer stories pages
 and the use-case pages as they are; leave them unless asked.
@@ -444,6 +713,15 @@ and the use-case pages as they are; leave them unless asked.
 
 ## Waiting on the owner
 
+- **Mika's discount** (`/pricing`, "Need a discount?"): the owner sets it
+  up on the agent's side. To settle first: the coupon is fixed in advance
+  (Mika can't invent a number, since people will try to talk her into
+  100% off), one per verified phone (plans are monthly only now, 2026-12-09). Say when it works, so the line can go live.
+- **Compliance badges:** "Coming soon" is a public promise for each of
+  the eleven. Confirm each is really planned. Two look odd for a company
+  in Israel: DPF (a scheme for US companies) and Cyber Essentials (a UK
+  one). Remove a line in `lib/compliance.ts` to drop a badge.
+
 - **Live minutes figures** for the homepage counter: total call minutes
   Hyper agents have handled, the date counted, and minutes per day lately
   (or an API that returns the total). They go in `LIVE_MINUTES` in
@@ -459,8 +737,7 @@ and the use-case pages as they are; leave them unless asked.
   match, and the words spoken, for captions (`<name>.vtt` next to the
   clip, then `captions` in `lib/agents.ts`). Also approve the bios and
   style words there, including Jasmin's and Robert's.
-- **November 1, 2026:** Basic loses GPT-LIVE-1. Change the launch bar's
-  text then, or retire it (`SHOW_ANNOUNCEMENT`).
+
 - **Sub-processor notice (2026-10-05):** xAI was added and the OpenAI,
   Soniox and LiveKit purposes widened. DPA §8.2 needs an email to
   customers 30 days before; the owner sends it. Also confirm xAI's terms
@@ -487,7 +764,10 @@ and the use-case pages as they are; leave them unless asked.
   (replace `QUOTES` and `quote` word for word), Matenix's consent to the
   story, name and photo, and the spelling of the name (Eliasaf or
   Eliyasaf). Optional: real numbers and the official logo.
-- **AWS:** what part of the product runs on it. If it processes customer
+- **AWS:** the owner confirmed Hyper runs on AWS and that AWS handles
+  no customer data (2026-11-13), so it is not a subprocessor and stays
+  off `lib/subprocessors.ts`; the homepage's "Built on platforms you
+  trust" shows its logo. If that ever changes and it processes customer
   data, add it to `lib/subprocessors.ts` (customers get an email 30 days
   before) and update the AWS card on `/trust`.
 - **DPA lawyer review.** Vendor facts still to confirm: ElevenLabs,

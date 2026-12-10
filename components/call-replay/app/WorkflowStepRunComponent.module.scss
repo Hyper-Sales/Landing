@@ -1,0 +1,83 @@
+@use "../styles/app" as *;
+.step-run {
+  @include glass(
+    var(--secondary-color),
+    $opacity: 1,
+    $blur: none,
+    $border_radius: $small_border_radius
+  );
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: $smaller_margin;
+  padding: $smaller_margin $small_margin;
+  width: 100%;
+  align-self: center;
+  height: min-content;
+  font-size: $comment;
+  &::before,
+  &::after {
+    transition: opacity $transition_time;
+  }
+
+  --color: var(--accent-color);
+  &.end {
+    --color: #{$red-dark};
+  }
+  &.transfer {
+    --color: #{$yellow};
+  }
+  &.say {
+    --color: #{$orange};
+  }
+
+  @include glass(
+    var(--color),
+    $opacity: 0.3,
+    $blur: none,
+    $border_color: var(--color),
+    $border_radius: $small_border_radius
+  );
+
+  &.end,
+  &.transfer {
+    color: var(--color);
+  }
+
+  .content {
+    display: flex;
+    align-items: center;
+    gap: $smaller_margin;
+    overflow: hidden;
+  }
+
+  .icon-container {
+    @include icon($color: var(--color), $size: $small_length, $scale: 1);
+    // color: var(--accent-color);
+    // width: $smaller_length;
+    flex-shrink: 0;
+  }
+
+  .name {
+    font-size: $p;
+    line-height: 1.5;
+    @include ellipsis();
+  }
+
+  .time {
+    margin-left: auto;
+    font-size: calc($comment / 1.15);
+    color: var(--text-color);
+    opacity: $faint_opacity;
+    flex-shrink: 0;
+  }
+}
+
+// Site change: phones. The time wraps under the step's name instead of
+// cutting the name.
+@media (max-width: $smartphone_width) {
+  .step-run {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+}

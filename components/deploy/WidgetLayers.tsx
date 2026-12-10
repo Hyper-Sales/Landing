@@ -59,6 +59,8 @@ const WIDE = { size: 160, x: 50, y: 30.5, spread: 90, shift: -110 };
 const NARROW = { size: 120, x: 30, y: 18, spread: 60, shift: -50 };
 // 1024–1279 px: the phone numbers beside the steps, in a narrower space.
 const BESIDE = { ...NARROW, shift: -85 };
+// Below 360 px: further left, so the lit layer's name isn't cut off.
+const TINY = { ...NARROW, shift: -64 };
 type Spacing = typeof WIDE;
 
 const START = 0.25;
@@ -73,7 +75,9 @@ export function WidgetLayers() {
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const narrow = useMediaQuery("(max-width: 1279px)");
   const beside = useMediaQuery("(min-width: 1024px)");
+  const tiny = useMediaQuery("(max-width: 359px)");
   const trackRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   // Step 1 lit until the first scroll, so the server render shows it.
   const [step, setStep] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -90,18 +94,33 @@ export function WidgetLayers() {
 
   const current = reduced ? -1 : step;
   const lit = STEPS[current];
-  const spacing = !narrow ? WIDE : beside ? BESIDE : NARROW;
+  const spacing = !narrow ? WIDE : beside ? BESIDE : tiny ? TINY : NARROW;
+
+  // Short phones pin the card higher, so its bottom stays on screen.
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+    const observer = new ResizeObserver(([entry]) =>
+      card.style.setProperty(
+        "--card-h",
+        `${entry.borderBoxSize[0].blockSize}px`,
+      ),
+    );
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div ref={trackRef} className={cn(!reduced && "h-[300vh]")}>
       <div
+        ref={cardRef}
         className={cn(
           "relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0b1033] text-white shadow-[0_24px_48px_-24px_rgba(15,23,42,0.4)] lg:h-[580px] lg:flex-row",
           !reduced &&
-            "sticky top-[84px] lg:top-[max(calc((100vh_-_580px)/2),88px)]",
+            "sticky top-[84px] lg:top-[max(calc((100vh_-_580px)/2),88px)] max-lg:[@media(max-height:740px)]:top-[max(8px,min(84px,calc(100svh_-_var(--card-h,0px)_-_12px)))]",
         )}
       >
-        <div className="relative z-10 flex flex-col gap-6 p-6 pt-8 sm:gap-8 sm:p-8 sm:pt-12 lg:w-[416px] lg:pe-0">
+        <div className="relative z-10 flex flex-col gap-6 p-6 pt-8 sm:gap-8 sm:p-8 sm:pt-12 lg:w-[416px] lg:pe-0 max-lg:[@media(max-height:740px)]:gap-4 max-lg:[@media(max-height:740px)]:pt-6">
           <div>
             <p className={cn(EYEBROW, "text-blue-300")}>{t("eyebrow")}</p>
             <h2 className="mt-3 text-2xl leading-tight font-medium tracking-tight text-balance sm:text-3xl md:text-4xl">
@@ -160,43 +179,48 @@ export function WidgetLayers() {
         <div
           role="img"
           aria-label={t("ariaLabel")}
-          className="relative h-[290px] w-full overflow-hidden lg:absolute lg:inset-y-0 lg:start-[416px] lg:end-0 lg:h-auto lg:w-auto lg:overflow-visible"
+          className="relative h-[290px] w-full overflow-hidden lg:absolute lg:inset-y-0 lg:start-[416px] lg:end-0 lg:h-auto lg:w-auto lg:overflow-visible max-lg:[@media(max-height:740px)]:h-[210px]"
         >
           {/* The stack is drawn left to right in every language. */}
-          <div
-            dir="ltr"
-            className="absolute inset-0 top-[52px] scale-[0.72] min-[360px]:scale-[0.8] sm:scale-100 lg:top-[120px]"
-            style={{ translate: `${spacing.shift}px 0`, perspective: "1000px" }}
-          >
-            {LAYERS.map(({ Glyph }, index) => {
-              const name = layerNames[index];
-              const selected = reduced || !!lit?.highlight.includes(index);
-              const glow = lit
-                ? lit.direction === -1
-                  ? lit.highlight[lit.highlight.length - 1] === index
-                  : lit.highlight[0] === index
-                : false;
-              const between =
-                !!lit &&
-                lit.highlight.length > 1 &&
-                lit.highlight[0] < index &&
-                lit.highlight[1] > index;
-              return (
-                <Layer
-                  key={name}
-                  index={index}
-                  current={lit?.highlight[0] ?? 0}
-                  spacing={spacing}
-                  name={name}
-                  selected={selected}
-                  between={between}
-                  glow={glow && !reduced}
-                  direction={lit?.direction ?? 1}
-                >
-                  <Glyph lit={selected && !reduced} />
-                </Layer>
-              );
-            })}
+          <div className="absolute inset-0 max-lg:[@media(max-height:740px)]:scale-[0.75]">
+            <div
+              dir="ltr"
+              className="absolute inset-0 top-[52px] scale-[0.66] min-[360px]:scale-[0.8] sm:scale-100 lg:top-[120px]"
+              style={{
+                translate: `${spacing.shift}px 0`,
+                perspective: "1000px",
+              }}
+            >
+              {LAYERS.map(({ Glyph }, index) => {
+                const name = layerNames[index];
+                const selected = reduced || !!lit?.highlight.includes(index);
+                const glow = lit
+                  ? lit.direction === -1
+                    ? lit.highlight[lit.highlight.length - 1] === index
+                    : lit.highlight[0] === index
+                  : false;
+                const between =
+                  !!lit &&
+                  lit.highlight.length > 1 &&
+                  lit.highlight[0] < index &&
+                  lit.highlight[1] > index;
+                return (
+                  <Layer
+                    key={name}
+                    index={index}
+                    current={lit?.highlight[0] ?? 0}
+                    spacing={spacing}
+                    name={name}
+                    selected={selected}
+                    between={between}
+                    glow={glow && !reduced}
+                    direction={lit?.direction ?? 1}
+                  >
+                    <Glyph lit={selected && !reduced} />
+                  </Layer>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

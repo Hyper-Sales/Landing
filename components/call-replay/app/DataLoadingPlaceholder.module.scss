@@ -1,0 +1,35 @@
+@use "../styles/app" as *;
+.data-loading-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: $small_margin;
+  width: 80%;
+}
+
+.loading-rect {
+  &.small {
+    @include loading-text(
+      $size: $p,
+      $color1: var(--secondary-color),
+      $color2: var(--accent-color)
+    );
+  }
+
+  &.medium {
+    @include loading-text(
+      $size: calc($small_length / 1.5),
+      $color1: var(--secondary-color),
+      $color2: var(--accent-color)
+    );
+  }
+
+  &.large {
+    @include loading-text(
+      $size: $small_length,
+      $color1: var(--secondary-color),
+      $color2: var(--accent-color)
+    );
+  }
+}

@@ -108,6 +108,145 @@ body {
   }
 }
 
+/* Homepage prompt box: two blue arcs travelling around its frame
+   (`PromptBox` frame="blue"). A square twice the box's width turns
+   behind it; only transform animates. */
+.prompt-frame-arcs {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    transparent 0deg,
+    transparent 15deg,
+    #40a9ff 55deg,
+    #1447e6 95deg,
+    transparent 135deg,
+    transparent 195deg,
+    #155dfc 235deg,
+    #1937a0 275deg,
+    transparent 315deg
+  );
+  animation: prompt-frame-spin 6s linear infinite;
+  will-change: transform;
+}
+@keyframes prompt-frame-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prompt-frame-arcs {
+    animation: none;
+  }
+}
+
+/* Solution photo hero (`components/solutions/SolutionHero.tsx`), after
+   elevenlabs.io's industry heroes: the photo is pushed in once over 14 s,
+   the headline's words slide in 80 ms apart, its subject wipes in, and the
+   summary and buttons fade in. All CSS from the first paint, ending on the
+   finished hero; reduced motion skips straight to it. */
+.solution-hero-photo {
+  object-position: var(--pos-mobile);
+  transform-origin: var(--pos);
+  animation: solution-hero-zoom 14s cubic-bezier(0.39, 0.575, 0.565, 1) both;
+}
+@media (min-width: 640px) {
+  .solution-hero-photo {
+    object-position: var(--pos);
+  }
+}
+.solution-hero-lead > span {
+  animation: solution-hero-word 700ms cubic-bezier(0, 0, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 80ms + 150ms);
+}
+.solution-hero-subject {
+  -webkit-mask-image: linear-gradient(90deg, #000 34%, transparent 66%);
+  mask-image: linear-gradient(90deg, #000 34%, transparent 66%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  /* A mask paints only inside the box, and the tight line height leaves a
+     "g" or "y"'s tail below it: room for the tails, taken back so the
+     lines below don't move. */
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+  animation: solution-hero-wipe 1600ms cubic-bezier(0, 0, 0.2, 1) 500ms both;
+}
+[dir="rtl"] .solution-hero-subject {
+  -webkit-mask-image: linear-gradient(270deg, #000 34%, transparent 66%);
+  mask-image: linear-gradient(270deg, #000 34%, transparent 66%);
+  animation-name: solution-hero-wipe-rtl;
+}
+.solution-hero-rest {
+  animation: solution-hero-fade 800ms ease-out 900ms both;
+}
+@keyframes solution-hero-zoom {
+  from {
+    transform: scale(1.001);
+  }
+  to {
+    transform: scale(1.065);
+  }
+}
+@keyframes solution-hero-word {
+  from {
+    opacity: 0;
+    transform: translateX(-1rem);
+  }
+}
+[dir="rtl"] .solution-hero-lead > span {
+  animation-name: solution-hero-word-rtl;
+}
+@keyframes solution-hero-word-rtl {
+  from {
+    opacity: 0;
+    transform: translateX(1rem);
+  }
+}
+@keyframes solution-hero-wipe {
+  from {
+    transform: translateX(-2.5rem);
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  to {
+    transform: none;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+@keyframes solution-hero-wipe-rtl {
+  from {
+    transform: translateX(2.5rem);
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+  to {
+    transform: none;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+}
+@keyframes solution-hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .solution-hero-photo,
+  .solution-hero-lead > span,
+  .solution-hero-subject,
+  .solution-hero-rest {
+    animation: none;
+  }
+  .solution-hero-subject {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 /* Integration grid marquee animations */
 :root {
   --marquee-gap: 1.25rem;

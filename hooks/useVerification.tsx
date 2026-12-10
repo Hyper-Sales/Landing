@@ -59,10 +59,7 @@ export function useVerification({
       return;
     }
     try {
-      const { status } = await sendVerification({
-        phone_number: phoneNumber,
-        channel: "whatsapp",
-      });
+      const { status } = await sendVerification({ phone_number: phoneNumber });
       if (status === "pending") {
         setVerificationStatus(status);
         setResendCooldown(RESEND_COOLDOWN_SECONDS);
@@ -128,7 +125,7 @@ export function useVerification({
       <div className="w-64 space-y-2">
         <button
           onClick={onSendVerification}
-          className={`text-sm opacity-75 ${resendCooldown > 0 ? "cursor-not-allowed" : "cursor-pointer"}`}
+          className={`relative text-sm opacity-75 after:absolute after:-inset-x-3 after:-top-3 after:-bottom-2 after:content-[''] ${resendCooldown > 0 ? "cursor-not-allowed" : "cursor-pointer"}`}
           disabled={resendCooldown > 0}
         >
           {resendCooldown > 0

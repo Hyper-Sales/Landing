@@ -30,7 +30,7 @@ export function jsxText(
       typeof value === "function" ? (
         (chunks: ReactNode) => <Tagged>{(value as Tag)(chunks)}</Tagged>
       ) : (
-        <Fragment>{value}</Fragment>
+        <Fragment key={key}>{value}</Fragment>
       );
   }
   const result = rich(wrapped as never);

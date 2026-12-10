@@ -20,7 +20,7 @@ export function CategoryFilter({ active }: { active?: string }) {
 
   return (
     <nav aria-label={t("filter.label")}>
-      <ul className="-mx-1 no-scrollbar flex items-center gap-1 overflow-x-auto px-1">
+      <ul className="-mx-1 -my-1 no-scrollbar flex items-center gap-1 overflow-x-auto px-1 py-1">
         {tabs.map((tab) => {
           const isActive = tab.slug === current;
           return (
@@ -29,7 +29,7 @@ export function CategoryFilter({ active }: { active?: string }) {
                 href={tab.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "inline-flex rounded-full px-4 py-1.5 text-[15px] tracking-tight whitespace-nowrap no-underline transition-colors",
+                  "relative inline-flex rounded-full px-4 py-1.5 text-[15px] tracking-tight whitespace-nowrap no-underline transition-colors after:absolute after:inset-x-0 after:-inset-y-1 after:content-['']",
                   isActive
                     ? "bg-surface-sunken font-medium text-foreground"
                     : "text-prose-muted hover:text-foreground",

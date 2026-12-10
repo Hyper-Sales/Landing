@@ -89,6 +89,29 @@ export type SolutionContent = {
   integrations: string[];
   /** A callout for something buyers in this field will ask about. */
   note?: { text: string; cta: string; href: string };
+  /** The photo hero (SolutionHero); pages without one keep the old hero. */
+  hero?: SolutionHeroArt;
+};
+
+/**
+ * A page's photo hero, after wonderful.ai's and elevenlabs.io's industry
+ * pages: one still of the field's world, slowly pushed in, with the
+ * example call playing over it.
+ *
+ * Photos are free-licensed (Unsplash License: no faces, no brands),
+ * re-encoded without metadata into public/images/solutions/. A wide crop
+ * for screens and a tall one for phones, so the subject stays in frame.
+ */
+export type SolutionHeroArt = {
+  image: string;
+  mobileImage: string;
+  /** object-position of each crop, e.g. "70% 60%". */
+  position?: string;
+  mobilePosition?: string;
+  /** Words, from messages: the photo's alt text, and the end of the
+   *  headline set apart on its own line ("insurance"). */
+  alt: string;
+  subject: string;
 };
 
 /** Icon for each page's card on the overview pages. */
@@ -151,6 +174,15 @@ const CONTENT_LAYOUT = {
     note: {
       href: "/contact-us",
     },
+    // Unsplash, "Modern building complex at dusk with city lights" by
+    // @hujason (unsplash.com/photos/9_4CdmYYEjc), Unsplash License; the
+    // owner's pick 2026-12-04. The hospital's name is on its roof: the
+    // owner will swap the photo if it reads clearly on the page.
+    hero: {
+      image: "/images/solutions/healthcare-hero.webp",
+      mobileImage: "/images/solutions/healthcare-hero-mobile.webp",
+      position: "50% 50%",
+    },
   },
   "financial-services": {
     tasks: [
@@ -197,6 +229,14 @@ const CONTENT_LAYOUT = {
       "gmail",
       "outlook",
     ],
+    // Unsplash, "A view of the city of London at dusk" by @ocuole
+    // (unsplash.com/photos/7jya7iDFGtY), Unsplash License; chosen by the
+    // owner 2026-12-04.
+    hero: {
+      image: "/images/solutions/financial-services-hero.webp",
+      mobileImage: "/images/solutions/financial-services-hero-mobile.webp",
+      position: "50% 40%",
+    },
   },
   insurance: {
     tasks: [
@@ -237,6 +277,15 @@ const CONTENT_LAYOUT = {
       ],
     },
     integrations: ["salesforce", "hubspot", "zoho", "whatsapp", "gmail"],
+    // Unsplash, "A huge storm cloud approaches a small house" by
+    // @steve_g_ (unsplash.com/photos/4cQYqfBjOUA), Unsplash License;
+    // chosen by the owner 2026-12-04.
+    hero: {
+      image: "/images/solutions/insurance-hero.webp",
+      mobileImage: "/images/solutions/insurance-hero-mobile.webp",
+      position: "72% 70%",
+      mobilePosition: "60% 50%",
+    },
   },
   logistics: {
     tasks: [
@@ -277,6 +326,15 @@ const CONTENT_LAYOUT = {
       ],
     },
     integrations: ["api", "whatsapp", "google-sheets", "gmail"],
+    // Unsplash, "Container ship at night port" by @amutiomi
+    // (unsplash.com/photos/IzCLS4J7F2M), Unsplash License; the owner's
+    // pick 2026-12-04. Shipping lines' names are on the ship: the owner
+    // will swap the photo if they read clearly on the page.
+    hero: {
+      image: "/images/solutions/logistics-hero.webp",
+      mobileImage: "/images/solutions/logistics-hero-mobile.webp",
+      position: "50% 50%",
+    },
   },
   retail: {
     tasks: [
@@ -317,6 +375,14 @@ const CONTENT_LAYOUT = {
       ],
     },
     integrations: ["whatsapp", "zoho", "hubspot", "gmail", "google-sheets"],
+    // Unsplash, "Store window display with mannequins at night" by
+    // @aoviedo2099 (unsplash.com/photos/I5XMu2AUR10), Unsplash License;
+    // chosen by the owner 2026-12-04, cropped past the street's plaque.
+    hero: {
+      image: "/images/solutions/retail-hero.webp",
+      mobileImage: "/images/solutions/retail-hero-mobile.webp",
+      position: "30% 40%",
+    },
   },
   "travel-hospitality": {
     tasks: [
@@ -357,6 +423,14 @@ const CONTENT_LAYOUT = {
       ],
     },
     integrations: ["api", "gmail", "whatsapp", "outlook"],
+    // Unsplash, "A silhouette of a person sitting in an airport" by
+    // @kazuo513 (unsplash.com/photos/OsBKcqTkTsk), Unsplash License; chosen
+    // by the owner 2026-12-04.
+    hero: {
+      image: "/images/solutions/travel-hospitality-hero.webp",
+      mobileImage: "/images/solutions/travel-hospitality-hero-mobile.webp",
+      position: "55% 50%",
+    },
   },
   survey: {
     tasks: [
