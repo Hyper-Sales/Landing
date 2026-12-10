@@ -89,8 +89,8 @@ function PlanCard({ plan }: { plan: Plan }) {
         <Image
           src={`/images/pricing/light/door-${plan.slug}.svg`}
           alt=""
-          width={37}
-          height={37}
+          width={40}
+          height={40}
           className="-translate-y-0.5"
         />
         {priced && (
