@@ -59,6 +59,9 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+
+  allowedDevOrigins: ["*.ngrok-free.app"],
+
   images: {
     qualities: [75, 100],
     remotePatterns: [
