@@ -51,11 +51,11 @@ export const PLANS: Plan[] = [
   },
   {
     slug: "advanced",
-    price_cents: 299900,
+    price_cents: 999900,
     currency: "USD",
     billing_period: "month",
     included_minutes: 60000,
-    overage_rate_cents: 20,
+    overage_rate_cents: 15,
     trial_days: 7,
     includes: "basic",
     popular: true,
