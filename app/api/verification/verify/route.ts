@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import { getClientIp } from "@/lib/client-ip";
 import validate from "@/lib/data";
 import { serverEnv } from "@/lib/env";
 import { VerificationCheckSchema } from "@/models/Verification";
@@ -23,11 +24,15 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       return NextResponse.json({ error: error }, { status: 400 });
     }
 
+    // Forward the visitor's IP so the API rate limits them, not this server
+    const clientIp = getClientIp(req);
+
     // Post data to the external API
     const response = await fetch(`${apiUrl}`, {
       method: "POST",
       headers: {
         "X-Service-Key": serviceKey,
+        ...(clientIp && { "X-Client-IP": clientIp }),
         "Content-Type": "application/json",
       },
       body: JSON.stringify(validData),
