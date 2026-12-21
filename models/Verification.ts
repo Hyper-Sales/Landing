@@ -20,18 +20,18 @@ export const TerminalVerificationStatus = z.enum([
 ]);
 
 export const VerificationCreateSchema = z.object({
-  phone_number: phoneNumber.describe("Phone Number"),
+  phone_number: phoneNumber.describe("Phone number"),
   channel: VerificationChannel.describe("Channel").default("sms").optional(),
 });
 
 export const VerificationCheckSchema = z.object({
-  phone_number: phoneNumber.describe("Phone Number"),
-  code: z.string().describe("Verification Code"),
+  phone_number: phoneNumber.describe("Phone number"),
+  code: z.string().describe("Verification code"),
 });
 
 export const VerificationResponseSchema = z.object({
   status: VerificationStatus.describe("Status"),
-  valid: z.boolean().describe("Is the verification valid"),
+  valid: z.boolean().describe("Valid"),
 });
 
 export type VerificationCreate = z.infer<typeof VerificationCreateSchema>;
