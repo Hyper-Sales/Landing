@@ -59,7 +59,10 @@ export function useVerification({
       return;
     }
     try {
-      const { status } = await sendVerification({ phone_number: phoneNumber });
+      const { status } = await sendVerification({
+        phone_number: phoneNumber,
+        channel: "whatsapp",
+      });
       if (status === "pending") {
         setVerificationStatus(status);
         setResendCooldown(RESEND_COOLDOWN_SECONDS);
