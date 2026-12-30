@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6b9bff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" overflow="visible">
   <defs>
     <linearGradient id="door-light-starter-dark" gradientUnits="userSpaceOnUse" x1="0" y1="16" x2="0" y2="36">
-      <stop offset="0" stop-color="#2f4f9a"/>
+      <stop offset="0" stop-color="#2f4f9a" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#6b84bd"/>
       <stop offset="1" stop-color="#dbe8ff"/>
     </linearGradient>
     <linearGradient id="door-spill-starter-dark" x1="0" y1="0" x2="0" y2="1">

@@ -4,11 +4,7 @@ import Image from "next/image";
 
 import { CustomAccordion } from "@/components/CustomAccordion";
 import Footer from "@/components/Footer";
-import {
-  RolloverArt,
-  SeatsArt,
-  TrialArt,
-} from "@/components/pricing/PricingArt";
+import { RolloverArt, SeatsArt } from "@/components/pricing/PricingArt";
 import { PricingPlans } from "@/components/pricing/PricingPlans";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
@@ -26,26 +22,21 @@ import { cn } from "@/lib/utils";
  * under them a line sends people to Mika's live demo to ask her for a
  * discount. Since 2026-12-09 plans are billed monthly only: the owner
  * removed the Annually / Monthly switch, the annual card and band, and the
- * annual discount.
+ * annual discount. Since 2026-12-30 no plan has a free trial (the
+ * database has none): the "Free week" card and the trial question are gone.
  */
 
 const H2 =
   "text-4xl leading-[1.08] font-medium tracking-[-0.035em] md:text-[52px]";
 
 // Swan's cards here are white, orange and lilac on black; Hyper's are
-// white, brand blue and a pale sky on navy.
+// white and a pale sky on navy (the brand-blue trial card is gone).
 const HOW = [
   {
     id: "monthly",
     Art: RolloverArt,
     card: "bg-white text-[#0b1033]",
     soft: "text-stone-600",
-  },
-  {
-    id: "trial",
-    Art: TrialArt,
-    card: "bg-[#1447e6] text-white",
-    soft: "text-white/75",
   },
   {
     id: "seats",
@@ -56,7 +47,6 @@ const HOW = [
 ] as const;
 
 const FAQ_IDS = [
-  "trial",
   "minutes",
   "extra",
   "rollover",
@@ -136,7 +126,7 @@ export default async function PricingPage({ params }: Props) {
               <h2 className={H2}>{t("how.title")}</h2>
               <p className="max-w-[420px] text-white/60">{t("how.body")}</p>
             </div>
-            <ul className="mt-12 grid gap-4 md:grid-cols-3 lg:gap-6">
+            <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:gap-6">
               {HOW.map(({ id, Art, card, soft }) => (
                 <li
                   key={id}

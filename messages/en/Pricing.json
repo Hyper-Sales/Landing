@@ -67,11 +67,6 @@
       "title": "Unused minutes roll over, up to {rollover}× your plan",
       "body": "What you don't use this month is waiting for you next month."
     },
-    "trial": {
-      "label": "Free week",
-      "title": "Your first {trialDays} days are on us",
-      "body": "On Basic and Advanced. Add a card when you sign up, and billing starts after the week. Cancel any time."
-    },
     "seats": {
       "label": "Seats",
       "title": "Bring the whole team. Seats are free",
@@ -83,10 +78,6 @@
     "body": "Can't find what you need? Talk to a person on our team.",
     "link": "Talk to the team",
     "items": {
-      "trial": {
-        "question": "Is there a free trial?",
-        "answer": "Yes. Basic and Advanced start with {trialDays} days free. You add a card when you sign up, and billing starts after the {trialDays} days. Cancel any time. Starter has no free trial."
-      },
       "minutes": {
         "question": "How do minutes work?",
         "answer": "Every plan comes with call minutes. Each minute your agents spend on a call, inbound or outbound, comes out of them. Starter includes {starterMinutes} minutes a month, Basic {basicMinutes} and Advanced {advancedMinutes}."

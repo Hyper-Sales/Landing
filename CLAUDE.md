@@ -100,14 +100,15 @@ it when asked to continue, and update it when a task lands.
   (`components/pricing/PricingPlans.tsx`), "How pricing works" with our
   own drawings (`PricingArt.tsx`) and the FAQ. Plans are billed monthly
   only: no Annually/Monthly switch, annual price or annual discount
-  anywhere (owner's call, 2026-12-09). The free week is on Basic and
-  Advanced only, never Starter (owner's call). The cards follow
+  anywhere (owner's call, 2026-12-09). No plan has a free trial
+  (owner's call, 2026-12-30): the plan numbers mirror the App's
+  `public.subscription_plans`, where `trial_days` is null. The cards follow
   attio.com/pricing: white, a mark with one more ring per plan, a
   blue outline on the popular one (owner's picks). Under the cards, "Need
   a discount?" sends people to Mika's live demo: the owner's Easter egg,
   where she can send a coupon. Don't ship it before she can. The owner
-  wants this page kept simple. Every number (prices, minutes, the free
-  week, the rollover cap) is in `lib/pricing.ts` and reaches
+  wants this page kept simple. Every number (prices, minutes,
+  trial days, the rollover cap) is in `lib/pricing.ts` and reaches
   the sentences as message arguments, so change a number there and
   nowhere else. Prices are public promises: only the owner sets them.
   Seats are free on every plan, and the page never estimates a number of
